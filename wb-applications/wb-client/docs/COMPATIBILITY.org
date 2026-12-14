@@ -1,0 +1,57 @@
+#+title: wb-client — wb.python.remote.v1 conformance map
+#+OPTIONS: ^:nil
+#+language: en
+
+* Single published protocol, independent package
+Normative endpoint owner is wb-python's published REMOTE.org and wire.py;
+this independent package contains its own bounded client realization in
+=wb_client/contract.py=. It imports no Sandbox implementation. Both use exactly
+=wb.python.remote.v1=; different/unknown versions refuse rather than reinterpret
+private APIs. Version/pin-specific test evidence belongs outside source.
+
+Request fields: =schema,id,operation,arguments=. Response: =schema,id= and exactly
+one of the fields =result= or =error=. Caller-chosen id correlates one call, not native acceptance.
+UTF8 finite JSON only, duplicate/unknown envelope fields refused; request bound
+65536bytes, response2097152bytes, artifact1048576bytes. No automatic retry.
+
+| Host operation | Endpoint operation/arguments |
+|----------------+------------------------------|
+| profiles / connect | profile.list / {} |
+| profile.inspect | profile.inspect / profile; optional thread_id |
+| sessions | session.list / {} |
+| attach | session.attach / profile,thread_id |
+| explicit resume | session.resume / profile,thread_id |
+| submit | request.submit / profile,thread_id,request={message,context}; explicit optional resume |
+| start | request.start / request_handle |
+| status/events/result | request.status/events/result / request_handle |
+| artifact | request.artifact / request_handle,artifact_id |
+| Session creation | Unsupported; existing operator source-free bootstrap plus exact server scope admission required. |
+
+Successful submit has =acceptance:native_acknowledged=, stable request_handle,
+request_sha256 and native fields =profile,thread_id,session_id,queued_submission_id,
+client_user_message_id,turn_id,correlation_item_id=. A queue acknowledgement does
+not claim still-queued state: daemon auto-start is allowed. Status uses native
+snapshot, null progress, no replay claim and validated native intervention flags.
+Results expose inert agent messages and registered descriptors; artifacts are
+base64 bytes bound to exact descriptor ID/hash/size/native provenance.
+The client compares request_sha256 with canonical RequestSpec bytes: UTF8 JSON
+of ={schema:"wb.python.v1",message,context}=, ensure_ascii=False, sorted keys,
+compact comma/colon separators and no trailing newline. Mismatch refuses without
+replay while retaining validated observed IDs/handle for explicit reconciliation.
+
+Error fields: =code,message,acceptance_unknown=; optional known_native_reference,
+native_acknowledged,request_handle. Typed correlated remote errors preserve their
+meaning. Transport/protocol uncertainty after mutation is not definitive rejection.
+No endpoint principal/policy/config/approval/path/command field is accepted.
+
+Client0.2.1 retains wire v1/operations and strengthens same-ID resume/ACK and
+terminal Artifact descriptor checks. A fresh-process artifact read first fetches
+Result; no new registry or wire correlation-ID lookup is introduced. Direct SSH is
+unchanged. SandboxSSHTransport encodes separately reported sbx0.54 helper commands,
+not ambient configuration; actual Host behavior is unverified. See [[file:VERIFICATION.org][verification]].
+
+* Independent baseline
+Current normative requirements are in [[file:../protocol/v1/CONTRACT.md][the published v1 contract]].
+Client 0.2.2 tightens invalid reply checks. Existing valid v1 projections keep the
+same shape. Queue acceptance and the result of an explicit start are independent
+evidence. Use the frozen-binary procedure in [[file:RELEASE.org][release policy]].

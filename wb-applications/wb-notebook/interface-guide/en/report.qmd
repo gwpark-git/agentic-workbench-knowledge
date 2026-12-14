@@ -1,0 +1,626 @@
+---
+title: "The Jupyter interface"
+author-meta: "Gunwoo Park"
+date-meta: "2026-12-14"
+format:
+  html:
+    toc: true
+    toc-title: "Workbench · Field guide"
+    toc-location: left
+    toc-depth: 2
+    css: field.css
+    embed-resources: true
+    html-math-method: mathml
+    anchor-sections: false
+    code-copy: false
+    code-overflow: wrap
+    smooth-scroll: false
+    page-layout: article
+---
+
+::: {.byline}
+[AI-generated text](#provenance) · Project direction by **Gunwoo Park** · Edition 1.4 · 14 December 2026
+:::
+
+::: {.lead-in}
+**What is the mean squared displacement after two seconds?** Open the [finished research note](../examples/reading.html#fig-1) in a browser. Compare the last point, **5.917 ± 0.053 µm²**, with the dashed prediction of **6 µm²**. The uncertainty is one standard error across paths.
+:::
+
+[Slide tour](slides.html) · [Print guide](report.pdf) · [Example PDF](../examples/reading.pdf) · [Editable guide](report.qmd)
+
+::: {.print-key}
+In the extracted folder open `en/report.html` for the working links, `en/slides.html` for the tour and `examples/reading.html` for the finished note.
+:::
+
+![The Workbench menu in Jupyter Notebook 7. The toolbar button at upper right opens the connection panel.](figures/menu.png){fig-alt="The Workbench (wb) menu between Kernel and Settings opens Documentation. Review Section Tree and Export PDF are visible."}
+
+### Choose a starting point
+
+| What you want to do | Open this first |
+|:--|:--|
+| Read offline · browser only | Open [reading.html](../examples/reading.html). No server or agent is needed. |
+| Make a copy · publishing adapter | [With_plot.ipynb](../examples/With_plot.ipynb) has the saved output. [Preview it](#reading) without running the cells. |
+| Try a managed calculation | [Diffusion.ipynb](../examples/Diffusion.ipynb) has a [question](#cells) and a separate [job](#jobs). The queue needs a job broker. Discussion is optional. |
+| Work with Org · optional companion | [Register files](#org-files), [capture a task](#org-capture) or read the [offline Org note](../examples/Walk.html). |
+| Plot · Python with Matplotlib | Keep [Saved_diffusion.ipynb](../examples/Saved_diffusion.ipynb) beside [diffusion.json](../examples/diffusion.json). [Check the result](#numbers). |
+
+For [a new Notebook](#new-notebook), put writable copies in a folder the server can see and open them in its file browser. A kernel is the process that runs your code. Only [discussion](#connect) needs an agent. The examples and receipt IDs are synthetic.
+
+## Choose a new Notebook {#new-notebook .sheet}
+
+Open a writable folder in the Jupyter file browser. Choose **New**. The upper entries keep Jupyter’s usual behavior. The lower entries appear when their extensions are available.
+
+::: {.half}
+::: {.text}
+**Python 3 (ipykernel)** opens a blank Notebook. The name depends on your local kernel.
+
+**wb-python 3** uses that same `python3` kernel. It saves a new Notebook with a heading, a Markdown reference and an empty Code cell. Open the file from the folder if the browser blocks the tab.
+
+[**wb-Org (Emacs)**](#org-start) creates a text file.
+:::
+
+![The two optional entries appear below the divider.](figures/new-org.png){fig-alt="The New menu shows Python 3 (ipykernel), Console, New File and New Folder, then wb-python 3 and wb-Org (Emacs)."}
+:::
+
+![The heading records the creation time in the browser’s time zone. The example uses an invented account.](figures/starter.png){fig-alt="Research notebook has a date, UTC offset and user-JD above a table of conventions and a blank Code cell."}
+
+### Keep personal notes separate
+
+A connected account can supply the User ID. If you see the setup hint, connect a default User Profile for future files. For example, choose `user-JD` with the personal tag `JD`. Replace `xxx` in the guide with that tag. Use `# JD:` or `#JD:` for a note and [`# Request:`](#rules) for a question. Typing either sends nothing. Choosing an ID grants no access.
+
+**wb-?** adds the [quick reference](figures/help.png) as a Markdown table or [Python comments](figures/help-code.png). It sends nothing. An adopted Rule can override these defaults. Review the saved file before sharing it. The raw Notebook retains the ID even when a reading copy omits the generated reference.
+
+## Connect a conversation {#connect .sheet}
+
+Open a Notebook on a configured Jupyter server over localhost or HTTPS. Choose **Workbench** on the toolbar. Use *Active connection* to choose a route when both are offered. Check the destination before sending anything. A **Session Profile** identifies a continuing body of work. A **Thread** identifies a conversation. A **Connection session** gives this browser access to the configured service.
+
+::: {.half}
+::: {.text}
+### Agent conversation
+
+Choose the admitted Profile and Thread under *Connection and preferences*, then **Connect**. Use **Refresh destinations** if the list has changed. Check *Connection configuration* for the limits that apply. An empty list needs attention from the operator.
+
+The screenshot shows a test Profile called *selected*. Even if *Sandbox Jobs* appears, only a configured service can accept a calculation.
+:::
+
+![Connection controls in a test account.](figures/connection.png){fig-alt="Agent conversation with a synthetic Thread, Connect, Reconnect, Refresh destinations and Disconnect. A separate Sandbox Jobs control is collapsed."}
+:::
+
+### Managed study
+
+Choose **Session Profile** if the server offers this connection. A managed Notebook can open or reuse a **Notebook Sub**, a working conversation associated with the Profile’s **Main**. Inheritance depends on the operator. On supported installations, use *Refresh context evidence* to check the Main, Sub and dialogue cutoff.
+
+Continue on the same Sub for a follow-up that needs the previous answer. A change to adopted Rules or fixed model settings can start a successor. Earlier Sub-only discussion can then be missing. Review **Notebook Sub history** and bring forward the passage that matters. Restarting Python leaves conversation settings alone.
+
+### Before installing anything
+
+Notebook 7 and the `wb_jupyter` extension supply the Notebook actions. The [Org companion](#org-start) also works independently. An operator supplies the connection. A complete installation may also include the Org reader, a job service and a publishing adapter. A [Host trial](#host) requires separate preparation. This guide accompanies a development edition.
+
+## Ask about a cell {#cells .sheet}
+
+In [Diffusion.ipynb](../examples/Diffusion.ipynb), select the first Code cell, “Show how to calculate…”. Read it **before** using the shortcuts on its right edge. For a smaller, reviewed send, use *Explain this cell → Source to send → Send*.
+
+On a rule-aware study, sending can save pending edits. Check adopted Rules, references and any selected visitors. Ask the operator where the model runs before sharing private text.
+
+| Control | What to expect |
+|:--|:--|
+| **Ask AI** or *Ask* in the panel | Type a question. No cell is attached by default. Adopted study Rules can still apply. |
+| **wb-Q** · **wb-D** | Both send the selected cell. Quick asks for a brief, prompt answer. Deep asks for assumptions and checks. Neither sets a time limit. |
+| **wb-F** · **Alt+Shift+F** | Sends the entire open Notebook’s source, including unsaved edits, with Deep. |
+| **wb-?** | Adds a local [table or comments](#new-notebook) to this editable cell. Undo it like a text edit. No AI request. |
+
+![A controlled reply separates an explanation, a calculation and its interpretation. Review all parts before inserting them.](figures/cells.png){fig-alt="The answer proposes D equal to 0.5 and time equal to two. The response shows Markdown, an unrun Python calculation and another Markdown cell. The insert button sits underneath."}
+
+**Insert reviewed cells below original** adds the parts in order. Undo reverses the insertion. Use **Collapse answer** to hide just the preview, then [**Show answer**](figures/kept.png) to reopen it. **Remove** dismisses the card. Inserted cells stay. Review any suggested split. For unclear fences, check *Original answer*.
+
+An ordinary single answer may appear below its unchanged request automatically. [Recovered proposals](#check-answer) need review first. If you have moved away, check the original card. A background calculation has a [different return path](#return). It never writes to the cell you happen to be editing.
+
+## Read a saved answer {#check-answer .sheet}
+
+**Keep the request card open.** The reader checks the reply on arrival. It can restore a missing JSON escape in some Markdown math commands. **Every repaired proposal needs review before insertion.** It never rewrites program text.
+
+![The response in this example repeated a field. Check answer reads the existing request.](figures/check-answer.png){fig-alt="A repeated field makes the saved JSON ambiguous. Use Check answer to inspect the saved text."}
+
+### From the original cell
+
+Choose **Check answer** on the cell’s error card. It reads the same request ID without resending the question, inserting cells or running code. A question sent through **Ask** has a separate **Check for answer** control.
+
+| What you see | What to do |
+|:--|:--|
+| A recovered proposal | Compare the formula, units and code. For a sequence, select the unchanged request and choose **Insert reviewed cells below original**. The inserted code has no output until you run it. |
+| **Original reply · read only** | Expand the text to inspect it. A repeated field, incomplete answer or ambiguous escape needs review. The reader keeps the original message and makes no edit. |
+| Only **Open in Workbench** and **Remove** | In an older tab, choose **Open in Workbench → Check status** first. An older reader may group adjacent Markdown cells in a long sequence. Save before reloading. |
+
+### After closing a card
+
+Open **Workbench → Notebook Sub history**. Choose the original Sub, select **List requests**, pick the original request and choose **Read selected record**. A verified preview can include **Original messages**. History is read only. A retired study or changed access can limit what remains available.
+
+If you requested a calculation, check the [project job](#project-jobs) in the same study before sending again. A formatting error can hide a finished reply while the calculation continues. The job and the reply have separate records.
+
+## Check a research answer {#evidence .sheet}
+
+Read the example below, or ask a **Notebook Sub** in a new Code cell. Use `# Calculate distances in micrometres for shifts of 5, 8 and 10 pixels. Use 0.4 micrometres per pixel.` Where did the scale come from?
+
+### What did the responder actually see?
+
+The scale came from the cell. The three distances in [Walk.org](../examples/Walk.org) check the arithmetic. Testing the camera calibration requires independent data. For research questions, look for the cited author, year, title, passage and assumptions. Distinguish reading the passage from checking its title.
+
+### Where does the summary go?
+
+| Reply | Where to look |
+|:--|:--|
+| Markdown or explanation | Read the answer for literature and assumptions. For material software, look for a short account of its role, revision, citation and licensing terms. |
+| Mixed response | Read the Markdown parts beside the unrun code. Review the proposed order before inserting the group. |
+| Code alone | Look on the original request card for **Response note**. Use **Copy note** and paste into a Markdown cell. Save the Notebook to keep it. |
+
+![A controlled example converts pixels into micrometres. “The scale comes from the example cell. Python list operations only. No package was installed and the code has not run.”](figures/note.png){fig-alt="The original request asks about three displacements. The response note and Copy note button sit above a separate unexecuted Python cell."}
+
+These defaults apply to study cell requests and plain Ask on the configured broker. A proposed library may have an unknown version or license. A simple edit can need no summary. Response formatting, Rules and available evidence matter. The interface cannot guarantee that an answer is complete or that a citation is correct. Keep any needed card note before closing the page.
+
+## Tell a question from a rule {#rules .sheet}
+
+Use **Workbench Conventions** to [read the local help](figures/help.png) without editing a cell. In Python, write `# Request: Why does the slope change?`. In Markdown, try `<!-- # Request: Explain the slope. -->`. Use *Request based on comments* when you want to choose a block. An ordinary comment may be a reminder to yourself. A heading alone cannot show whether you sent anything.
+
+![Optional initials help the reader group questions. Clearing both fields restores automatic recognition.](figures/settings.png){width=80% fig-alt="Workbench Settings offers My abbreviation and This Notebook only. Both fields initially read Automatic."}
+
+Leave **Workbench Settings** empty initially. If you use initials such as `JD`, enter them here and write `## JD Query · Which window?`. This browser keeps your default. A Notebook preference overrides it. An adopted Rule can override both.
+
+### Use a standing instruction
+
+Select the last Markdown cell of the example or write “Use seconds for time and state the uncertainty definition” in a fresh Markdown cell. In a rule-aware study, choose **Notebook Rules → Set as Rule Cell**. Open **Workbench** to check the badge. [*Path not enabled*](figures/rule-path.png) blocks sending. Ask the operator to register this file, then reopen it. A Python restart cannot add a path. *Checked on send* still requires a saved revision check. Inspect the Rules and references, then confirm adoption when asked.
+
+![The Notebook Rules submenu can suspend a Rule or remove the designation while keeping the text.](figures/rules.png){width=83% fig-alt="The active badge remains above the cell with Deactivate Rule Cell, Remove Rule Designation and Inspect active Notebook Rules and references in the menu."}
+
+For documentation, an adopted Rule can specify `wb: alias = JD` or `wb: sectioning = query`. Check the effective setting under **Review Section Tree**. Keep confidential text out of standing instructions and approved references unless every intended recipient may receive it.
+
+## Start an Org file {#org-start .sheet}
+
+Open a writable folder in the Jupyter file browser. Choose **New → wb-Org (Emacs)**. Jupyter picks an unused name and creates an ordinary text file. Rename it before registering it in an agenda or attaching comments.
+
+::: {.half}
+::: {.text}
+The starter records the browser’s local date, title, language, startup and task settings. Replace *Research notes* with your title. Add observations under *Notes*, actions under *Tasks* and sources under *References*. Save in Jupyter.
+:::
+
+![New in a folder with the Org companion.](figures/new-org.png){fig-alt="The companion adds wb-Org (Emacs) at the bottom of New."}
+:::
+
+### Choose a layout
+
+Open a copy of [Walk.org](../examples/Walk.org) in the Jupyter **text editor**. Put [calibration.png](../examples/calibration.png) beside it. The **wb-org** menu appears for an Org editor. Choose *Editor only* to work in the text, *Viewer only* to read, *Side by side* to compare or *Stacked* for wide content. The layout selector in the reading pane is another way to switch.
+
+![Stacked puts the editable text above the rendered note. Only the editor changes the file.](figures/org-stack.png){width=80% fig-alt="An Org file with a labelled formula is open above a reading pane. The layout control shows Stacked and automatic refresh is checked."}
+
+The optional Org companion works on its own with Notebook 7.4.7. It needs a secure browser context such as localhost or HTTPS. The [Notebook agent](#connect), an Org-capable Emacs installation and a Python kernel are unnecessary for this exercise.
+
+## Read and quote Org {#org .sheet}
+
+Open [Motion.org](../examples/Motion.org) in the Jupyter **text editor**, then choose **wb-org → Side by side**. Jupyter still owns the file and Save operation. The optional reading pane shows the editor buffer, including unsaved edits. Markdown files use Jupyter’s built-in editor and viewer.
+
+![The source stays on the left. On the right a question attaches to “independent paths” in the first paragraph.](figures/comment.png){fig-alt="The editor shows Org syntax with a heading, formula, table and Python block. The reading pane shows formatted mathematics, a quoted phrase, the associated question and a Resolve button."}
+
+Use **Headings** to jump, fold a section, search the source or switch between **Read** and **Source**. The formula in the example predicts 6 µm² at two seconds. Selecting an equation and choosing **Copy exact text** gives its TeX. Source blocks remain text. The reader does not run code or follow includes.
+
+With **Auto refresh** on, the pane updates after a brief pause in typing. A longer file takes about a second. Large or equation-heavy documents need **Refresh view**. A selection or draft can hold the earlier view. Finish or copy a pending comment and clear the selection before refreshing. Refresh reads this editor’s text. It does not reload another tab’s edits.
+
+## Keep a passage and a question {#passage .sheet}
+
+1. Select the words *independent paths* in the rendered paragraph. Choose **Use selected text**. Check the quotation and location.
+2. **Copy exact text** gives the words alone. **Copy for Notebook** prepares a literal Markdown quotation with the filename, location and source fingerprint. Paste it into the Markdown cell you choose. Check for `Motion.org`, line 7, “independent paths” and a fingerprint before saving the Notebook. If the clipboard is unavailable, copy from the displayed text.
+3. For a margin note, choose **Comment here**, enter “Which samples are independent at a fixed time?” and choose **Keep in this tab**. Use **Quote passage** to return to the text or **Resolve** to mark the question settled.
+
+![Copy for Notebook keeps the selected words literal and includes a source fingerprint for later checking.](figures/quote.png){width=88% fig-alt="A passage from line seven, characters 120 to 137. Copy exact text, Copy for Notebook, Comment here and Clear selection are available above the quote."}
+
+### Before closing
+
+**Download notes** and check the JSON file. Your comments live in this tab until you save them separately. Browser warnings may be suppressed. The Notebook and the Org file do not contain this comment history.
+
+Preserve the exact text if you quoted an unsaved edit. Open the same file at the same path and choose **Load notes**. Only matching editions can restore a passage. Keep the original download if other editions are skipped. A changed path, changed text or conflicting copy requires review. Check *Earlier version* for comments still open in this tab.
+
+::: {.aside-tip}
+**Check the audience.** The quotation can include unpublished text and the notes file includes the quoted words. Copying, commenting and downloading here do not send a question. Pasting into an agent request or using **wb-F** later can share it.
+:::
+
+## Edit and fold an outline {#org-edit .sheet}
+
+Put the cursor on the first starred line in [Walk.org](../examples/Walk.org). Press **Tab** to fold that branch. Press **Shift+Tab** to see just the top-level headings. Cycle again to expose headings, then body text. A heading without children has fewer distinct states.
+
+::: {.half}
+::: {.text}
+### Where the keys work
+
+Use a single cursor inside the Org source editor. Outside a heading, Jupyter keeps its normal Tab handling. Browser shortcuts, an input method or a system shortcut can take a key first. On some systems Ctrl+Space switches languages.
+
+**wb-org → Editing and outline** offers the same editing actions. Turn off *Org shortcuts* here to restore the normal editor bindings.
+:::
+
+![The Org menu is available in an open Org editor.](figures/org-keys.png){fig-alt="The Editing and outline submenu lists Kill line, Yank, Set or cancel mark, Kill region, Copy region to kill buffer and both outline cycles."}
+:::
+
+| Action | Try this in the editor |
+|:--|:--|
+| Cut and restore a line | **Ctrl+K** takes the rest of the line. A second press at the end takes the newline too. **Ctrl+Y** restores the latest cut. |
+| Select a region | **Ctrl+Space** starts the mark. Move with arrows. **Ctrl+G** cancels. **Alt+W** copies the region to this editor’s kill buffer. Choose *Kill region* to remove it. |
+| Move | **Ctrl+A / E** moves to the start or end of the line. **Ctrl+B / F** moves a character. **Ctrl+P / N** moves up or down. |
+
+![A folded document still contains the original text. The editor retains the original line numbers.](figures/org-folded.png){width=64% fig-alt="The starter metadata and the two top-level headings remain visible. Folds conceal their contents."}
+
+The kill buffer holds a single entry in this editor. Use **Paste entry** for a [copied capture](#org-save). Ctrl+W often closes a browser tab.
+
+## Insert a formula or file {#org-links .sheet}
+
+In a working copy of [Walk.org](../examples/Walk.org), put the cursor on an empty line below the first paragraph. Choose **wb-org → Insert → Insert Equation**. Give the formula the name *Pixel scale* and enter `s = \frac{d}{\Delta p}`. Check the preview and choose **Insert at cursor**.
+
+::: {.half}
+::: {.text}
+### Follow a reference
+
+Use the original example for this check. Under *Check the readings*, click **the conversion** in the viewer. [The target](figures/org-target.png) is the named formula `eq-distance`. Its caption identifies the quantity.
+
+At the end of the file, **the original calibration** points to the first heading’s `CUSTOM_ID`. An ambiguous title needs a unique label. Refresh a stale view before trying again.
+:::
+
+![The dialog builds a named display equation.](figures/insert-equation.png){fig-alt="Insert Equation takes a short name and TeX body. The preview includes a name and a caption."}
+:::
+
+| Insert | What happens when you follow or export it |
+|:--|:--|
+| **File link** | Use a path relative to the open file. Try `[[file:Walk.org::#readings][the calibration table]]` in [Checks.org](../examples/Checks.org). A supported text file can open in its own editor. |
+| **Figure** | Supply a caption and relative PNG, JPEG or WebP path. Open the link to inspect the image. Select the file separately to include it in [export](#org-export). |
+| **Python source** | The snippet contains `:eval never`. Check the code as text. The reader and exporter do not run it. |
+
+**Before opening links.** The reader uses Jupyter’s file permissions. An outside web link can leave this server when clicked. A file outside the permitted root, an unsupported command or a missing target gives no access. Check the path and label in the source.
+
+## Set up an agenda {#org-files .sheet}
+
+Put writable copies of [Checks.org](../examples/Checks.org), [Motion.org](../examples/Motion.org), [Walk.org](../examples/Walk.org) and [calibration.png](../examples/calibration.png) together. The example uses the top folder in Jupyter. In an Org editor use **wb-org → Agenda files**. From a Notebook, open **Workbench (wb) → Org Agenda → Files**.
+
+::: {.half}
+::: {.text}
+### Register an existing file
+
+1. Choose a **Session Profile** offered by the service. In an independent installation use **This Jupyter account**.
+2. Enter `Lab` under **Agenda name**. For **Jupyter path**, use `Checks.org` or the path from the server root, for example `lessons/Checks.org`.
+3. Choose **Register file**. Add `Motion.org` to a *Reading* list and `Walk.org` to a *Figures* list.
+
+*Unregister* removes one registration. The file stays in place. If you rename it, update the registration.
+:::
+
+![The sample has two lists for Learning and one for Analysis. Your Profile names may differ.](figures/registration.png){fig-alt="Agenda files with registered paths for Checks.org, Walk.org and Motion.org. Register file and New inbox in root are separate actions."}
+:::
+
+### Starting without a file
+
+Choose **New inbox in root** to create and register a new Org file with an unused name. The inbox exists as soon as Jupyter creates it. A draft entry still needs [its own save](#org-save).
+
+::: {.aside-tip}
+**Who can see the list?** The registration names and paths stay in this browser for this server and account. A Profile groups files that Jupyter can already read. It grants no access. Sharing the same browser and login also shares the local registrations. Choose a personal browser profile for private work.
+:::
+
+## Find the next action {#org-agenda .sheet}
+
+In **Org Agenda**, choose *All entries* to follow this dated example at any time. Choose **Lab** to see four entries from `Checks.org`, including an undated question about sampling. Choose **Global · All registered Profiles** to add the fifth, *Confirm the scale* from `Walk.org`. These totals apply before adding a task.
+
+![The source Profile, agenda name, file, line and task status travel with each row. Choose a row to open the corresponding passage.](figures/agenda.png){width=77% fig-alt="Five entries span Learning and Analysis. Confirm the scale comes from Walk.org. Review the sampling assumption is undated."}
+
+**Today** and **Next 7 days** include outstanding starts and deadlines. **Open tasks** includes undated tasks. Completed items, archived branches, comments and dates in source blocks stay out. A repeating timestamp shows its written occurrence. The reader does not calculate the entire recurrence series.
+
+Use **This file’s agenda** to see a single editor. **Refresh agenda** rereads the selected files. Other tabs contribute their saved version. If a location has changed, refresh before following it. Global covers registrations in this account. It cannot discover other users’ private lists.
+
+## Capture a task from a Notebook {#org-capture .sheet}
+
+Choose **Workbench (wb) → Org Capture** in a Notebook. In an Org editor use **wb-org → Org Capture**. The command takes no cell text automatically. Select *Lab / Checks.org*. Use *Files* or **Change files** to manage destinations. With no registrations, use **Choose or create a file**. You can move between *Capture*, *Agenda* and *Files* without clearing the draft.
+
+::: {.half}
+::: {.text}
+### Try a single entry
+
+Choose **Task**. Type *Compare the last reading* and add a tag such as `scale`. In *Details*, write “Check the 10 pixel shift against 4.0 micrometres.”
+
+Check **Schedule**. The browser supplies the local date and time. To match the image, enter 16 December 2026 at 10:30. **Now** resets the planned time to the current time. Creation time stays fixed.
+:::
+
+![The example schedules a check for 16 December.](figures/capture.png){fig-alt="The Capture dialog shows a destination, title, Schedule checkbox, date, time, Now, tags, details and an Org preview. The bottom row offers Review and save, Copy entry and Paste entry."}
+:::
+
+| Template | How the entry appears |
+|:--|:--|
+| **Task** | An open TODO. Clear **Schedule** to leave it undated. |
+| **Deadline** or **Meeting** | A due date or a dated event. Adjust date and time before saving. |
+| **Note** or **Reading note** | A heading or an open reading task. Schedule is initially off. |
+
+Choose **Review and save…** to continue. [Check the target and save](#org-save) in the editor that opens. Allow the new Jupyter tab if your browser blocks it.
+
+## Save or paste an entry {#org-save .sheet}
+
+**Check the filename and choose one route.** If the editor has no unsaved changes, **Append and save** writes at the end and checks the saved file. Wait for *Saved entry in…*. In **Lab → All entries → Refresh agenda** look for one new *Compare the last reading* task. **Close** asks before discarding an unfinished draft.
+
+![A second review shows the exact entry and file. Append and save requests a write. Add to editor leaves the change in Jupyter.](figures/save.png){width=86% fig-alt="The Save Org entry dialog names Checks.org and offers Append and save, Add to editor and Copy entry."}
+
+### When the file is already being edited
+
+If the target editor has other unsaved work, use **Add to editor**. This inserts the entry as one edit. Check the whole document, then use **File → Save**. Jupyter’s usual autosave can still apply. Save changes in other tabs before starting. If the file changed during review, copy the entry, reload and inspect it first.
+
+### Move one entry with the clipboard
+
+- **Copy entry** copies one formatted Org entry. In a new Capture window choose **Paste entry** to restore its fields. A replacement needs confirmation if the draft contains text. Check the destination, then review and save once.
+- To put the item in the middle of a document, place a single cursor on a blank line. Choose **wb-org → Paste entry**. Check the inserted heading and save in Jupyter. Undo removes the insertion.
+- If the browser denies clipboard access, paste into the offered text box. Other text belongs in the normal editor. The clipboard can contain private text.
+
+**If saving fails**, inspect the file and the editor before retrying. Keep a copy and avoid appending twice. A copy, a preview and a closed dialog alone give no evidence of a saved entry.
+
+## Export an Org reading copy {#org-export .sheet}
+
+Open [Walk.org](../examples/Walk.org) with [calibration.png](../examples/calibration.png) in the same folder. Choose **wb-org → Export HTML or PDF**. The first preview uses the current editor text, including unsaved edits. Review the title, numbering, task states and dates. The author, source blocks and image files are opt-in.
+
+![Choose a local figure explicitly. After changing an option, select Preview before downloading or printing.](figures/org-export.png){fig-alt="The preview shows the title A calibration check, a left navigation area and the equation. The local calibration image and Show source code are selected."}
+
+1. Select *Show source code*. Under **Local figures** select `calibration.png`. Choose **Preview**. Look for an equation, a table and a chart. Multiply the shift by the scale to get distance. Ten pixels at 0.4 µm per pixel give **4.0 µm**.
+2. **Download HTML**. Open the [example reading copy](../examples/Walk.html) offline. Use the navigation for sections, tasks, figures and tables, and equations. The image and formulas live inside this file.
+3. Choose **Print / Save PDF**. Select *Save as PDF* in the browser, use A4 and disable browser headers and footers. Compare your copy with the [example PDF](../examples/Walk.pdf). Pagination varies. The printed formula is a graphic.
+
+The browser reads selected figures through Jupyter, which can run on another computer. Export uses a subset of Org, keeps Python inert and omits `COMMENT`, `ARCHIVE` and `noexport` subtrees. For exact TeX read [Walk.org](../examples/Walk.org). Review visible text and images before sharing. [Notebook documentation](#reading) uses a separate renderer.
+
+## Request a project calculation {#project-jobs .sheet}
+
+On a connection that offers **Project calculations**, select a Code or Markdown cell. Ask **wb-D** to “Add 5 to 37 in the sandbox and save numbers.csv with input and total.” Ask for the job ID as well. If you only want a method, say so. If this feature is missing, ask the operator. [Presets](#jobs) cover only fixed recipes. Restarting a kernel cannot grant access.
+
+![A scripted reply says “running.” The current receipt shows the real Python job succeeded. The extra file tests downloads.](figures/project.png){fig-alt="The original question and a short follow-up appear beside a completed job with a numbers.csv review button."}
+
+### Keep the receipt
+
+The study can run a program on temporary copies of approved inputs. It cannot change the originals. After the first reply, ask another question in the same study while the calculation continues. A reply alone does not establish that a job started. Look for its ID in **Workbench (wb) → Sandbox Jobs → Project calculations**. Use **Refresh project jobs**, **Inspect job** or **Cancel calculation**. Ask the operator about uncertain status before repeating work.
+
+### Load the saved result
+
+Choose **Review numbers.csv** and select the unchanged request cell. **Insert data below original** adds an unexecuted Python cell for CSV, TSV or JSON. Inspect it, then run it to verify and load the data. Check that the total is 42. CSV and TSV values load as text. Finishing a job never changes your cells. Download other formats and results from Ask. Keep the saved data private until reviewed.
+
+## Queue a calculation {#jobs .sheet}
+
+Open [Diffusion.ipynb](../examples/Diffusion.ipynb) on a managed server offering **Sandbox Jobs**. Select the cell starting with `# [JOB]`. It describes a registered calculation. The notebook kernel can remain idle throughout.
+
+::: {.job-pair}
+::: {.text}
+### Review before submitting
+
+Choose **Workbench (wb) → Sandbox Jobs**. Use **Read [JOB] from cell** to load the values, then **Review calculation**. A cell shortcut on a marked recipe can also open review. Only the recipe goes through this form. A [study request](#project-jobs) has a separate route.
+
+For *Free diffusion · 3D*, check the units. Each path takes 100 steps of 0.02 seconds with a diffusion coefficient of 0.5 µm²/s. Use 8,192 paths, seed 1729 and a self-correlation wave number of 1 µm⁻¹.
+
+Check the original cell, then choose **Queue calculation** once. Keep the ID. Use **Refresh jobs** to check it. The worker receives numeric parameters and identifying references. The job form does not transmit a Python script, a prompt or your workbook.
+
+### Keep working
+
+Try the later question about doubling the diffusion coefficient on the same Sub while the calculation runs. A second **AI turn** can still wait for the first AI turn. There is no need to change conversations just to free the kernel.
+
+The example service also integrates exponential decay. An application or solver outside its catalogue needs its own reviewed adapter.
+:::
+
+![Submission review.](figures/queue.png){fig-alt="Free diffusion settings for D, time step, wave number, paths, steps and seed. The cell identity and Queue calculation button appear below."}
+:::
+
+## Bring back the data {#return .sheet}
+
+A completed job stays in **Sandbox Jobs**. The worker runs its registered calculation. It never inserts or executes a Notebook cell or sends an update to the agent.
+
+::: {.job-pair}
+::: {.text}
+### Choose how to use the result
+
+Return to the unchanged `[JOB]` cell and choose **Review result**. Compare the ID, inputs, graph and summary. The saved mean squared displacement at two seconds is **5.917 ± 0.053 µm²**. The dashed curve predicts 6 µm².
+
+**Download JSON** saves the actual table. For a Notebook copy choose **Insert result below original**. The new Markdown cell gives the result and receipt. The Python cell holds the data and verifies their fingerprint. Inspect it, then use **Run** if you want to load those numbers. This step does not repeat the simulation.
+
+Insertion requires the original, unchanged selection. If you moved or edited it, keep working and download the data. A fresh review can insert only where the original identity and content still match.
+
+### If the connection drops
+
+Reopen the same Notebook path and choose **Refresh jobs**. Inspect the ID before submitting anything. Use **Recover same submission** when offered for a missing acknowledgement. **Cancel job** requests cancellation. Check the resulting state. Completed data stay available.
+
+If the queue is held, retain the receipt and contact the operator. A missing acknowledgement alone cannot tell you whether the job ran.
+:::
+
+![The saved numbers, plot and receipt remain available for review.](figures/result.png){fig-alt="Free diffusion preview shows measured and predicted values, Markdown, Review data cell, Download JSON and Insert result below original."}
+:::
+
+## Check the numbers {#numbers .sheet}
+
+Keep [Saved_diffusion.ipynb](../examples/Saved_diffusion.ipynb) and [diffusion.json](../examples/diffusion.json) together. Inspect the only Code cell. With Python and Matplotlib, choose **Run** from that folder. The cell checks the file and plots the data. If the digest differs, restore the supplied JSON. Another run can have different bytes. Without Python, open the [finished graph](../examples/reading.html#fig-1) instead.
+
+![The exported reader contains the actual saved plot. The vertical scale is MSD in square micrometres. The horizontal scale is elapsed time in seconds.](figures/read.png){fig-alt="The sidebar offers Contents, User Requests, Figures and Tables, and Key Equations. The graph rises from zero to nearly six. The saved path estimates follow the dashed line."}
+
+For free Brownian motion in three dimensions the mean squared displacement (MSD) is $6Dt$. Each point averages the squared distance from each path’s starting position. The plot marks every fifth saved time. Small error bars denote one sample standard error across paths. Times share the same paths.
+
+At two seconds the estimate is about 1.55 standard errors below the prediction. The table also includes the self correlation along one axis and its prediction $e^{-Dq^2t}$. The example has no interactions, boundaries or collective dynamics. It cannot establish how an interacting suspension will behave.
+
+## Make a plot {#plots .sheet}
+
+Select the cell above the intended figure and choose **Workbench (wb) → Plot Templates → Compare Series**. Paste columns `x, A, B` without headers. Use a fresh line for each row and separate the entries with commas, tabs or spaces.
+
+```text
+0,0,0
+0.5,1.52,1.5
+1,2.95,3
+1.5,4.52,4.5
+2,5.92,6
+```
+
+![The preview uses a small practice table. These values illustrate the input format and are independent of the downloaded job data.](figures/series.png){width=80% fig-alt="Compare Series displays a circular marker for A and squares for B. A text box contains three numeric columns. Insert Plot Cell is at lower right."}
+
+For *Error Bars*, supply `x, y, error` and describe what the errors mean. *Stacked Panels* keeps the series on separate vertical scales. *Heatmap* takes a rectangular grid with the first row at the top.
+
+Choose a style and expand **Review Python**. **Insert Plot Cell** adds unrun Python and the data to the Notebook. Review the labels and units. Run it in the chosen kernel with NumPy, Matplotlib and `wb-plot-styles` installed. Wait for the figure to appear and **save the Notebook**.
+
+## Explore a parameter {#explore .sheet}
+
+Open **Interactive Tools → Relaxation Explorer**. Set the relaxation time $\tau$ to 3.5 and exponent $\beta$ to 1. The curve shows $\exp[-(t/\tau)^\beta]$. Move the exponent. The curve changes but still passes through $1/e$ when $t=\tau$.
+
+![The marker shows the point shared by all positive exponents at the selected relaxation time. The pictured slider is a screenshot.](figures/explorer.png){fig-alt="The Relaxation Explorer shows time 3.5, exponent one, a decaying curve and a marked value near 0.368. The controls offer plot and widget insertion."}
+
+*Linear Fit Window* fits a straight line to consecutive rows with equal weights. Move the window and compare the estimated slope. Document the range and the physical reason for choosing it.
+
+| Goal | Use |
+|:--|:--|
+| Try a setting in the dialog | The browser preview changes locally. It leaves no saved plot. |
+| Keep a figure | Insert a plot, run it once, wait for the output and save. Check the figure in Preview. |
+| Continue manipulating the data | **Insert Widget Cell** also needs `ipywidgets` and a kernel. Wait for the picture to update before saving. Rerunning starts from the code. |
+| Share an interactive HTML file | Choose *Interactive when available* only for a supported display. Test it offline. A saved screenshot preserves one condition. |
+
+## Build a reading copy {#reading .sheet}
+
+Open [With_plot.ipynb](../examples/With_plot.ipynb). The figure is already saved. On a server with the publishing adapter, choose **Documentation → Review Section Tree**. Check headings against their cell numbers. You can retitle or regroup cells without changing the Notebook or its execution order.
+
+![Check for cells 3, 5–6 and 8. This saved edition of Saved_diffusion.ipynb is supplied as With_plot.ipynb.](figures/outline.png){width=85% fig-alt="The tree shows Predict the displacement, Compare the saved estimates and Read the difference. Buttons offer Save tree, Preview, Export HTML and Export PDF."}
+
+1. Start with **Single page** and **Static**. Choose **Preview** to check the figure, mathematical expressions, questions and headings. If you have unsaved edits, save them first or deliberately choose the last saved copy.
+2. **Save tree** downloads the plan. To try an import, optionally paste [tree.json](../examples/tree.json) under *Edit grouping or import a saved tree* for the exact saved [With_plot.ipynb](../examples/With_plot.ipynb) edition. Keep each nonempty reading cell once. Select **Use checked tree**. After a change, refresh the outline and reconcile your edits.
+3. **Export HTML** gives a local file. For multiple pages, extract the whole ZIP and start with `chapter-001.html`. **Export PDF** prints a static copy via the configured Chromium renderer. Neither export runs Notebook code.
+4. In the [finished HTML](../examples/reading.html), open **Figures & Tables → Figure 1** for cell 6. Open **Key Equations → Predict the displacement → Free diffusion**. **User Requests** has no entries here. Check the [printed result](../examples/reading.pdf) too.
+
+## Give the note a structure {#markers .sheet}
+
+Put the document settings in an early Markdown cell, one per line.
+
+```text
+[DOC] Title: A free particle at two seconds
+[DOC] Layout: single
+[DOC] View: static
+```
+
+In a separate cell just above the relevant passage write `[SEC] Predict the displacement`. In a Code cell prefix each cue with `# `. Use `[SEC] @figure Saved estimates` to point to a specific cell ID. `@12` can also denote the twelfth cell if no such ID exists. Check links across gaps in *Document instructions and cell links*.
+
+Use `[PAGE] Reading the result` to specify a chapter boundary in a multiple-page edition. Without explicit boundaries, the main divisions guide the split. For a registered display, `[PLOT] 2/3` above it selects tool two, saved condition three. The older `# DOC: Plot: 2/3` below also works. A description such as “compare two sizes” can request a plot for review. It cannot supply missing data.
+
+### Name an equation
+
+In a Markdown cell put the comment immediately under a complete display.
+
+```markdown
+$$
+\boxed{\langle r^2(t)\rangle = 6Dt}
+$$
+<!-- [EQ] eq-msd | Free diffusion -->
+Return to [the prediction](#eq-msd).
+```
+
+**Label Display Equations** can insert comments for you. Review and save the local edit. Keep existing labels unique. A TeX `\label{eq:msd}` is another option. The [example prediction](../examples/reading.html#eq-msd) has a single box. A generated export anchor can change with the formula. Choose a durable name for important results.
+
+### Ask for editorial help
+
+**Prepare PDF with AI** is optional on a connected study. Review the headings and cues before **Send to Notebook Sub**. **Check AI answer** retrieves the same operation. Compare the proposed groupings with the original claims, choose **Use checked tree** and export. You can also edit the outline yourself without sending a question.
+
+## Control what leaves the Notebook {#scope .sheet}
+
+**Start with the smallest excerpt that supports the question.** A request to explain the units might need one line. A request to compare two assumptions might need two passages. Preview the actual selection each time.
+
+| Task | Check before confirming |
+|:--|:--|
+| Explain or edit a cell | Review *Source to send*. Keep *New cell below* for comparison. Choose *Replace original* only when an in-place change is intended. |
+| Add context | Where available, choose *Sources to consult → Preview sources → Include these sources once*. Review standing Rules and template references separately. |
+| Share text or a CSV | Select the columns and rows, preview the exact text and choose *Include once*. Remove paths, identifiers and unrelated data. |
+| Diagnose an exception | Examine the captured run, traceback and output. Use the reviewed composer to select or redact text. A direct investigation shortcut may include the matched diagnostic immediately. |
+| Consult another agent | On a configured study, check the selected visitors and every earlier answer chosen for sharing. Review and return visitors before closing the study. |
+| Keep a conversation | Use *Notebook Sub history* or the request card. A saved Notebook alone may omit the exact request, answer or prior revision. |
+
+### Check a reply before returning it
+
+On a managed study, inspect *Request details* or *Evidence for this answer* when available. A receipt can document the inputs and dialogue cutoff. Test whether the answer applied the assumption in question. Referring to the same Thread cannot establish scientific correctness.
+
+A study summary intended for Main has its own recipients. Read and edit the proposed handoff before closing. A queued return still needs a receiving Main turn. In installations with visiting agents or a separate working copy, their permissions and return procedures belong to those services.
+
+::: {.aside-tip}
+**A private copy can still contain the data.** Collapsing source, hiding requests and omitting visible paths cannot authorize public distribution. Inspect the complete HTML, embedded arrays, screenshots and downloadable files separately.
+:::
+
+## Test a Host connection {#host .sheet}
+
+**First identify where Jupyter runs.** A browser on your computer can display a server and kernel that both live inside a sandbox. Running the server on the Host changes where code, files and credentials can be reached.
+
+| Decision | Managed Jupyter in a sandbox | Jupyter server on the Host |
+|:--|:--|:--|
+| Where does ordinary Python run? | In the selected kernel, here inside the sandbox. | A local kernel uses its Host account’s access. |
+| How does a question travel? | The authenticated server uses its configured broker. | The operator maps the authenticated user to a reviewed Client and restricted endpoint in the sandbox. |
+| What happens to data? | Registered jobs return checked numbers. | Begin with selected text and an inert answer. A file path alone confers no data access. |
+| Which features follow? | Commissioned study, Rule and job capabilities only. | Only operations admitted for this connection. The managed job queue needs separate support. |
+
+### A safe first exercise
+
+1. **Before installation**, have the Host user inspect the exact Client code, installation effects and transport, then record the decision. Verify the Notebook extension and dependencies too. Keep approved copies and trust material outside sandbox-writable mounts. A virtual environment isolates dependencies, while the process retains account permissions.
+2. Have the operator verify the fixed SSH destination and endpoint, identity, host trust, allowed Profile and Thread, and recovery policy. Use a private, authenticated Jupyter instance and an empty trial folder. Keep login secrets outside cells and screenshots.
+3. Put `length_um = 2.0` in one synthetic Code cell. Choose *Explain this cell* and keep *Answer on request card*. Ask “Explain this scale in two sentences.” Check *Source to send* and the destination. Send once. Keep the handle in *Request details*. Choose **Receive**. Two micrometres means two millionths of a metre.
+4. Compare the request with its receipt. Check that unrelated cells, output and files were absent. Reconnect to the same conversation after closing the tab. Use *Recover an earlier Agent request → Recover read-only* with that handle. Stop on a missing handle or discrepancy. **Do not run returned code** during this trial.
+
+This exercise used two Linux accounts, a local test transport and a controlled answer. A fresh browser recovered the same result. Physical Host installation, actual SSH and the live agent remain to be verified together.
+
+## Recover without repeating work {#recover .sheet}
+
+| What happened | First action |
+|:--|:--|
+| The menu is missing or looks old | Save and reopen the Notebook. Ask the operator to check the loaded frontend and server extension. Restarting a kernel does not refresh the menu. |
+| A question seems stuck | Check the original request card or *Notebook Sub history*. The study can have an AI turn in progress. Inspect a job separately under *Sandbox Jobs*. |
+| An acknowledgement was lost | Use *Check status* or *Check for answer*. For a connected ordinary conversation, use *Recover an earlier Agent request* with the original handle. For a [preset](#return), use *Refresh jobs*. For a [project calculation](#project-jobs), use *Refresh project jobs* and *Inspect job* in the same study. |
+| A reply contains prose and code | Check the original answer and the proposed sequence. Copy only verified parts if a split is unavailable. Use [Check answer](#check-answer) to inspect a format error. |
+| An insertion is unavailable | Check that the original cell still exists, is selected, is writable and has the same source and Rule state. Preserve the receipt. |
+| A job option appears but fails | Verify that this server has the job broker and the chosen calculation. An ordinary conversation cannot activate it. |
+| A graph is missing | Check for saved PNG output. A browser canvas, temporary slider position or widget handle may leave no figure. Save a static plot for the chosen condition. |
+| Org comments disappear | Load the saved notes against the same path and text. Check *Earlier version* and annotation filters. Tab-only drafts cannot be recovered after closure. |
+| Export fails after editing | Keep a copy of your plan, save the Notebook and refresh the outline. Check labels, selected cells and the configured renderer. |
+
+### What this edition demonstrates
+
+The browser sessions used real Notebook controls, a scripted responder, preset workers and an isolated Python calculation. A calculation continued while two replies arrived on the same study. Restarting the disposable kernel did not move the saved result. A delayed reply left a different active cell intact. A separate data-loading run checked the saved rows. The example export preserved the PNG bytes in HTML and all decoded RGB pixels in PDF.
+
+The trial does not qualify every backend, service, browser or extension. A separate administrator must enable each optional route. These examples contain no private research material.
+
+## About these examples {#about .sheet}
+
+**Gunwoo Park** is the author and Project Director of [Agentic Workbench (wb)](https://github.com/gwpark-git/agentic-workbench-knowledge). He directed this interface and guide.
+
+The free-particle data come from the registered `free_diffusion` example. Seeded, independent Gaussian increments have variance $2D\,\Delta t$ in each coordinate. The mean and sample standard error use the path values at a fixed time. The saved result records $q=1$ µm⁻¹ along the first axis. Reuse the [actual JSON result](../examples/diffusion.json) to reproduce the plot. A seed alone cannot ensure identical floating-point results across platforms.
+
+### AI generation details {#provenance}
+
+OpenAI Codex assisted with implementation, writing, tests and illustrations under the Project Director’s direction. The model revision was unverified. This includes the examples and original `Walk.html` and `Walk.pdf` exports. Browser captures are cropped. Replies are scripted. The diffusion data and plot are actual computations. The calibration readings are invented.
+
+### Software and notices {#software}
+
+| Material | Citation or notice to retain |
+|:--|:--|
+| wb Notebook, Org reader, research-ui | Illustrated builds include Check answer on 0.8.0rc7, jobs on 0.8.0rc6, New and help on 0.8.0rc5, Org 0.3.1 and UI 0.2.0. Earlier panels on 0.7.0rc1 or 0.8.0rc2, Org 0.2.2 and UI 0.1.0. Preserve the [wb MIT license](LICENSE). |
+| wb-client 0.2.5, wb-python 0.8.1 and 0.9.0, wb-agent-interface 0.2.0 | Host exercise with 0.8.1, paired wheel test with 0.9.0, numeric worker. MIT. The optional managed service is separate. |
+| Codex CLI 0.175.0, bubblewrap 0.12.0 | Native tool and Linux isolation for the project test. Scripted answers, real Python. Apache-2.0 and LGPL-2.1-or-later. |
+| Jupyter Notebook 7.4.7, React 19.2.6, MathJax 3.2.2 | Notebook, reader and equations. BSD-3-Clause, MIT and Apache-2.0 respectively. Preserve notices when redistributing. |
+| batlow | Fabio Crameri, *Scientific colour maps* 8.0, 2023, doi 10.5281/zenodo.8035877. Palette via Callum Rollo’s cmcrameri 1.10 (MIT). |
+| CPython 3.13.5, NumPy 2.2.4, Matplotlib 3.10.1, wb-plot-styles 0.2.1 | Calculation and figure. PSF, BSD-3-Clause, Matplotlib and MIT with upstream style notices. |
+| wb-scientific-publishing 0.4.0, Quarto 1.8.26, Pandoc 3.6.3, Reveal.js 5.1.0 | Note, guide and slides. MIT for the wb template, Quarto and Reveal.js. GPL-2.0-or-later for Pandoc. Keep [third-party notices](THIRD_PARTY_NOTICES.md) with the edition. |
+| Chromium 156, Playwright Core 1.65.0, Node.js 24.22.2, Pillow 11.1.0, pypdf 7.1.1 and Poppler 25.03.0 | Rendering, browser checks, crops and PDF inspection. Chromium BSD and third-party terms, Apache-2.0, MIT, HPND, BSD-3-Clause and GPL-2.0-or-later respectively. |
+
+Check [file digests](#identities) and permission to share.
+
+## Identify an example file {#identities .sheet}
+
+The [diffusion result](../examples/diffusion.json) (`56663892`) records the inputs and the final mean squared displacement. The scale example uses [Walk.org](../examples/Walk.org) (`fe39b709`) and [calibration.png](../examples/calibration.png) (`8eda5f7d`). These are file fingerprints. Compute SHA-256 on an unchanged file in `examples` and compare the entire value. Contents, dates and browser-generated bytes can change on export.
+
+::: {#file-hashes}
+
+**File identities**
+
+| ID | File | Full SHA-256 |
+|---|---|---|
+| `116e56c6` | `Saved_diffusion.ipynb` | `116e56c6cd7c1819730b59f44c61e03c6dbb910ec69645587aa125fa1363ae6f` |
+| `952fb2ea` | `reading.html` | `952fb2eaac2d7966858bf1286fc41048074ffdead3a155a9896cc14150f9ed3e` |
+| `2dce1ec2` | `Motion.org` | `2dce1ec233e658427d66645b7168f5e701cf2633a4dc7d420f36288d6e3d5224` |
+| `361d1146` | `Diffusion.ipynb` | `361d1146f5fab846e8d801384bd36d085c7620f65c728e72313b7bafdf787a88` |
+| `56663892` | `diffusion.json` | `566638922088e182e6c70ff1b03efe7e38ab35d300aea06d87000cdb5952d976` |
+| `66224061` | `Walk.html` | `66224061e44b3cc95da6e139d6fbd57b708d7f8a6d87b6c2f1ca82e35f5d849c` |
+| `6d5cfb98` | `Walk.pdf` | `6d5cfb98b3b4e803524dd0f807b21c9b88eb8e8dd15d0bb7ca858ce2795d5b82` |
+| `73688eae` | `tree.json` | `73688eae14d56f7a5654659f5308930f820c8b4b8b118f014d7a453870090b57` |
+| `8eda5f7d` | `calibration.png` | `8eda5f7d100dd1ada3bb0706a61beec5cb4919ff8096d690e594665c2cbbaf53` |
+| `c342998d` | `Checks.org` | `c342998d0582bdd3f7c1f9da52fba267527d278a32ebce673b0bb9200d8bf09d` |
+| `d01749ef` | `With_plot.ipynb` | `d01749ef322151cace250e73e2064fe6c1c36571250e29dee4a9354701af408b` |
+| `bf20aee8` | `reading.pdf` | `bf20aee877ea9a6962093b639d443c5ef88f89d898882abfaf97c35ebf905438` |
+| `fe39b709` | `Walk.org` | `fe39b70976db5857a7e33054fddc77516bded13c143932bd6d7002d00fb36a65` |
+
+:::
+
+These examples are for local practice. Check bundled licenses and your distribution scope before sharing a copy. [Return to the beginning](#title-block-header) · [Software and notices](#software)

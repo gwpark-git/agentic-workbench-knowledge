@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tqILBk0T0KGol8oXtqw4Qur2XA2FqZIHZ1DHWF9z56w='; img-src data:">
+  <meta name="generator" content="Pandoc via Quarto 1.8.26">
+  <meta name="manual-source-sha256" content="16358b8b20529fba81b0cc1b5915110de0ecfa9612ebfcff130ff4f0a08d1d46">
+  <title>wb-client user manual</title>
+  <style>
+    :root { color-scheme: light; background: #f3f7fa; color: #182b42; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: #075279; text-underline-offset: .15em; }
+    :focus-visible { outline: 3px solid #176766; outline-offset: 3px; }
+    header { padding: 1rem clamp(1rem, 5vw, 4rem); background: #102d45; color: #fff; }
+    header a { color: #e0f1ff; }
+    .masthead { display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: .4rem 1.25rem; }
+    .edition { margin-left: auto; display: flex; justify-content: flex-end;
+      flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem;
+      text-align: right; font-size: .86rem; color: #d8e9f5; }
+    .edition-date { white-space: nowrap; }
+    header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
+    header strong { margin-right: .5rem; }
+    .skip { position: absolute; left: .5rem; top: .5rem; transform: translateY(-200%); }
+    .skip:focus { transform: none; padding: .5rem; background: #fff; color: #102d45; }
+    .layout { display: grid; grid-template-columns: minmax(11rem, 16rem) minmax(0, 77ch);
+      gap: clamp(1rem, 4vw, 3.5rem); max-width: 81rem; margin: 0 auto;
+      padding: 1.75rem clamp(1rem, 4vw, 3rem) 3rem; }
+    .outline { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem);
+      overflow: auto; align-self: start; padding: 1rem 1rem .75rem;
+      background: #eaf1f6; border: 1px solid #d4e2ea; border-radius: .5rem; font-size: .92rem; }
+    .outline p { margin: 0; font-weight: 650; }
+    .outline ul { list-style: none; margin: .45rem 0 0; padding: 0; }
+    .outline li > ul { margin-top: .15rem; }
+    .outline a { display: block; padding: .4rem .45rem; border-radius: .25rem;
+      text-decoration: none; line-height: 1.35; }
+    .outline > ul > li > a { font-weight: 650; }
+    .outline li + li { border-top: 1px solid #d4e2ea; }
+    .outline li > ul > li > a { padding-left: .9rem; }
+    .outline a:hover, .outline a:focus-visible { background: #dbeaf1; }
+    main { min-width: 0; background: #fff; padding: clamp(1rem, 4vw, 2.75rem);
+      border: 1px solid #dce7ed; border-radius: .65rem; overflow-wrap: anywhere; }
+    main h1, main h2, main h3 { color: #102d45; line-height: 1.22; }
+    h1 { margin-top: 0; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -.025em; }
+    h2 { margin-top: 2.15em; padding-bottom: .35rem; border-bottom: 2px solid #dae9ec; font-size: 1.45rem; }
+    section { scroll-margin-top: 1rem; }
+    section:target > h2 { border-color: #178080; }
+    code { font-family: ui-monospace, monospace; font-size: .92em; }
+    :not(pre) > code { background: #edf4f6; padding: .08em .28em; border-radius: .2rem; }
+    pre { overflow-x: auto; overflow-wrap: normal; padding: 1rem; margin: 1rem 0;
+      background: #edf4f6; border: 1px solid #dce9ed; border-radius: .45rem; line-height: 1.5; }
+    pre code { font-size: .85em; }
+    .copy-tools { display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: flex-end; gap: .25rem .65rem; margin: 1rem 0 .35rem;
+      color: #304e62; font-size: .83rem; }
+    .copy-tools + pre { margin-top: 0; }
+    .practice-sheet pre.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .practice-sheet pre.text code { font: inherit; }
+    .copy-tools button { padding: .25rem .55rem; border: 1px solid #a9c4d3;
+      border-radius: .3rem; background: #f5fafc; color: #163b51;
+      font: inherit; cursor: pointer; }
+    .copy-tools button:hover { background: #e6f2f7; }
+    .copy-buffer { position: fixed; inset: 0 auto auto 0; width: 1px;
+      height: 1px; opacity: 0; pointer-events: none; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .93rem; }
+    th, td { text-align: left; padding: .6rem .7rem; border: 1px solid #d8e4e9; vertical-align: top; }
+    th { background: #eaf2f5; }
+    hr { border: 0; border-top: 1px solid #d8e4e9; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem; }
+      .outline { position: static; max-height: none; }
+    }
+    @media print {
+      .layout { display: block; padding: 0; }
+      header, .outline, .skip, .copy-tools { display: none; }
+      main { padding: 0; border: 0; }
+      pre { white-space: pre-wrap; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#manual-content">Skip to manual</a>
+  <header class="masthead">
+    <nav aria-label="Documentation formats">
+      <strong>wb-client documentation</strong>
+      <a href="SUMMARY.html">Reveal.js summary</a>
+      <a href="SUMMARY.pdf">PDF summary</a>
+      <a href="USER_MANUAL.md">Markdown source</a>
+    </nav>
+    <div class="edition">
+      <span class="edition-date">Package 0.2.3 · Documentation edition <time datetime="2026-11-26">2026-11-26</time></span>
+      <a href="#documentation-provenance">Documentation provenance</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="outline" aria-labelledby="outline-heading">
+      <p id="outline-heading">On this page</p>
+      <ul>
+      <li><a href="#wb-client-user-manual"
+      id="toc-wb-client-user-manual">wb-client user manual</a>
+      <ul>
+      <li><a href="#where-things-run" id="toc-where-things-run">Where
+      things run</a></li>
+      <li><a href="#review-and-install-on-the-host"
+      id="toc-review-and-install-on-the-host">1. Review and install on
+      the Host</a></li>
+      <li><a href="#make-the-first-read-only-call"
+      id="toc-make-the-first-read-only-call">2. Make the first read-only
+      call</a></li>
+      <li><a href="#select-a-thread-and-submit-one-approved-request"
+      id="toc-select-a-thread-and-submit-one-approved-request">3. Select
+      a Thread and submit one approved request</a></li>
+      <li><a href="#reconnect-and-retrieve-an-inert-result"
+      id="toc-reconnect-and-retrieve-an-inert-result">4. Reconnect and
+      retrieve an inert result</a></li>
+      <li><a href="#recover-without-replay"
+      id="toc-recover-without-replay">5. Recover without replay</a></li>
+      <li><a href="#interactive-python-and-jupyter"
+      id="toc-interactive-python-and-jupyter">Interactive Python and
+      Jupyter</a></li>
+      <li><a href="#payload-and-scope-limits"
+      id="toc-payload-and-scope-limits">Payload and scope
+      limits</a></li>
+      <li><a href="#practice-tests-and-agent-requests"
+      id="toc-practice-tests-and-agent-requests">Practice tests and
+      Agent requests</a></li>
+      <li><a href="#verification-and-references"
+      id="toc-verification-and-references">Verification and
+      references</a></li>
+      <li><a href="#documentation-provenance"
+      id="toc-documentation-provenance">Documentation
+      provenance</a></li>
+      </ul></li>
+      </ul>
+    </nav>
+    <main id="manual-content" tabindex="-1">
+      <section id="wb-client-user-manual" class="level1">
+      <h1>wb-client user manual</h1>
+      <p><strong>Python package 0.2.3 · Wire protocol v1</strong></p>
+      <p>Use <code>wb-client</code> from a Host Python process to list
+      approved workbench Profiles and, when authorized, submit a request
+      to an existing Sandbox Thread and retrieve its result. Start with
+      an offline installation check and one Profile-list call.</p>
+      <p><a href="PRACTICE_TESTS.html">Practice tests</a> · <a
+      href="SUMMARY.html">Summary slides</a> · <a
+      href="SUMMARY.pdf">Summary PDF</a> · <a href="API.org">Python
+      API</a> · <a href="VERIFICATION.org">Deployment and
+      verification</a></p>
+      <section id="where-things-run" class="level2">
+      <h2>Where things run</h2>
+      <pre class="text"><code>Host Python                         Docker Sandbox
++----------------------+            +-----------------------------------+
+| wb_client            |  SSH/JSON  | wb-python-endpoint                |
+| selected text only   | ---------&gt; | account and operation policy      |
+| inert text and bytes | &lt;--------- | existing wb Profile/Thread/Agent  |
++----------------------+            +-----------------------------------+</code></pre>
+      <p>The Sandbox owns the Thread, queue, Agent execution, approvals
+      and results. Your Host process supplies the message and any
+      context strings you select. The Client does not collect Host
+      files, notebook cells, kernel variables or environment variables
+      as context. Returned code and artifacts are data. Each standard
+      transport exchange invokes OpenSSH with the fixed
+      <code>wb-python-endpoint</code> command. An ordinary SSH login may
+      have broader account rights. The operator must review the actual
+      account, fixed command binding and endpoint policy before a live
+      test. Existing Sandbox wb workflows can run independently of the
+      Host Client.</p>
+      </section>
+      <section id="review-and-install-on-the-host" class="level2">
+      <h2>1. Review and install on the Host</h2>
+      <p>You need Python 3.11 or later with <code>venv</code> and pip.
+      The package has no Python runtime dependencies. Live access also
+      requires POSIX OpenSSH at <code>/usr/bin/ssh</code> and one
+      approved route. Docker Sandbox mode uses a separately trusted
+      <code>sbx</code> executable and its existing daemon and Host
+      state.</p>
+      <p>Read the <a href="HOST_REVIEW.org">Host review procedure</a>
+      before installing. Review the exact wheel and its source, then
+      manually copy the wheel and any separately reviewed examples to a
+      Host-owned directory outside all Sandbox-writable mounts. Verify
+      this boundary against the actual mount configuration. A venv
+      isolates dependencies. The installed package still runs with the
+      Host user’s permissions.</p>
+      <p>Run the following in a fresh Host terminal after the review.
+      Replace the directory and digest placeholders with your own
+      reviewed values. Obtain the approved digest through a trusted
+      record independent of the copied wheel. The SHA-256 check confirms
+      byte identity with that record.</p>
+      <pre class="sh"><code>cd /path/to/host-only/wb-client-review || exit 1
+WB_CLIENT_WHEEL=wb_client-0.2.3-py3-none-any.whl
+WB_CLIENT_APPROVED_SHA256=replace_with_the_approved_wheel_sha256
+python3 -I - &quot;$WB_CLIENT_WHEEL&quot; &quot;$WB_CLIENT_APPROVED_SHA256&quot; &lt;&lt;&#39;PY&#39; || exit 1
+import hashlib
+import sys
+from pathlib import Path
+
+actual = hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()
+if actual != sys.argv[2]:
+    raise SystemExit(f&quot;Wheel SHA-256 mismatch. Observed {actual}&quot;)
+print(f&quot;Wheel SHA-256 verified: {actual}&quot;)
+PY
+python3 -I -m venv .venv || exit 1
+.venv/bin/python -I -m pip install --no-index --no-deps &quot;./$WB_CLIENT_WHEEL&quot; || exit 1
+.venv/bin/python -I -B -c &#39;import wb_client; print(wb_client.__version__); print(wb_client.__file__)&#39;</code></pre>
+      <p>Expect <code>0.2.3</code> and a module path under the new
+      <code>.venv</code>. This check uses a local wheel and makes no SSH
+      exchange. If the hash, version or path is unexpected, stop and
+      correct the artifact or environment before proceeding. If you also
+      have the reviewed source checkout,
+      <code>python3 -B -m unittest discover -s tests -v</code> from that
+      checkout runs the local and synthetic Client tests. Run them only
+      in an environment approved for their local subprocesses. They
+      establish no live Host connection. The pure <a
+      href="../examples/generated_result.py">generated-result
+      example</a> can run offline with
+      <code>/path/to/host-only/wb-client-review/.venv/bin/python -I -B examples/generated_result.py</code>
+      from the reviewed source root. Its output includes
+      <code>inert_text_only</code> and
+      <code>independently_verified: false</code>.</p>
+      </section>
+      <section id="make-the-first-read-only-call" class="level2">
+      <h2>2. Make the first read-only call</h2>
+      <p>First confirm that the Sandbox operator has deployed the
+      <code>wb-python</code> Endpoint and allowed
+      <code>profile.list</code> for the intended account and Profile.
+      Installing this Host Client wheel supplies the caller. The
+      separate <code>wb-python</code> package supplies
+      <code>wb-python-endpoint</code> inside the Sandbox.</p>
+      <p>For an existing Docker Sandbox, the operator can check the
+      command lookup from the Host. Replace <code>ExampleSandbox</code>
+      with the actual Sandbox name.</p>
+      <pre class="sh"><code>sbx exec ExampleSandbox sh -c &#39;command -v wb-python-endpoint&#39;</code></pre>
+      <p>A path shows that the command resolves in the exec environment.
+      If no path is printed, check whether the reviewed
+      <code>wb-python</code> distribution is installed in the intended
+      Sandbox Python environment and whether its executable is available
+      there. A virtual environment outside that shell’s
+      <code>PATH</code> can still be used through an absolute path in
+      the approved SSH binding.</p>
+      <p>The operator must separately check the authenticated SSH path.
+      It must launch the fixed Endpoint with the trusted private policy
+      selected inside the Sandbox. The Endpoint’s <code>--policy</code>
+      is a deployment argument. The Host sends the structured request
+      over stdio. For the first read, permit only
+      <code>profile.list</code> and the selected Profile, without
+      admitting any native Thread. The Endpoint reads one request,
+      replies and exits. The existing SSH transport starts it for each
+      call. Use the <a href="VERIFICATION.org">deployment checklist</a>
+      before attempting the live read.</p>
+      <p>Run the example from the Host-only installation directory. Save
+      this block as <code>connection.py</code>, fill in the
+      operator-supplied settings, and run
+      <code>.venv/bin/python -B connection.py</code> from that
+      directory.</p>
+      <pre class="python"><code>from wb_client import Client, ClientError, SandboxSSHTransport
+
+
+def make_client():
+    return Client(SandboxSSHTransport(
+        &quot;ExampleSandbox.sbx&quot;,
+        user=&quot;_default_user_&quot;,
+        hostname=&quot;examplesandbox.sbx&quot;,
+        port=22,
+        sbx_executable=&quot;/opt/homebrew/bin/sbx&quot;,
+        sbx_home=&quot;/absolute/path/to/approved/sbx-state-home&quot;,
+    ))
+
+
+if __name__ == &quot;__main__&quot;:
+    try:
+        with make_client() as client:
+            print([profile.name for profile in client.profiles()])
+    except ClientError as error:
+        raise SystemExit(f&quot;{error.code}: {error.message}&quot;) from None</code></pre>
+      <p>These settings illustrate the adapter for the reported Docker
+      <code>sbx</code> 0.54 route. Use the approved Sandbox target,
+      effective SSH user, hostname and port. <code>sbx_home</code> is
+      the absolute Host home needed by the selected tool for existing
+      daemon state. Set <code>host_key_alias</code> only when the
+      approved route uses one. The adapter reads no ambient SSH
+      configuration. OpenSSH invokes the selected <code>sbx</code>
+      binary through fixed proxy and known-hosts helpers. The Host must
+      trust that binary, the daemon and its Host key source.</p>
+      <p>For an approved <strong>direct SSH</strong> deployment, replace
+      the imports and factory above with this block and keep the same
+      <code>if __name__</code> block. Obtain the direct address, account
+      and trust/key file paths from the operator.</p>
+      <pre class="python"><code>from wb_client import Client, ClientError, SSHTransport
+
+
+def make_client():
+    return Client(SSHTransport(
+        &quot;sandbox.example&quot;,
+        user=&quot;approved-account&quot;,
+        port=22,
+        known_hosts=&quot;/absolute/path/to/approved/known_hosts&quot;,
+        identity_file=&quot;/absolute/path/to/approved/identity_key&quot;,
+    ))</code></pre>
+      <p>Constructing the Client is local. The first exchange is
+      <code>client.profiles()</code>; <code>client.connect()</code>
+      would perform the same Profile-list check. Expect a Python list of
+      visible Profile names. An empty list indicates an empty visible
+      scope. On <code>operation_not_authorized</code>, have the operator
+      check the account’s endpoint policy. For transport or trust
+      failures, check the approved local tool, host key source and
+      account-to-endpoint binding. Keep the strict Host key checks
+      enabled.</p>
+      <p>For a staged check with JSON output, use the separately
+      reviewed <a href="../verification/host_probe.py">Host probe</a>.
+      Copy it beside <code>connection.py</code> and run the following
+      instead of the Python example, using the same approved route
+      values. It returns the version and <code>profiles</code> on
+      success or structured error metadata and exit code 3 on a Client
+      error. Adding <code>--profile NAME</code> requests a separate
+      <code>profile.inspect</code> call and requires its own
+      admission.</p>
+      <pre class="sh"><code>.venv/bin/python -I -B host_probe.py read --transport sandbox \
+  --host ExampleSandbox.sbx --user _default_user_ --hostname examplesandbox.sbx \
+  --port 22 --sbx-executable /opt/homebrew/bin/sbx \
+  --sbx-home /absolute/path/to/approved/sbx-state-home</code></pre>
+      <p>Keep probe output on the Host until you review it for sharing.
+      The deployment checklist covers the expected account, Profile and
+      endpoint checks. <a href="VERIFICATION.org">Staged
+      verification</a></p>
+      </section>
+      <section id="select-a-thread-and-submit-one-approved-request"
+      class="level2">
+      <h2>3. Select a Thread and submit one approved request</h2>
+      <p>The first read-only check ends above. Continue only with an
+      expressly approved synthetic request and an existing Profile and
+      Thread selected for submission. The endpoint must admit
+      <code>session.attach</code> and <code>request.submit</code>. The
+      optional <code>profile.inspect</code> and
+      <code>session.list</code> operations have their own admission. If
+      approved, run this discovery block in
+      <code>.venv/bin/python -B</code> from the same directory. Replace
+      the example Profile name with the one you intend to inspect. Ask
+      the operator for the exact Thread ID if there is no suitable
+      visible Thread or listing is unavailable.</p>
+      <pre class="python"><code>from connection import make_client
+
+with make_client() as client:
+    print(client.profile(&quot;approved-profile&quot;).inspect())
+    for session in client.sessions():
+        print(session.profile, session.thread_id)</code></pre>
+      <p>Save the following as <code>submit_request.py</code> beside
+      <code>connection.py</code>. Run
+      <code>.venv/bin/python -B submit_request.py</code> once and supply
+      the operator-confirmed values. The only model input in this
+      example is the fixed synthetic message and one explicit context
+      string. A stateless connection may leave a Thread unloaded. When
+      it needs same-Thread resume and <code>session.resume</code> is
+      approved, use <code>resume=True</code> <strong>inside the submit
+      call</strong>.</p>
+      <pre class="python"><code>import json
+
+from connection import make_client
+from wb_client import ClientError
+
+profile = input(&quot;Approved Profile name: &quot;).strip()
+thread = input(&quot;Approved native Thread ID: &quot;).strip()
+if not profile or not thread:
+    raise SystemExit(&quot;A Profile and Thread are required.&quot;)
+
+try:
+    with make_client() as client:
+        session = client.attach(profile, thread)
+        request = session.submit(
+            &quot;Return the square of 7 and explain the calculation.&quot;,
+            context=[&quot;Use a synthetic scalar example.&quot;],
+        )
+        print(json.dumps({&quot;handle&quot;: request.handle, &quot;native&quot;: request.native}))
+except ClientError as error:
+    print(json.dumps(error.as_dict()))
+    raise SystemExit(1) from None</code></pre>
+      <p>A returned handle and native queue acknowledgement establish
+      submission. Record the handle and native IDs in your Host-only
+      notes, then let the Python process exit. The Sandbox may start the
+      Turn automatically. If the request remains queued, ask the
+      operator whether an explicit start is needed and admitted. The
+      staged probe has no start action.</p>
+      <p>For an explicit approved <code>request.start</code> after
+      native queue/idle checks, use the existing handle. An
+      independently approved same-Thread resume uses the existing
+      Session reference. These snippets are separate actions. Run only
+      the one the operator approved. Both start from the same Host-only
+      directory.</p>
+      <pre class="python"><code>from connection import make_client
+
+with make_client() as client:
+    handle = input(&quot;Approved existing request handle: &quot;).strip()
+    print(client.request(handle).start())</code></pre>
+      <pre class="python"><code>from connection import make_client
+
+with make_client() as client:
+    profile = input(&quot;Approved Profile name: &quot;).strip()
+    thread = input(&quot;Approved native Thread ID: &quot;).strip()
+    session = client.attach(profile, thread).resume()
+    print(session.profile, session.thread_id, session.session_id)</code></pre>
+      <p>For either action, stop on <code>ClientError</code> and
+      reconcile the original reference before taking further action. The
+      start response concerns the existing request. Resume should retain
+      the selected Profile and Thread. A separate resume can leave the
+      Thread unloaded again before a later exchange.</p>
+      </section>
+      <section id="reconnect-and-retrieve-an-inert-result"
+      class="level2">
+      <h2>4. Reconnect and retrieve an inert result</h2>
+      <p>Save this as <code>read_result.py</code> and run it in a new
+      process using <code>.venv/bin/python -B read_result.py</code>.
+      Supply the published handle, expected Profile and Thread from your
+      notes. The same principal needs admission to
+      <code>request.status</code>, <code>request.events</code> and
+      <code>request.result</code>. Optional download also needs
+      <code>request.artifact</code>.</p>
+      <pre class="python"><code>import json
+
+from connection import make_client
+from wb_client import ClientError
+
+handle = input(&quot;Published request handle: &quot;).strip()
+profile = input(&quot;Expected Profile name: &quot;).strip()
+thread = input(&quot;Expected native Thread ID: &quot;).strip()
+if not all((handle, profile, thread)):
+    raise SystemExit(&quot;Handle, Profile and Thread are required.&quot;)
+
+try:
+    with make_client() as client:
+        request = client.request(handle)
+        status = request.status()
+        native = status[&quot;native&quot;]
+        if (native[&quot;profile&quot;], native[&quot;thread_id&quot;]) != (profile, thread):
+            raise SystemExit(&quot;The handle does not match the selected Thread.&quot;)
+        print(status[&quot;state&quot;], request.native)
+        print(&quot;Events in snapshot:&quot;, len(request.events()[&quot;events&quot;]))
+        if status[&quot;state&quot;] in {&quot;completed&quot;, &quot;failed&quot;, &quot;interrupted&quot;}:
+            result = request.result()
+            for message in result[&quot;messages&quot;]:
+                print(repr(message[&quot;text&quot;]))
+            descriptors = result[&quot;artifacts&quot;]
+            for descriptor in descriptors:
+                print(descriptor)
+            if descriptors:
+                artifact_id = input(&quot;Approved artifact ID (blank to skip): &quot;).strip()
+                if artifact_id:
+                    artifact = request.artifact(artifact_id)
+                    print(&quot;Verified bytes in memory:&quot;, len(artifact.data))
+except ClientError as error:
+    print(json.dumps(error.as_dict()))
+    raise SystemExit(1) from None</code></pre>
+      <p>A nonterminal snapshot is a checkpoint. Read the
+      <strong>same</strong> handle again later. Events are a snapshot
+      with no durable replay. A terminal result may contain messages,
+      artifacts, both or neither. Artifacts use registered IDs, not
+      paths. The Client checks the download against the terminal
+      descriptor and verifies its byte count and digest. A fresh Request
+      establishes its own first observation. The endpoint still supplies
+      native provenance. The result-read path may append server-side
+      correlation records without changing the Agent’s lifecycle.</p>
+      <p>For a completed request with a structured
+      <code>wb.generated-result.v1</code> reply,
+      <code>request.generated()</code> returns parsed inert Python
+      source, provenance and descriptors from the validated result. It
+      requires a unique final answer unless you pass an observed
+      <code>item_id</code>. You can call it inside the existing
+      <code>with</code> block above after checking the Profile and
+      Thread. An ordinary prose reply is valid result text and will fail
+      structured parsing. Validation in the reply is agent-reported.
+      Review and execution of any returned code are separate actions. <a
+      href="API.org#wbpy-client-generated">Generated-result
+      format</a></p>
+      <p>For an approved follow-up, select the <strong>same</strong>
+      Profile and Thread with a new explicit message. Record the
+      resulting new handle and observe its Turn separately. Closing a
+      Client releases its transport resources without cancelling Sandbox
+      work. Actual Host-disconnect survival and Session continuity
+      depend on the deployed Sandbox and remain part of live
+      verification.</p>
+      </section>
+      <section id="recover-without-replay" class="level2">
+      <h2>5. Recover without replay</h2>
+      <table>
+      <colgroup>
+      <col style="width: 50%" />
+      <col style="width: 50%" />
+      </colgroup>
+      <thead>
+      <tr>
+      <th>Observation</th>
+      <th>Next action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td><code>acceptance_unknown</code> after a mutation, handle
+      available</td>
+      <td>Keep <code>known_reference</code> and read the same handle in
+      a fresh process.</td>
+      </tr>
+      <tr>
+      <td>Queue/client IDs available, handle missing</td>
+      <td>Give the IDs to the authorized operator for reconciliation
+      with existing Sandbox records.</td>
+      </tr>
+      <tr>
+      <td>ACK entirely missing</td>
+      <td>Preserve the selected Profile and Thread. Have the operator
+      inspect existing records. The correlation ID has no public lookup
+      or idempotency function.</td>
+      </tr>
+      <tr>
+      <td>Request failed or was interrupted</td>
+      <td>Read its result and use the established operator path for any
+      approval or input.</td>
+      </tr>
+      <tr>
+      <td>Status polling expired</td>
+      <td>Poll the same handle later. The timeout neither cancels nor
+      resubmits the request.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The Client does not automatically replay mutations. Even a
+      transport failure can follow native acceptance. A missing
+      trustworthy match leaves acceptance unresolved. <a
+      href="API.org">Detailed error and recovery contract</a></p>
+      </section>
+      <section id="interactive-python-and-jupyter" class="level2">
+      <h2>Interactive Python and Jupyter</h2>
+      <p>Use the same installed Python kernel environment if you import
+      the Client in Jupyter. Submit from one cell, then inspect the
+      saved handle from later cells. Every SSH exchange is synchronous.
+      <code>request.wait(timeout=30)</code> occupies the calling thread
+      and sets a polling budget. Individual exchanges have separate
+      timeouts, so total elapsed time can exceed that budget. Serialize
+      calls sharing a Client, its references or its transport, including
+      <code>close()</code>. In a background UI, route those calls
+      through one worker or one external lock.</p>
+      <p><code>client.capabilities()</code> describes static library
+      support and needs no connection. Effective permission comes from
+      endpoint policy. This Client does not create Sessions, reply to
+      approvals or user input, cancel requests, replay events or
+      discover the Sandbox template catalog.</p>
+      </section>
+      <section id="payload-and-scope-limits" class="level2">
+      <h2>Payload and scope limits</h2>
+      <p>A message may contain up to 32 KiB of UTF-8. You can include up
+      to eight explicit text fragments of 16 KiB each, within the 64 KiB
+      total wire request limit. The complete response limit is 2 MiB and
+      a decoded artifact can be at most 1 MiB. Supported artifact types
+      are plain text, Python source, JSON, PNG and PDF. Keep bulk
+      research data in its own workflow.</p>
+      <p>Profile and Session lists reflect the admitted policy scope,
+      with up to 32 Profiles and 32 Threads. They can be empty. When a
+      list exceeds the v1 ceiling, the contract calls for refusal.
+      Review the exact limits before designing a workflow around large
+      responses. <a
+      href="../protocol/v1/CONTRACT.md#fixed-v1-ceilings">Wire
+      limits</a></p>
+      </section>
+      <section id="practice-tests-and-agent-requests" class="level2">
+      <h2>Practice tests and Agent requests</h2>
+      <p>Use the <a href="PRACTICE_TESTS.html">practical verification
+      worksheet</a> to record your environment, expected results,
+      observed results and evidence separately. It covers installation,
+      the first JSON read, local plotting and three separately approved
+      live exercises. The workbook’s <a
+      href="PRACTICE_TESTS.json">editable source</a> describes planned
+      actions. The <a href="PRACTICE_TESTS.md">Markdown worksheet</a>
+      has the blank results fields if you prefer to fill them in as
+      text.</p>
+      <section id="select-your-session-profile" class="level3">
+      <h3>Select your Session Profile</h3>
+      <p>In the Host-only directory with the reviewed
+      <code>connection.py</code> from step 2, run this in
+      <code>.venv/bin/python -B</code>. The operator must already have
+      approved the read-only route. Select one name returned by the
+      Sandbox. You can create a local Profile reference immediately. For
+      submission or a follow-up, choose the exact admitted native Thread
+      from the operator separately.</p>
+      <pre class="python"><code>from connection import make_client
+
+with make_client() as client:
+    names = [profile.name for profile in client.profiles()]
+    print(&quot;Visible Profiles:&quot;, names)
+    chosen = input(&quot;Session Profile from this list: &quot;).strip()
+    if chosen not in names:
+        raise SystemExit(&quot;Choose a visible Profile or check the approved scope.&quot;)
+    selection = client.profile(chosen)
+    print(&quot;Selected Profile:&quot;, selection.name)</code></pre>
+      <p>A Session Profile identifies your work grouping. An Agent
+      Profile identifies a specialist role. The public Client API
+      selects a wb Profile and existing Thread. With an approved
+      submission, put the roles you want in your message, for example,
+      “use an available plotting specialist and ask a reviewer to check
+      the code.” The Sandbox determines whether those roles exist and
+      may participate. Record actual role use from available native
+      evidence or as an Agent-reported result. The Client has no
+      separate role-dispatch command.</p>
+      <p>Use the worksheet prompts with step 3 and step 4. For a
+      structured-code exercise, use the handle from that single
+      submission and <code>request.generated()</code> after completion.
+      Compare the returned source against the fixed oracle. Approval to
+      retrieve source leaves execution as a separate decision. With a
+      list-only policy, stop after the Profile list. The live examples
+      need an approved test Thread and operations.</p>
+      </section>
+      <section id="run-the-synthetic-personal-style-plot-offline"
+      class="level3">
+      <h3>Run the synthetic personal-style plot offline</h3>
+      <p>The <a href="../examples/personal_sine.py">personal sine
+      example</a> uses the Workbench <code>wb-plot-styles</code>
+      personal color preset. Its explicit codes are
+      <strong><code>#185562</code></strong> for sine and
+      <strong><code>#e19752</code></strong> for the optional dashed
+      cosine. They are sampled from authentic <code>cmcrameri</code>
+      batlow at 0.2 and 0.7. The input is synthetic over 0 to 2π
+      radians. See the <a href="assets/personal-sine.png">rendered sine
+      PNG</a>.</p>
+      <p>From the Client source root use a separate, reviewed plotting
+      environment with <code>wb-plot-styles</code>, Matplotlib, NumPy
+      and the <code>cmcrameri</code> palette. Replace the illustrative
+      Python path with that environment’s interpreter. Use unused
+      filenames in an existing output directory.</p>
+      <pre class="sh"><code>/path/to/plotting-venv/bin/python -B examples/personal_sine.py --output sine.png
+/path/to/plotting-venv/bin/python -B examples/personal_sine.py --with-cosine --output sine-cosine.png</code></pre>
+      <p>Each command writes its named PNG and prints the style, colors
+      and five sine checkpoints. At quarter turns, the sine values are
+      0, 1, 0, −1 and 0 within floating-point tolerance. The comparison
+      adds the dashed second curve. The script refuses to overwrite an
+      existing PNG. It performs no live request.</p>
+      </section>
+      </section>
+      <section id="verification-and-references" class="level2">
+      <h2>Verification and references</h2>
+      <p>The 0.2.3 documentation covers the Client’s source interface.
+      Local and synthetic checks cannot establish the actual Host SSH
+      route, account restriction, mount isolation or live native
+      continuity. Begin live verification with only an admitted
+      <code>profile.list</code>. Follow the staged plan for subsequent
+      authorized tests.</p>
+      <ul>
+      <li><a href="API.org">Python API and limits</a>, <a
+      href="../protocol/v1/CONTRACT.md">wire contract v1</a>, and <a
+      href="COMPATIBILITY.org">compatibility testing</a></li>
+      <li><a href="../SECURITY.md">Security model</a>, <a
+      href="RELEASE.org">release ownership</a>, and <a
+      href="VERIFICATION.org">staged deployment checks</a></li>
+      </ul>
+      </section>
+      <section id="documentation-provenance" class="level2">
+      <h2>Documentation provenance</h2>
+      <table>
+      <colgroup>
+      <col style="width: 50%" />
+      <col style="width: 50%" />
+      </colgroup>
+      <thead>
+      <tr>
+      <th>Role or environment</th>
+      <th>Recorded for this edition</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>AI documentation</td>
+      <td>OpenAI Codex, model <code>gpt-6.2-sol</code></td>
+      </tr>
+      <tr>
+      <td>Version and documentation edition</td>
+      <td>Package 0.2.3 · 2026-11-26</td>
+      </tr>
+      <tr>
+      <td>Documentation oversight</td>
+      <td>Communication Agent role held by the integrating Agent, OpenAI
+      Codex</td>
+      </tr>
+      <tr>
+      <td>Documentation review</td>
+      <td>Separately assigned Communication Agent,
+      <code>P-Communication</code></td>
+      </tr>
+      <tr>
+      <td>Codex environment</td>
+      <td>Codex TUI in Docker Sandbox. The Thread startup record
+      identifies Codex CLI 0.171.0.</td>
+      </tr>
+      <tr>
+      <td>Documentation workflow</td>
+      <td>wb-plugins Publication Support, Documentation System 0.5.4,
+      with the local document-format and provenance rules</td>
+      </tr>
+      <tr>
+      <td>Verification scope</td>
+      <td>Documentation links, navigation, code-example syntax and
+      rendering. Use the staged deployment checks to establish the
+      actual Host SSH route and access scope.</td>
+      </tr>
+      <tr>
+      <td>Project Director</td>
+      <td>Gunwoo Park, project owner and documentation decision
+      authority</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><a href="../LICENSE">Project license</a> · <a
+      href="SUMMARY.html">Reveal.js summary</a> · <a
+      href="SUMMARY.pdf">PDF summary</a></p>
+      </section>
+      </section>
+    </main>
+  </div>
+  <script>
+    function copyThroughSelection(text, button) {
+      const field = document.createElement("textarea");
+      field.className = "copy-buffer";
+      field.value = text;
+      field.readOnly = true;
+      document.body.append(field);
+      field.select();
+      field.setSelectionRange(0, text.length);
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        button.focus({ preventScroll: true });
+      }
+    }
+
+    const copyable = "main pre.python > code, main pre.sh > code, "
+      + '.practice-sheet main section[id^="reference-input-or-prompt"] pre.text > code';
+    for (const code of document.querySelectorAll(copyable)) {
+      const block = code.parentElement;
+      const toolbar = document.createElement("div");
+      toolbar.className = "copy-tools";
+      const status = document.createElement("span");
+      status.setAttribute("role", "status");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = block.classList.contains("text") ? "Copy text" : "Copy code";
+      toolbar.append(status, button);
+      block.before(toolbar);
+      button.addEventListener("click", async () => {
+        status.textContent = "";
+        const text = code.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          try {
+            if (!copyThroughSelection(text, button)) throw new Error("Copy unavailable");
+          } catch {
+            status.textContent = "Copy unavailable. Select and copy the code manually.";
+            return;
+          }
+        }
+        status.textContent = "Copied";
+      });
+    }
+  </script>
+</body>
+</html>

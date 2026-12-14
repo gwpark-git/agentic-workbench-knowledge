@@ -1,0 +1,11 @@
+{
+  "name": "wb-notebook",
+  "version": "0.8.0-rc.8",
+  "private": true,
+  "engines": {"node": "^20.17.0 || >=22.9.0"},
+  "packageManager": "npm@11.21.2",
+  "scripts": {"build": "node build.cjs"},
+  "devDependencies": {"webpack": "5.110.3"},
+  "license": "MIT",
+  "jupyterlab": {"extension": true, "schemaDir": "schema"}
+}

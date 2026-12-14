@@ -4,23 +4,256 @@
 **A Modular and Composable Framework for Reproducible Computational Research: An Agentic Workbench for Theory and Modeling**
 
 **Author:** Dr. Gunwoo Park  
-Independent Researcher for Theory, Modeling, and Computational Science of Soft Matters and Rheology
+Independent Researcher in Theory, Modeling, and Computational Science of Soft Matter and Rheology
 
 For questions, collaboration, or feedback regarding the Agentic Workbench, please mention it within this project. Documentation in other wb-packages is largely generated with AI under my direction.
 
 **Date:** 13 Nov. 2026
+**Update:** 14 Dec. 2026
 
-## Related wb repositories
+## Public Release v1.0.0 - 14 Dec. 2026
 
-- [wb-plugins](https://github.com/gwpark-git/wb-plugins)
-  — Reusable logical tools and protocols for Agentic AI environments.
+After about two months of development, I have finally decided to release the main repository of the agentic-workbench-knowledge (wb) project to the public.
 
-- [wb-templates](https://github.com/gwpark-git/wb-templates)
-  — Reusable scientific and computational templates.
+This repository provides the backbone of the project, together with two related projects, [wb-plugins](https://github.com/gwpark-git/wb-plugins) and [wb-templates](https://github.com/gwpark-git/wb-templates), as well as an additional application interface through Jupyter Notebook.
 
-- wb-applications (under development)
+Note that the Jupyter interface is an optional application. I have included it here because it has become one of the most effective ways to integrate scientific discussions with interactive research tools. Of course, terminal access to the agentic environment (I am using Codex on Docker sbx) remains my main interface for most development work.
 
-# Before Reading My Letter...
+While detailed documentation is available for each corresponding project, I would like to give you a brief overview of what this package does and how I actually use it.
+
+### What does Agentic Workbench (wb) do?
+
+This is an additional working environment built on top of existing agentic AI environments.
+
+The current project aims to provide an environment in which I can
+
+- **Continuously work on several independent research subjects**, each with its own scientific context, history, and working conventions (Session Profiles)
+
+- **Preserve and reuse scientific knowledge**, including theoretical developments, previous discussions, computational results, and methodological decisions.
+
+- **Develop and reuse computational tools** based on my own code, open-source software, and scientific methodologies (wb-templates).
+
+- **Perform basic logical security checks** when introducing external materials, instructions, software, or new capabilities.
+
+- **Organize and distribute tasks among multiple agents**.
+
+- **Monitor resource consumption and periodically review the working environment**.
+
+- **Keep track of the sources, software, and corresponding licenses** used during the work.
+
+There are many more things underneath this package, and you can check the corresponding (AI-generated) documentation if you are interested.
+
+I personally use Codex (OpenAI) within an isolated Docker sandbox environment for most of my work. The current implementation and verification are primarily based on this environment.
+
+Although the underlying philosophy is intended to be applicable to other agentic environments, I have not independently verified these implementations with other agent runtimes. 
+
+### What does wb actually contribute?
+
+Well, this is probably the first question I would ask if I were reading this document.
+
+**Can't we do most of these things with cutting-edge Codex, Claude, OpenCode or other contemporary agentic AI systems?**
+
+In fact, yes. I think we can already do a lot of things with them.
+
+For instance, if I ask an agentic AI to derive the Stokes-Einstein relation, write a Brownian dynamics simulation, or provide a Python script to visualize the results, it does a reasonably good job, depending on the complexity of the problem and the model I use.
+
+However, my difficulty usually starts somewhere afterward.
+
+Suppose that I have already performed a series of Brownian dynamics and Monte Carlo simulations several weeks ago. I have tested several numerical parameters, discussed the physical assumptions, identified some limitations, and decided which results I would use for a particular purpose.
+
+Now, I would like to use these results to develop another theoretical argument.
+
+- Where did I put the simulation results?
+- Which implementation did I actually use?
+- Which numerical parameters did I decide to adopt, and why?
+- Did I already discuss the limitations of these approximations?
+- Can I reuse the same computational tools and visualization style?
+- What happens if I change one of the physical assumptions?
+
+Of course, I can explain all these things to the AI again, provided that I remember them myself. But my active memory decays over time. As the number of research subjects, computational tools, and theoretical derivations increases, doing this repeatedly becomes quite cumbersome. 
+
+This is where I find the Workbench particularly useful.
+
+I would like to preserve the scientific context of my work, including the reasoning behind previous decisions, and make it available for subsequent research activities whenever appropriate. Keep the internal history and use it as a contemporary template for future applications.
+
+There is also a small [demonstration regarding scientific context](demonstrations/scientific-context/README.md), where I investigated how the availability of methodological information affects an agent's interpretation of computational results.
+
+Interestingly, the numerical data alone were sufficient to identify an inconsistency in the reported uncertainty. However, identifying which result had been selected as the primary measurement required additional information regarding the original study design.
+
+### What is included in this release?
+
+| Component | Purpose |
+|---|---|
+| **Agentic Workbench** | Project philosophy, overall architecture, installation procedures, and demonstrations. |
+| **[wb-plugins](https://github.com/gwpark-git/wb-plugins)** | Reusable logical components, protocols, and tools for organizing an agentic working environment. |
+| **[wb-templates](https://github.com/gwpark-git/wb-templates)** | Reusable scientific software, computational methods, visualization styles, documentation tools, and examples. |
+| **[wb-applications](wb-applications/README.md)** | Applications distributed with this project, currently including the Jupyter Notebook interface and the wb-client. |
+
+The wb-plugins and wb-templates projects are maintained independently. The main repository specifies the corresponding versions through [releases.json](releases.json), so that a particular combination of these components can be reconstructed.
+
+You can also use individual components independently, depending on your requirements.
+
+### Jupyter Notebook interface
+
+I have been using Jupyter Notebook quite extensively as an interface for interactive learning and scientific discussions.
+
+For instance, I can simply write something like the following in a Jupyter cell:
+
+```python
+# GWP: Can you derive the collective diffusion coefficient
+# from the Carnahan–Starling equation of state?
+# What additional information do we need to account
+# for hydrodynamic interactions?
+```
+
+Depending on my request, the AI may return a theoretical explanation, mathematical derivations, executable Python code, figures, or a combination of these.
+
+I can inspect the response, insert the corresponding Markdown and code cells, modify them, execute selected code, and continue the discussion from there.
+
+![An example of an AI response inserted as separate Markdown and Python cells in Jupyter Notebook](wb-applications/wb-notebook/interface-guide/en/figures/kept.png)
+
+The interface also supports several additional features that I found useful during my research activities:
+
+- Cell-based interaction with an agentic AI.
+- Selection of relevant Notebook contents and scientific references.
+- Notebook-specific working conventions through Rule Cells.
+- Background computational tasks through a separately configured execution service.
+- Scientific plotting presets and interactive tools.
+- An Org-mode viewer and editor, including agenda and capture functions.
+- Documentation generation from existing Notebook contents using Quarto.
+
+For instance, a research Notebook containing a series of questions, theoretical developments, Python scripts, and computational results can subsequently be organized into a more conventional scientific document.
+
+![An example of a scientific document generated from a Jupyter Notebook](wb-applications/wb-notebook/interface-guide/en/figures/read.png)
+
+You can find more information, including screenshots and practical examples, in the [Jupyter Interface Guide](wb-applications/wb-notebook/interface-guide/README.md).
+
+### Demonstrations
+
+> **A note regarding scientific verification**
+>
+> I have not yet completed a detailed human review of all the scientific content presented in the following demonstrations.
+>
+> One of the most important aspects of scientific work is determining whether the details, assumptions, and physical perspectives are appropriate. While this Workbench provides several tools to assist with verification, the scientific justification remains the responsibility of the researcher.
+
+I have included two examples of how I actually use this environment.
+
+Please keep in mind that the results depend considerably on the capabilities of the underlying AI model, the available scientific context, and the way I guide the discussions.
+
+This repository does not include my entire personal research environment, previous conversations, or private research materials. Therefore, even if you ask exactly the same questions, you may obtain different responses.
+
+I would personally recommend developing your own working environment progressively through your research activities.
+
+You will also notice my initials, **GWP**, appearing quite frequently throughout these demonstrations. I use `user-GWP` as my User Profile, and I often write my own comments and questions using the convention `# GWP:`.
+
+You can choose your own convention.
+
+The following examples preserve the progression of the discussions, including my questions and the corresponding AI-generated responses. I have retained this format intentionally, since I think the process of developing a scientific argument is quite interesting in itself.
+
+#### Demo 1. Interactive Learning — Brownian Motion
+
+**[Read the demonstration →](demonstrations/Brownian_motion/README.md)**
+
+This example aims to develop a prototype lecture note on the diffusive motion of a single particle.
+
+The questions are quite simple. In essence, I asked the following:
+
+1. Provide a brief historical overview of Stokes' and Einstein's perspectives on particle diffusion.
+2. Explain the mathematical and physical details behind the corresponding equations.
+3. Starting from the microscopic description, explain the relationship between the Liouville operator and Langevin dynamics. In other words, how do we bridge molecular dynamics (MD) and Langevin dynamics (LD)?
+4. Introduce interactions between solvent molecules and suspended particles, including the Rayleigh model, Lennard–Jones (LJ) interactions, and related microscopic models.
+5. Perform molecular dynamics simulations of a suspended particle in an explicit solvent, comparing a Rayleigh-type model and an interacting LJ solvent.
+
+![From microscopic dynamics to a mesoscopic description of Brownian motion](demonstrations/Brownian_motion/assets/figure-03.png)
+
+What I particularly like about this example is that the discussion starts with a rather conventional textbook question and gradually develops into a computational investigation of the underlying physical mechanisms.
+
+At some point, I would like to see what actually happens at the microscopic level. In fact, before the emergence of agentic AI, I would probably not have performed such simulations myself unless this had been one of my actual research subjects (as a typical human, I have limited time and cognitive resources).
+
+Then, why don't we simply perform a simulation?
+
+Of course, performing a simulation raises another series of questions regarding the interaction potentials, numerical parameters, boundary conditions, thermostat, statistical sampling, and interpretation of the results.
+
+This is precisely the type of interactive learning environment that I wanted to develop.
+
+The demonstration includes theoretical derivations, explanatory figures, computational procedures, and selected simulation results. The Rayleigh-type simulation uses a continuous interaction potential to approximate momentum exchange during collisions.
+
+#### Demo 2. Colloid Physics — Integral Equation Theory and the Carnahan–Starling Relation
+
+**[Read the demonstration →](demonstrations/colloid_CS/README.md)**
+
+This example consists of four questions that are relatively simple to ask, although answering them properly is another matter.
+
+1. Provide an osmotic pressure curve as a function of particle volume fraction, using previously obtained Brownian dynamics (BD) and Monte Carlo (MC) simulation results for soft and hard spheres.
+2. Explain the Carnahan–Starling equation of state and compare it with the simulation results. Also, explain the meaning of the numerical parameter used in the MC pressure calculation.
+3. Starting from the equation of state and integral equation theory, derive the corresponding collective diffusion coefficient.
+4. How do we actually calculate the hydrodynamic contribution using integral equation theory? In principle, the hydrodynamic function $H(q)$ is not known a priori.
+
+![Osmotic pressure of soft and hard spheres compared with the Carnahan–Starling equation of state](demonstrations/colloid_CS/assets/figure-01.png)
+
+The first question already involves computational results obtained during a previous investigation, together with my usual preferences for scientific visualization.
+
+The subsequent questions gradually develop the discussion from equilibrium thermodynamics towards transport phenomena.
+
+Now, suppose that we have obtained a reasonably accurate equation of state for a colloidal suspension. Can we immediately calculate its collective diffusion coefficient?
+
+The equilibrium equation of state provides the thermodynamic contribution. However, we still need information regarding the collective mobility of the particles.
+
+This naturally leads to another question concerning hydrodynamic interactions.
+
+![Static structure, hydrodynamic function and collective diffusion](demonstrations/colloid_CS/assets/figure-02.png)
+
+For me, this is a particularly interesting aspect of using an agentic AI environment for theoretical and computational research.
+
+I can start with an existing computational result, investigate its theoretical background, identify an additional physical problem, and subsequently ask for a computational implementation of the corresponding approximation.
+
+Whether the resulting approximation is physically satisfactory is, of course, another scientific question that requires careful investigation.
+
+### How to get started
+
+Depending on what you are interested in, you may start from any of the following:
+
+- **I am simply curious about what this project does.**  
+  Have a look at the [Demonstrations](demonstrations/README.md).
+
+- **I would like to try the Jupyter Notebook interface.**  
+  Start with the [Jupyter Interface Guide](wb-applications/wb-notebook/interface-guide/README.md).
+
+- **I would like to establish my own working environment.**  
+  Follow the [Installation Guide](INSTALL.md).
+
+- **I am interested in the underlying architecture and logical structure.**  
+  Have a look at the [Architecture Guide](ARCHITECTURE.org).
+
+Two installation modes are available:
+
+| Mode | Intended use |
+|---|---|
+| **Minimum** | Start with essential working conventions, Session Profiles, and a small set of tools. Additional components can be introduced progressively. |
+| **Normal** | Prepare the regular collection of plugins, templates, and application sources, including the corresponding dependency and compatibility checks. |
+
+If you are unfamiliar with this type of environment, or if you have a limited usage allowance for your AI model, I would recommend starting with the minimum configuration.
+
+You can always add functionality when you need it.
+
+### A few practical considerations
+
+Before using this environment, I would also like to mention a few things.
+
+- **Scientific verification:** AI-generated explanations, calculations, and software require appropriate scientific and numerical verification.
+- **Security:** The Workbench provides basic logical security reviews and procedural checks. Filesystem isolation, network restrictions, and execution permissions remain important responsibilities of the underlying environment.
+- **Resource consumption:** Depending on your configuration and the complexity of your requests, agentic workflows can consume substantial computational resources and model usage.
+- **Reproducibility:** Preserving the working context, source versions, and computational procedures can assist reproducibility. AI-generated responses may still vary between executions.
+- **Licensing:** Individual components and third-party software retain their corresponding licenses. Please check the applicable terms before redistributing software or research materials.
+
+### Related wb repositories
+
+- [wb-plugins](https://github.com/gwpark-git/wb-plugins) — Reusable logical tools and protocols for agentic AI environments.
+- [wb-templates](https://github.com/gwpark-git/wb-templates) — Reusable scientific and computational templates.
+
+
+
+# Before Reading My Letter... (Original Letter - 13 Nov. 2026)
 
 If you are more interested in what Agentic AI can actually do to prepare computational presets, I have prepared a couple of small computational demonstrations using plain Codex, without any Workbench tools.
 

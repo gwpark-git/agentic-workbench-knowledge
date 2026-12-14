@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "release": "2026-12-14",
+  "repositories": {
+    "wb-plugins": {
+      "repository": "https://github.com/gwpark-git/wb-plugins.git",
+      "commit": "b0e3e028ab1616b3de8e0feae4bcd07640dc5294",
+      "sha256": "fe8a2cf16d54fa71d873fbcba5ba17f805d9d62793fdf862fb4ff35bb45e2514"
+    },
+    "wb-templates": {
+      "repository": "https://github.com/gwpark-git/wb-templates.git",
+      "commit": "1c4fb2a42372d628a60795642d3874c73a6debaa",
+      "sha256": "ef76e212fc981310c21e3c95cdc4dd107ec246abe578de6214e0b4cd4bbd27f8"
+    }
+  },
+  "bundled": {
+    "wb-client": "0.2.5",
+    "wb-notebook": "0.8.0rc8"
+  },
+  "applications_sha256": "0bafe3975347e14ad904280eca9402fc53cb8d137cecdb1872f497d93ff180f5"
+}

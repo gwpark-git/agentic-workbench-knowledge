@@ -1,0 +1,5 @@
+include LICENSE README.md package.json package-lock.json tsconfig.json
+include index.js tools.js editing.js workspace.js workspace.test.ts build.cjs reader.tsx style.css schema/preview.json
+include labextension/NOTICES.txt labextension/package.json labextension/install.json
+include labextension/static/*.js
+include labextension/schemas/wb-org-reader/preview.json labextension/schemas/wb-org-reader/package.json.orig

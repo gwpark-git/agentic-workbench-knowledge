@@ -1,0 +1,11 @@
+include AGENTS.md CHANGELOG.md LICENSE NOTICE.md README.md SECURITY.md
+recursive-include docs *.org
+include docs/USER_MANUAL.md docs/USER_MANUAL.html docs/user-manual.template.html docs/documentation-metadata.yaml
+include docs/SUMMARY.qmd docs/SUMMARY.html docs/SUMMARY.pdf docs/summary-reveal.template.html docs/make_summary_links_relative.py
+include docs/PRACTICE_TESTS.json docs/PRACTICE_TESTS.md docs/PRACTICE_TESTS.html
+include docs/assets/personal-sine.png
+recursive-include protocol *.md
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include verification *.py *.sh
+global-exclude *.pyc *.pyo .DS_Store

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-client"
+version = "0.2.5"
+description = "Independent restricted Python client for the wb stdio endpoint"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{name = "Gunwoo Park"}]
+dependencies = []
+
+[tool.setuptools]
+packages = ["wb_client"]

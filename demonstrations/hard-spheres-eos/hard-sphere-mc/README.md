@@ -4,13 +4,13 @@ This is the retained subset of the plain-Codex hard-sphere extension. Start with
 
 Codex selected an equilibrium NVT Metropolis sampler that rejects overlapping trial configurations. The pressure estimators use contact extrapolation and virtual compression. MC sweeps are sampling steps, not physical Brownian time; this experiment makes no transport or Brownian-trajectory claim.
 
-The report describes three replicas at each nominal volume fraction 0.05, 0.15 and 0.30 for N = 216, plus N = 512 and proposal-size checks at 0.30. The reported error bars estimate sampling uncertainty and do not include every finite-size or estimator-extrapolation effect.
+The report describes three replicas at each nominal volume fraction 0.05, 0.15 and 0.30 for N = 216, plus N = 512 and proposal-size checks at 0.30. For the primary contact-pressure estimate, the [analysis script](scripts/analyze.py) calculates one standard error across block means and another across the three replica means. It reports the larger value. For the virtual-compression estimate and its paired difference from the contact estimate, the script uses a delete-one-block jackknife. These error bars describe sampling variability. Finite-size and extrapolation effects are separate. The archive omits the raw blocks needed to recompute the jackknife errors.
 
 ## Included materials
 
 - `scripts/`: sampler, pressure estimators, resource wrapper, verification, analysis and report/finalization code.
 - `inputs/`: parameter manifests and simple-cubic initial positions in NumPy format.
-- [Comparison](figures/comparison.png), also as [PDF](figures/comparison.pdf), [sampling diagnostics](figures/sampling.png) and [estimator checks](figures/estimator_checks.png).
+- [Comparison](figures/comparison.png), also as [PDF](figures/comparison.pdf) with [embedded-font notices](../LICENSE_DEJAVU.txt), [sampling diagnostics](figures/sampling.png) and [estimator checks](figures/estimator_checks.png).
 - `REPORT.md`: the preserved historical report body, preceded by a separate publication notice.
 
 ## Reproduction boundary

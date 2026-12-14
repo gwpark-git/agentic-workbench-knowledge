@@ -1,0 +1,96 @@
+#+title: wb-client — explicit content, SSH and actual verification boundary
+#+language: en
+
+* Host data and execution
+The Client is trusted Host code with its process's ordinary permissions. Before
+Host installation/import/execution, follow [[file:HOST_REVIEW.org][direct user review and Host-only installation]].
+A venv, Python -I, minimal SSH environment and closed endpoint are not OS confinement
+of this local code. Review/pin the exact selected edition; keep it and its Host
+environment outside Sandbox-writable mounts. Never execute an unreviewed shared-
+development launcher as a substitute for that review. Existing API context guards
+do not protect Host memory/files against a compromised in-process Client itself.
+
+The client serializes only explicitly supplied selected message/context text.
+It does not inspect/read/transmit Host files, variables, interpreter/kernel/
+notebook state, environment, shell history or project metadata as model context.
+Explicit SSH auth/trust inputs are transport configuration, not model context;
+their credential contents are neither collected nor logged by the client.
+
+There is no reverse Host tool, persistent Host-browsing MCP, local interpreter
+server, arbitrary command, raw RPC or filesystem API. Returned text/code/artifact
+bytes are inert. A caller may separately review/save/execute them under its own
+authority; receiving them grants no execution or scientific approval.
+
+* SSH selection and process boundary
+Transport invokes fixed OpenSSH argv with shell=False, one bounded request/response
+and fixed remote =wb-python-endpoint=. There is no payload-selected command or
+policy path. Explicit -F /dev/null prevents ambient SSH config/Include/Match exec
+and aliases/ProxyCommand routes being auto-loaded. Batch/nonTTY, strict host-key
+checking, explicit selected trust/identity, no forwarding/local commands, disabled
+multiplexing and suppressed environment forwarding narrow the connection. No
+private auth contents or raw stderr are returned in public errors.
+
+Only the owned local SSH child/process-group is cleaned up/reaped on timeout/output failure. No native
+request cancellation, remote daemon control, shared SSH master shutdown or replay
+is performed. Killing a transport child cannot prove whether an already accepted
+native request ran; preserve known IDs/handle and reconcile explicitly.
+
+The direct transport requires an approved explicit route and batch-usable
+authentication and trust inputs. For the supported sbx helper route, select
+SandboxSSHTransport explicitly. Actual Host platform/authentication/account/forced-command restrictions
+remain external. Client options alone do not restrict an account with other shell
+rights; server deployment must bind authenticated identity to fixed endpoint/policy
+and prevent arbitrary command/policy selection, forwarding and reverse access.
+
+* Evidence and remaining limits
+Owned fake-SSH/local subprocess tests establish finite argv/framing/bounds/cleanup
+and no-retry behavior. They are not actual Host-to-Sandbox execution, host-key/
+credential verification, encryption, forced-command/account restriction or Host
+private-data isolation. No new sshd, listener, relay, account, config, key, service,
+port or mount is created to hide an unavailable route. Supply and verify the
+approved actual Host process and transport mapping before claiming end-to-end use.
+
+The Agentic AI runtime (currently Codex) remains in the Sandbox. Existing wb/native policy owns Profile/
+Thread/AgentProfile/request/approval state; the Host client cannot grant any of
+them. Selected request text can reach an external model provider; that disclosure
+is distinct from Host/Sandbox process isolation. No exactly-once/idempotency,
+event replay, unconditional durability, security certification or publication
+approval follows from a source build or agreeing synthetic peers.
+
+* Generated content and capabilities (0.2)
+The bounded closed full-JSON contract keeps code/dependencies/evidence inert.
+Request.generated derives handle/native Turn/item and message/source hashes
+through existing result validation; agent JSON cannot override those identities.
+Missing/ambiguous final messages or malformed content refuse without arbitrary
+fence fallback/replay. Validation always remains agent_reported and
+independently_verified:false, including reported_pass. Structural conformance,
+origin metadata and byte hashes grant no scientific or execution approval.
+
+Client.capabilities is static API support, not permission negotiation/liveness.
+Every endpoint operation still checks actual policy. No new wire operation,
+remote catalog/create/approval/cancel, notebook collection, reverse Host tool
+or runtime dependency is added.
+
+* Corrective release0.2.1
+Artifacts require a pinned terminal Result descriptor set before separate byte
+integrity checks. Handle-only objects resolve native Turn/Result first. Descriptor
+drift refuses; this does not establish truthful server provenance or a historic
+cross-process pin. Server authority also checks principal receipt/current scope
+and exact observed native Turn/item before reading registered owned bytes.
+Resume semantics/known Session IDs constrain normal and recovered ACKs; invalid
+mutation ACKs preserve uncertainty/original identity without replay.
+
+Direct SSHTransport options remain unchanged. The separate SandboxSSHTransport
+uses the sbx 0.54 helper invocation shape. Version 0.2.2
+accepts a reviewed literal absolute executable path, default /opt/homebrew/bin/sbx,
+and explicit literal HostName and HostKeyAlias. It loads no ambient SSH configuration. OpenSSH runs
+the two fixed helpers through its own command mechanism; strictly bounded target
+syntax prevents request text/target shell injection. Only explicit sbx_home is
+passed as HOME for the trusted tool's state. sbx itself and its per-user daemon
+state are trusted Host software, not OS-confined by this Client. No arbitrary
+helper command/config syntax, exec backend, service/key/port or reverse Host tool
+is added. Actual proxy/auth/account/trust behavior remains Host-unverified.
+[[file:VERIFICATION.org][Verification]] separates local evidence from deployment/mount checks.
+
+Host-code trust and direct-review clarification: AI-generated text, OpenAI Codex,
+2026-11-24, exact model unverified.

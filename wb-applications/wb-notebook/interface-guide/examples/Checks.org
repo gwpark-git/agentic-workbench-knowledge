@@ -1,0 +1,21 @@
+#+title: Checks for the field guide
+#+date: 2026-12-14
+#+todo: TODO NEXT WAIT | DONE CANCELLED
+
+* NEXT Recheck the time units                      :analysis:
+SCHEDULED: <2026-12-14 Mon 09:30>
+Compare the first and last time in the saved series.
+
+* Record the slope                                  :meeting:
+<2026-12-15 Tue 14:00>
+Use the last reading in [[file:Walk.org::#readings][the calibration table]].
+
+* TODO Check the printed figure                      :figure:
+DEADLINE: <2026-12-17 Thu 16:00>
+Look for three readings in micrometres.
+
+* WAIT Review the sampling assumption                :notes:
+Return to [[file:Motion.org::#free-particle][the starting assumption]].
+
+* DONE Save a clean example
+CLOSED: [2026-12-13 Sun]

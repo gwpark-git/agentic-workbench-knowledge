@@ -1,0 +1,14 @@
+{
+  "name": "wb-notebook",
+  "version": "0.8.0-rc.8",
+  "license": "MIT",
+  "description": "Workbench actions in Jupyter Notebook 7",
+  "jupyterlab": {
+    "extension": true,
+    "schemaDir": "schema",
+    "_build": {
+      "load": "static/remoteEntry.c681c54a0f0a.js",
+      "extension": "./extension"
+    }
+  }
+}

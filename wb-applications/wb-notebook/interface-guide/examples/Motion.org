@@ -1,0 +1,29 @@
+#+title: A walk in three dimensions
+
+* What should a free particle do?
+:PROPERTIES:
+:CUSTOM_ID: free-particle
+:END:
+Use independent paths and set $D=0.5$ µm²/s.
+Measure the displacement from the starting point.
+
+** A prediction
+For an unbounded medium the reference curve is
+\[
+  \langle|\Delta \mathbf{r}(t)|^2\rangle=6Dt.
+\]
+
+| Time (s) | Predicted MSD (µm²) |
+|----------+---------------------|
+|      0.5 |                 1.5 |
+|      1.0 |                 3.0 |
+|      2.0 |                 6.0 |
+
+** A check
+Compare the last row with the saved trajectory average.
+Which differences should count as sampling variation?
+
+#+begin_src python
+D, t = 0.5, 2.0
+6 * D * t
+#+end_src

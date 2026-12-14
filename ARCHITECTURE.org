@@ -1,0 +1,24 @@
+#+title: Choosing a Workbench research environment
+#+language: en
+#+date: 2026-12-03
+
+Dr. Gunwoo Park directs the Agentic Workbench for reproducible computational research. A researcher can use an individual scientific template, work through an ordinary Conversation, or connect an application to an admitted study. Start with the [[file:README.md][author's introduction]] or the [[file:demonstrations/README.md][worked examples]]. [[file:demonstrations/PROVENANCE.json][Documentation provenance]]
+
+* Where a research activity lives
+
+| Research intent | How it works |
+|-----------------+--------------|
+| Continue a research question | Choose the persistent Session Profile when opening an ordinary Conversation. Its compact owner and last verified Handoff give the scope, outstanding questions and next action. Explicit resume can return to a designated Main Thread. |
+| Investigate a related question in a Notebook | On a deployment supporting managed studies, select an OPEN Profile with a valid Main binding and start a new Sub-thread. Its native interaction and work records are independent. Refresh recovers an eligible existing activity. The Main can be idle, disconnected or unloaded. |
+| Work with a specialist | A Global Agent Profile supplies a reusable role. An Affiliated individual has a stable identity, a reviewed knowledge index and eligible memberships. Each study receives a distinct assignment and a bounded selection of sources. Installation alone grants no memberships. |
+| Review progress | Inspect the authorized activity list. Select a saved result, Notebook or Handoff to inspect the available evidence. The overview records native status only when observed. A scientific claim requires its own inputs and verification. |
+| Close and recover | Coordinated Main Parking fences new work and preserves the approved handoffs. Explicit Main recovery admits future work through the current grants. Retired Subs stay retired while their saved research products retain their own lifecycle. |
+| Split the work | A Duplicate preserves a selected edition in an independent Profile. A Branch can use approved parent sources and offer a named result for parent review. Execution depends on the supported route and its writer protections. |
+
+* What to obtain
+
+The logical protocols and skills live in [[https://github.com/gwpark-git/wb-plugins][wb-plugins]]. A selected Session Protocols installation can create the management entry and a Profile chooser. The human Admin commissions protected changes on an operator outside research workers' control. Ordinary study requires only its own supported entry.
+
+[[https://github.com/gwpark-git/wb-templates][wb-templates]] supplies selected scientific presets and guides. Check whether a particular edition supplies executable code, plotting support or documentation. The wb-python executable implements supported local operations and can be installed from a separately available compatible distribution. The Host-side wb-client uses the offered protocol version and capabilities. A Notebook composes its declared client, backend and optional plotting packages. The package source, a locally built release candidate, and acquisition from an independent repository each need evidence for their own edition.
+
+The [[file:demonstrations/scientific-context/README.md][controlled context comparison]] includes the input rows and an offline arithmetic check. The [[file:demonstrations/interactive-colloidal-physics/README.md][interactive study]] describes a research discussion and its physical assumptions. Keep private specialist notes, research data, operator grants and credentials with the owners that authorize their use.

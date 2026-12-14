@@ -1,0 +1,25 @@
+# Five questions about colloids in a Jupyter Notebook
+
+[AI-generated text](../README.md#ai-generation-details)
+
+[Read the revised teaching report (1 December 2026, PDF, 9 pages)](interactive-test-hard-spheres-CS-reviewed.pdf) · [Read the original compact edition (30 November 2026, PDF, 8 pages)](interactive-test-hard-spheres-CS-compact.pdf)
+
+What else do you need to predict how a suspension relaxes, once you know its pressure? Gunwoo Park reached that question by starting with a plot. In a Jupyter Notebook he brought together previously computed results for soft spheres in Brownian dynamics (BD) and hard spheres in Monte Carlo (MC). The revised report preserves his introduction, five questions in their recorded sequence and all three original figures. An AI commentary immediately after the signed introduction identifies what the later physics review corrected or clarified in the answers. The page references below refer to the revised edition.
+
+| Researcher’s question, in the recorded order | What to look for |
+|---|---|
+| 1. Plot osmotic pressure against particle volume fraction. | On **p. 2**, symbols with error bars show the simulation results for two soft-sphere repulsions and one hard-sphere system. The line is the Carnahan–Starling prediction for hard spheres. |
+| 2. Explain the equation of state and the MC parameter *x*. | On **p. 3**, a virtual decrease in volume tests whether each sampled configuration still fits without overlap. Its survival probability supplies a finite-compression pressure estimate. |
+| 3. “Then, can you convert the CS and integral theory into the collective diffusion coefficient?” | On **pp. 4–5**, the slope of osmotic pressure gives the free-draining diffusivity in units of the single-particle diffusivity. Two routes through the Percus–Yevick approximation give different curves. |
+| 4. “In principle, the hydrodynamic function H(q) is not known a priori.” | On **pp. 6–7**, the calculation pairs a model for the static structure, S(q), with a separate approximation for particle mobility. On **p. 7**, the two curves show the hydrodynamic function H(q) and the reduced short-time collective diffusivity H(q)/S(q) versus wave number. |
+| 5. Where are the scientific references and license records? | **Pages 8–9** connect the plotted measurements to their study, identify the software and distinguish the notices for the plotting style, colour map and simulation components. |
+
+The fourth question changes the calculation. An equilibrium pressure curve constrains density fluctuations. Predicting how fast they relax also requires a mobility assumption. At particle volume fraction 0.15, the worked model gives H(0⁺) ≈ 0.477 and a reduced short-time collective diffusivity of about 1.544. The two numbers describe predictions within the pairwise mobility approximation. Page 7 gives the closed-form check on the numerical integration. At this volume fraction, dividing the displayed 0.476904 by 0.308879 gives about 1.544. Evaluating the two expressions at full precision gives 1.543981 after rounding. The comparison tests the model calculation. An experimental test or long-time transport measurement would need independent data.
+
+The pressure points in Q1 use Park’s 25 November 2026 BD–MC measurements. At volume fraction 0.30 the hard-sphere compressibility factor is 4.021022 from finite virtual compression. The [13 November plain-Codex archive](../hard-spheres-eos/README.md) reports 3.97791 from contact extrapolation on a separate run. The article on [choosing a primary result](../scientific-context/README.md) uses a separate synthetic table. The original interaction is presented in the order recorded by the researcher, who describes it as approximate.
+
+## Sources and reuse
+
+Cite Gunwoo Park, *An Interactive Scientific Workbench* (30 November 2026), for the recorded interaction and figures. For the revised explanations and numerical check, identify the *Revised teaching edition* of 1 December 2026. The scientific references include Carnahan and Starling on the hard-sphere equation of state, Wertheim on the Percus–Yevick solution and Wajnryb and colleagues on regularized hydrodynamic mobility. [Carnahan–Starling](https://doi.org/10.1063/1.1672048) · [Wertheim](https://doi.org/10.1103/PhysRevLett.10.321) · [Wajnryb et al.](https://doi.org/10.1017/jfm.2013.402)
+
+Both PDFs retain the author’s figures and source acknowledgments, including credit for Fabio Crameri’s Batlow colour map, accessed through Callum Rollo’s cmcrameri package. The repository license covers project-owned documentation. The cited dataset, software, colour map and fonts retain their respective terms. Source paths in the PDFs identify materials in the author’s working edition. This public selection contains the rendered figures. When sharing either PDF separately, include PDF-NOTICES.txt with the copy. [Repository license](../../LICENSE) · [Notices accompanying both PDFs](PDF-NOTICES.txt) · [Scientific colour maps](https://doi.org/10.5281/zenodo.8035877)

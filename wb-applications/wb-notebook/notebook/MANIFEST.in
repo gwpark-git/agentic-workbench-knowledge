@@ -1,0 +1,11 @@
+include .gitignore
+include README.md SECURITY.md DISTRIBUTION_MANIFEST.json
+include examples/research.ipynb
+include examples/jupyter_server_config.py examples/managed_study_config.py
+include frontend/starter.test.mjs
+include frontend/*.js frontend/*.cjs frontend/package.json frontend/package-lock.json
+include frontend/schema/interaction.json
+include frontend/build_style_references.py
+include labextension/package.json labextension/LICENSE-webpack.txt labextension/static/*.js
+include labextension/schemas/wb-notebook/interaction.json labextension/schemas/wb-notebook/package.json.orig
+include jupyter-config/wb_jupyter.json

@@ -1,0 +1,150 @@
+#+title: Independent wb-client ownership and release policy
+#+language: en
+
+* Independent source ownership
+This checkout owns the Host Client source. In the Workbench workspace it sits
+under =wb-applications/wb-applications-public/wb-client= with its own Git
+history. The package layout builds from the independent root. The tree includes
+=wb_client/=, =protocol/v1/=, =tests/=, =examples/=, =verification/=, =docs/=,
+=pyproject.toml=, =README.md=, =CHANGELOG.md=, =SECURITY.md=, =LICENSE= and
+=NOTICE.md=. A separately packaged Jupyter component may use the same public
+Python API after its own review.
+
+The internal Workbench keeps the Endpoint implementation, the public contract
+reference and the Endpoint compatibility gate. Reference the approved release from internal development and retain earlier
+source editions in history. Use immutable wheels or tags in
+internal tests, with no runtime dependency on a Host Client for standalone wb.
+Avoid branching Client changes inside wb when internal capabilities evolve.
+
+For each independently reviewed release, record its source inventory, commit,
+release tag and wheel hash. Point internal Endpoint documentation and tests at
+that release and verify conformance. Use the last
+approved wheel for later internal Endpoint changes. File Client defects in the
+independent project and carry fixes through its own versioned review.
+
+* Freeze and compatibility
+Use the [[file:../protocol/v1/CONTRACT.md][versioned wire contract]] and
+[[file:API.org][public API]]. Closed responses make even optional new keys
+potentially incompatible. A new internal implementation projects into existing
+fields. Endpoint changes run the same independent wire checks against published
+frozen Client wheels and current candidates. Do not modify frozen binaries or their
+expectations to make an internal change pass. Preserve receipt namespace,
+Session/Thread relationships, historical handles and request hashes.
+
+The approved release record should contain exact independent source commit/tag,
+version, protocol version, reviewed source and distribution inventories, wheel
+and sdist hashes, build toolchain, tests and supported deployment evidence. Local
+candidate source pins serve as the preparation evidence until a release commit
+is explicitly created. Endpoint and Client maintainers jointly record any version
+negotiation, deprecation or security retirement with the migration procedure.
+
+* Release and updates
+Independently review meaningful Client security changes, public API additions and
+environment or transport changes. Build from an explicit reviewed inventory.
+Inspect metadata, license notices, RECORD, archive membership and source equality.
+Review dependency and Python support changes alongside runtime changes. Keep
+actual Host/account/daemon/mount results version-scoped. Store operational settings,
+credentials, research data and private verification records outside the release.
+Release and installation are separate decisions. End users choose when to update
+to a reviewed version. No automatic update mechanism is shipped.
+
+* Extension scenarios
+| Scenario | Compatibility decision |
+|----------+------------------------|
+| New Plugin | Existing admitted Session can receive explicit queries and present results with v1 unchanged. No generic remote plugin API. |
+| New computational template | Existing Query/Result/Artifact can carry selected text, small code and registered artifacts. Catalog browsing and bulk data transfer are outside the current Client. |
+| Session management changes | Endpoint must preserve selected Profile/Thread/tree identity and receipt continuity or explicitly migrate the mapping. No Client update for compatible internal changes. |
+| Management uses local Python | Existing optional internal mechanism may coordinate work. Host operations still target the admitted Session/reference and stay on v1. |
+| Jupyter | Existing wb_jupyter consumes the same Client for Profiles, attach, submit, status/events, generated code, artifacts and follow-up. Its UI and browser behavior have a separate release review. |
+| New Endpoint implementation | Reimplement closed v1 shapes, identity, attribution, limits and authorization on the Sandbox side. Run frozen-binary compatibility gate. A genuinely incompatible contract needs a separate version. |
+
+The gate exercises wire conformance using the actual current Endpoint, Workbench,
+receipts and artifact logic under synthetic authorities. Future plugins/templates
+and alternate engines are architectural assessments. Use case-specific checks
+before claiming a concrete new integration was verified.
+
+* User documentation outputs
+[[file:USER_MANUAL.html][The full English browser manual]] renders
+[[file:USER_MANUAL.md][the maintained Markdown source]] as a continuous
+document with an outline and usual section anchors. [[file:SUMMARY.qmd][The
+summary source]] provides a short adaptation. Both the standalone Reveal.js
+HTML and PDF use the summary source. Regenerate the affected views when their
+source changes. Keep the manual and summary alongside the source distribution.
+The wheel contains the Python runtime and metadata. Maintain the repeated
+masthead and summary credits in =docs/documentation-metadata.yaml=. Use the
+date of the documented revision and label the referenced package version.
+Reconcile the full provenance table with this metadata and the actual
+editorial review before rendering.
+
+Render the detailed manual from the package root with Pandoc via Quarto
+1.8.26. Set =MANUAL_SOURCE_SHA256= to the SHA-256 of =docs/USER_MANUAL.md=.
+
+#+begin_src sh
+quarto pandoc --from markdown-raw_html --to html5 --standalone --section-divs \
+  --toc --toc-depth=2 --no-highlight --metadata=lang:en \
+  --metadata-file=docs/documentation-metadata.yaml \
+  --metadata='pagetitle:wb-client user manual' \
+  --metadata="manual-sha256:$MANUAL_SOURCE_SHA256" \
+  --template=docs/user-manual.template.html docs/USER_MANUAL.md \
+  --output=docs/USER_MANUAL.html
+#+end_src
+
+The manual's trusted HTML template adds local Copy code buttons to Python and
+shell blocks. The exact inline script is allowed by its CSP SHA-256. If the
+script changes, update the policy hash over the exact bytes between the script
+tags, including whitespace, and verify clipboard parity from a local-file
+render. Markdown examples remain reading data.
+
+For the practice worksheet, maintain =docs/PRACTICE_TESTS.json=. Run the
+separately maintained =make_practice_sheet.py= from wb-test-protocols with
+that manifest and redirect its Markdown into =docs/PRACTICE_TESTS.md=. Use
+the manual render recipe with the worksheet source, its own digest and
+page title, =--metadata=practice-sheet:true=, and =docs/PRACTICE_TESTS.html=
+as output. Rendering leaves every result blank. The personal sine script
+and sample image are source-distribution examples. Plotting packages are
+optional example dependencies.
+
+The standalone Reveal.js HTML was generated from =SUMMARY.qmd= and
+=summary-reveal.template.html= with Pandoc via Quarto 1.8.26. Run from the
+package root with the reviewed Quarto distribution. Use that distribution's
+=share/formats/revealjs/reveal/dist/reveal.css= and =reveal.js= (Reveal.js
+5.1.0). Put the Reveal.js MIT notice and those two files into a local HTML
+header file, in a comment, a style element and a script element respectively.
+The existing output includes the exact notice. Set =SUMMARY_REVEAL_HEADER=
+to that assembled header file and =SUMMARY_SOURCE_SHA256= to the SHA-256 of
+=docs/SUMMARY.qmd=.
+
+#+begin_src sh
+quarto pandoc --from markdown docs/SUMMARY.qmd --standalone --to revealjs \
+  --slide-level=2 --metadata="summary-sha256:$SUMMARY_SOURCE_SHA256" \
+  --metadata-file=docs/documentation-metadata.yaml \
+  --template=docs/summary-reveal.template.html \
+  --include-in-header="$SUMMARY_REVEAL_HEADER" --output=docs/SUMMARY.html
+#+end_src
+
+Open =SUMMARY.html= in an ordinary browser for the slides. For PDF export,
+open the exact rendering input =SUMMARY.html?print-pdf= in Chromium. Use CSS
+page sizes, print backgrounds and omit browser page headers/footers. This
+export uses Chromium DevTools =Page.printToPDF= with =preferCSSPageSize= and
+=printBackground= enabled. Save the raw print as =SUMMARY.browser.pdf=.
+
+Chrome emits local file links as absolute URLs. In the isolated documentation
+build environment with pypdf 7.1.1, run the portable-link step with the exact
+HTML path that Chromium opened and a separate output file. For example,
+when the renderer opens the package's =docs/SUMMARY.html=:
+
+#+begin_src sh
+python3 docs/make_summary_links_relative.py docs/SUMMARY.html SUMMARY.browser.pdf docs/SUMMARY.pdf
+#+end_src
+
+The helper checks that the PDF contains the declared HTML links and replaces
+the browser's local absolute URIs with their relative targets. Keep the PDF
+next to its HTML manual and reference files. A PDF viewer can still restrict
+opening local file links. The final slide includes the portable full
+provenance path. Verify PDF annotations, placement of the package name,
+version and date, and that slide links resolve to the intended manual sections.
+pypdf is a documentation-rendering dependency.
+
+Documentation workflow applied wb-plugins Publication Support, using its
+Documentation System skill (0.5.4) and the local rule revision.
+[[file:USER_MANUAL.html#documentation-provenance][Documentation provenance]]

@@ -1,0 +1,18 @@
+{
+  "name": "wb-org-reader",
+  "description": "Edit, read, capture and export Org notes in Jupyter Notebook 7",
+  "version": "0.3.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {"typecheck": "tsc --noEmit", "build": "node build.cjs", "test": "node --import tsx --test workspace.test.ts"},
+  "dependencies": {
+    "@wb/research-ui": "file:./research-ui",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0", "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2", "tsx": "4.21.0", "typescript": "5.9.3"
+  },
+  "jupyterlab": {"extension": true, "schemaDir": "schema"}
+}

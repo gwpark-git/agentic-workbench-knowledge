@@ -1,18 +1,19 @@
 {
   "schema": "wb.demonstration-provenance.v1",
-  "scope": "Selected plain-Codex demonstration archive; paths are relative to demonstrations/.",
+  "scope": "Research demonstrations including two December Notebook readings. Paths are relative to demonstrations/.",
   "human_author": "Gunwoo Park",
   "human_contribution": "Scientific questions, practical constraints, project direction and selection of retained materials; no line-by-line human review is asserted.",
-  "attribution_evidence": "Current author account and supplied demonstration documents; no original model/runtime transcript is included.",
+  "attribution_evidence": "The historical plain-Codex entries follow the author account and supplied reports. The Notebook PDF retains its own source acknowledgments. The comparison guide summarizes ten checked model runs. Only selected evidence is presented here.",
   "publication_state": "LOCALLY_PREPARED",
   "publication_documentation": {
     "ai_generated_text": true,
     "tool": "OpenAI Codex",
     "date": "2026-11-13",
     "model": null,
-    "model_status": "unverified"
+    "model_status": "unverified",
+    "scope": "Original plain-Codex archive guide and publication notices."
   },
-  "historical_model_status": "Unknown. A model mentioned in the author letter is not treated as per-artifact generation evidence.",
+  "historical_model_status": "Exact historical models for the plain-Codex experiments and Notebook interaction were not verified. The matched comparison used gpt-6.2-astra at xhigh.",
   "license": {
     "project_owned_material": "Existing repository CC BY 4.0 grant; see ../LICENSE. No new license selected.",
     "third_party_scope": "Third-party software and reference material retain their own terms; no dependency packages or upstream source archives are bundled."
@@ -27,17 +28,19 @@
     ]
   },
   "limits": [
-    "No simulations, historical verification scripts or installers were executed during publication preparation.",
-    "Raw trajectories, output tables, validation evidence, dependency locks, original software/source archives and workflow logs are omitted.",
-    "Original scripts retain original-layout assumptions and are not a complete reproduction workflow in this checkout.",
-    "Historical execution, result, timing, resource and preservation claims are not independently verified by this inventory.",
-    "Hashes identify this supplied/prepared edition and do not authenticate an original Codex session or prove scientific correctness."
+    "Plain-Codex archive: No simulations, historical verification scripts or installers were executed during publication preparation.",
+    "Plain-Codex archive: Raw trajectories, output tables, validation evidence, dependency locks, original software/source archives and workflow logs are omitted.",
+    "Plain-Codex archive: Original scripts retain original-layout assumptions and are not a complete reproduction workflow in this checkout.",
+    "Plain-Codex archive: Historical execution, result, timing, resource and preservation claims are not independently verified by this inventory.",
+    "Plain-Codex archive: Hashes identify this supplied/prepared edition and do not authenticate an original Codex session or prove scientific correctness.",
+    "Interactive Notebook: two PDF editions with selected measurements and graphs. Raw measurements and the editable Notebook are outside the public selection.",
+    "Scientific-context comparison: synthetic rows and an offline arithmetic check. One observation per condition and input state; the public selection omits private operational receipts."
   ],
   "files": [
     {
       "path": "README.md",
-      "bytes": 3260,
-      "sha256": "9d03c8a4559191eff8e149b6ad7868a109813afb2382abb11f1b057266729b1f",
+      "bytes": 6538,
+      "sha256": "fb73edc9181fc8572613fa323ba48274683049a30fdbfe2803c6c1b36973fe57",
       "kind": "documentation",
       "ai_generated_text": true,
       "original_tool": null,
@@ -48,12 +51,25 @@
         "model": null,
         "model_status": "unverified"
       },
-      "preservation": "new publication guide",
+      "preservation": "The collection index was extended in December 2026. Historical prompt examples and reports are preserved.",
       "subsequent_human_edit": {
         "author": "Gunwoo Park",
         "date": "2026-11-14",
         "scope": "Author-reference wording edited by the author; current prose preserved."
+      },
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Added both cases and scoped the prior plain-Codex description to its archive. Fourteen AI agents contributed proposed complaints after reading this edition. The editor selected and lightly edited five for the postscript. Revised report linked as the primary reading edition. The original compact edition remains accessible in the case guide."
       }
+    },
+    {
+      "path": "hard-spheres-eos/LICENSE_DEJAVU.txt",
+      "kind": "notice",
+      "ai_generated_text": false,
+      "preservation": "Verbatim Bitstream/Arev and DejaVu notice from the Matplotlib 3.11.2 distribution, accompanying the two historical figure PDFs.",
+      "bytes": 4816,
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
     },
     {
       "path": "hard-spheres-eos/PROMPT_Carnahan_Starling_vs_BD_soft_repulsive_particles.md",
@@ -93,8 +109,8 @@
     },
     {
       "path": "hard-spheres-eos/README.md",
-      "bytes": 4682,
-      "sha256": "79446927c721eccf3d238514b4e5a59babea716a5fc76d50708d33c1237896aa",
+      "bytes": 5246,
+      "sha256": "5637f479138ced0e8317e6ba77f836772a3a4b0b85a4cf1a96e7ffb37ec97292",
       "supplied_file_sha256": "ee025b876f2da75797ae60eecdfa4444b702dcda43964548cb5614040497c544",
       "kind": "documentation",
       "ai_generated_text": true,
@@ -111,12 +127,17 @@
         "author": "Gunwoo Park",
         "date": "2026-11-14",
         "scope": "Author-reference wording edited by the author; current prose preserved."
+      },
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Documented the DejaVu notice for both historical PDFs."
       }
     },
     {
       "path": "hard-spheres-eos/hard-sphere-mc/README.md",
-      "bytes": 3243,
-      "sha256": "d8eb7f780028a9315f32717693c6b7bb0490e2f27ccfa1e55df6b868cce98708",
+      "bytes": 3687,
+      "sha256": "c5287e21e527921328ca6d807494e9d01dc7de0b0bd71cec0c16780982a6dacb",
       "supplied_file_sha256": "47fd2d8ad9836cfdade6941b36fb868711f471d15f0c835ffe07841e20ad5709",
       "kind": "documentation",
       "ai_generated_text": true,
@@ -128,7 +149,12 @@
         "model": null,
         "model_status": "unverified"
       },
-      "preservation": "AI-generated guide revised for selected archive"
+      "preservation": "AI-generated guide revised for selected archive",
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Distinguished the contact SEM from block jackknife errors and linked the figure notice."
+      }
     },
     {
       "path": "hard-spheres-eos/hard-sphere-mc/REPORT.md",
@@ -498,8 +524,8 @@
     },
     {
       "path": "hard-spheres-eos/soft-repulsive-bd/README.md",
-      "bytes": 3000,
-      "sha256": "965fdcfe59dc442de161c8797ce88269938b7d3c7d03f5ee310fe5bc7b60d212",
+      "bytes": 3289,
+      "sha256": "ed706f93035f43fa35830e9ce899384dc2a39dd3644e1b1e1161cec6fbb4be53",
       "supplied_file_sha256": "3f2f3672b59830ee870a563d1f8cb930129ec01641f6150016f6f96a7f8863aa",
       "kind": "documentation",
       "ai_generated_text": true,
@@ -511,7 +537,12 @@
         "model": null,
         "model_status": "unverified"
       },
-      "preservation": "AI-generated guide revised for selected archive"
+      "preservation": "AI-generated guide revised for selected archive",
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Clarified complete-overlap energy and surface contact and linked the figure notice."
+      }
     },
     {
       "path": "hard-spheres-eos/soft-repulsive-bd/REPORT.md",
@@ -1010,6 +1041,153 @@
       "original_tool": "Codex",
       "original_model": null,
       "preservation": "unchanged supplied file"
+    },
+    {
+      "path": "interactive-colloidal-physics/PDF-NOTICES.txt",
+      "bytes": 10975,
+      "sha256": "cdf47922846cb7667a71d39f911c051ced6ee246bd109abdc5d1adc7767f50f6",
+      "kind": "notice",
+      "preservation": "Accompanying font and colour-map notices, drawn from the named source editions.",
+      "ai_generated_text": null,
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Extended the existing applicable notices to both named Notebook PDF editions."
+      }
+    },
+    {
+      "path": "interactive-colloidal-physics/README.md",
+      "bytes": 5064,
+      "sha256": "49571da5b7adfd93e03492030ff1c4d6f39ca482451468f707d7f614cd8f043c",
+      "kind": "documentation",
+      "preservation": "Reader guide based on the author-selected Notebook and independent numerical review.",
+      "ai_generated_text": true,
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Added the revised report, page map, study provenance, numeric check and edition-specific citation guidance. Documented the separate AI commentary below the author’s introduction."
+      }
+    },
+    {
+      "path": "interactive-colloidal-physics/interactive-test-hard-spheres-CS-compact.pdf",
+      "bytes": 322651,
+      "sha256": "28c277a5a73b85989c298d1f8feb2a54fd842e6f80126a3fe296f958a3358622",
+      "kind": "notebook-pdf",
+      "preservation": "Gunwoo Park’s selected compact reading copy; unchanged, including displayed scientific results and original notices.",
+      "ai_generated_text": null
+    },
+    {
+      "path": "interactive-colloidal-physics/interactive-test-hard-spheres-CS-reviewed.pdf",
+      "kind": "notebook-pdf",
+      "ai_generated_text": true,
+      "preservation": "Revised teaching report rendered from a copy of the 30 November Notebook. The original signed introduction, five questions in sequence and three saved plots are preserved. The 1 December edition adds scientific qualifications and a long-wavelength check. Printed code inputs are hidden. The first page carries a labelled AI commentary on corrections made after the original session.",
+      "bytes": 333047,
+      "sha256": "91affcc741c982a3766a2d5b5043c34ccb053dbeb494b827ea818f7b33320016"
+    },
+    {
+      "path": "scientific-context/README.md",
+      "bytes": 7161,
+      "sha256": "2a055863631d64f79353b4415bde25676d6aa360632b773692e497d88a7f77ca",
+      "kind": "documentation",
+      "preservation": "Public explanation based on ten observed replies and the independent arithmetic check.",
+      "ai_generated_text": true,
+      "december_revision": {
+        "tool": "OpenAI Codex",
+        "date": "2026-12-01",
+        "scope": "Identified the finite-step estimator and distinguished public numerical replication from the retained model receipts."
+      }
+    },
+    {
+      "path": "scientific-context/observations.csv",
+      "bytes": 130,
+      "sha256": "cb0b78a344c301f9ea4b6e5764ce2453bd9686230f21f4c08a4aa9d8e08be17d",
+      "kind": "synthetic-data",
+      "preservation": "Exact three synthetic measurement rows from the populated question, in the original order; final newline added.",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/README.md",
+      "bytes": 156316,
+      "sha256": "1ad03dc07af1e9effd0a69f6fdbf164d1375dc6f8a296f2939a2b6ef0dd7c05a",
+      "kind": "notebook-reading",
+      "ai_generated_text": true
+    },
+    {
+      "path": "Brownian_motion/assets/figure-01.png",
+      "bytes": 168782,
+      "sha256": "a1fac1698d80821c2e1b7733672dfdbad582c7deb271feb19b34542d80380554",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-02.png",
+      "bytes": 78187,
+      "sha256": "8d3ca5e513854c81479be1f3abb490add0674a038cdb709c42d55b977ddd9316",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-03.png",
+      "bytes": 172560,
+      "sha256": "910de7595db91a770540eb7983b4ea6214694a444bee7430a572ebafe23dcbd9",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-04.png",
+      "bytes": 112979,
+      "sha256": "79f1d2c192c31a27b04b9753c8d7ce4e9eaac2880ee419f206d9c892915e962d",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-05.png",
+      "bytes": 119271,
+      "sha256": "977ece8b32de115c203abe99559572e05b8b9d0974539f8a51d6c9c0f1e8c043",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-06.png",
+      "bytes": 135584,
+      "sha256": "eb6d816e98e9aff67887d631400276118ffa59b07b9bc0918011465bcf772b77",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-07.png",
+      "bytes": 148241,
+      "sha256": "568f7c7d2a8b967fd08ed399702355f4f9942c7c0d4bb310d9ae9c89d593f5e7",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "Brownian_motion/assets/figure-08.png",
+      "bytes": 76446,
+      "sha256": "49d5b145e6aa370dc827479b4b281a885ebddb33cdd8541eaff9eb5cc5b4547c",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "colloid_CS/README.md",
+      "bytes": 73831,
+      "sha256": "bef97acb480b4b58811874cf406e5f85cc798f9c8493d630262bf66bfb8561fa",
+      "kind": "notebook-reading",
+      "ai_generated_text": true
+    },
+    {
+      "path": "colloid_CS/assets/figure-01.png",
+      "bytes": 53909,
+      "sha256": "dce2f0ff70392352cea367819075f5c971bc5a7974da281fe5f482fecfd0232a",
+      "kind": "saved-figure",
+      "ai_generated_text": false
+    },
+    {
+      "path": "colloid_CS/assets/figure-02.png",
+      "bytes": 73089,
+      "sha256": "a59762dff305f55e125cb968720e23ddb8661c7b75905f44f1314c23dcbeb41c",
+      "kind": "saved-figure",
+      "ai_generated_text": false
     }
   ],
   "publication_metadata_revision": {
@@ -1017,6 +1195,30 @@
     "date": "2026-11-14",
     "model": null,
     "model_status": "unverified",
-    "scope": "Author name and file identities reconciled after author-reference edits; no earlier generation model or historical receipt changed."
+    "scope": "Author name and file identities reconciled after author-reference edits; no earlier generation model or historical receipt changed. This entry describes the November 2026 revision."
+  },
+  "december_edition": {
+    "date": "2026-12-01",
+    "scope": "English demonstration index, two new cases, and the 1 December revised colloid teaching report",
+    "direction": "Gunwoo Park",
+    "preparation": "OpenAI Codex",
+    "comparison_model": "gpt-6.2-astra",
+    "comparison_reasoning_effort": "xhigh",
+    "status": "LOCALLY_PREPARED"
+  },
+  "architecture_guide": {
+    "path": "../ARCHITECTURE.org",
+    "bytes": 3679,
+    "sha256": "1c5f703da37b8fe6565a2f4f7ba48afa68b6284de4c3f45c3a72b22af423c4a1",
+    "edition": "2026-12-03",
+    "project_direction": "Gunwoo Park",
+    "assistance": "OpenAI Codex drafted the general architecture and component guidance under the project director’s direction. No separate scientific replication or distribution claim."
+  },
+  "notebook_readings": {
+    "date": "2026-12-14",
+    "direction": "Gunwoo Park",
+    "preparation": "OpenAI Codex with wb scientific publishing 0.4.0, Quarto 1.8.26 and Pandoc 3.6.3",
+    "selection": "Saved scientific questions, responses, code and figures. Markdown sectioning, typesetting and identifiers adapted. No cell reruns or private records. The CS data path now names the pinned public table.",
+    "executed_cells": false
   }
 }

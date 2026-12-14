@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tqILBk0T0KGol8oXtqw4Qur2XA2FqZIHZ1DHWF9z56w='; img-src data:">
+  <meta name="generator" content="Pandoc via Quarto 1.8.26">
+  <meta name="manual-source-sha256" content="6138cbe8a8a75e58b551dee009b902fd83f7f9f77913773c2b242d012bb4f8cd">
+  <title>wb-client practical verification worksheet</title>
+  <style>
+    :root { color-scheme: light; background: #f3f7fa; color: #182b42; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: #075279; text-underline-offset: .15em; }
+    :focus-visible { outline: 3px solid #176766; outline-offset: 3px; }
+    header { padding: 1rem clamp(1rem, 5vw, 4rem); background: #102d45; color: #fff; }
+    header a { color: #e0f1ff; }
+    .masthead { display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: .4rem 1.25rem; }
+    .edition { margin-left: auto; display: flex; justify-content: flex-end;
+      flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem;
+      text-align: right; font-size: .86rem; color: #d8e9f5; }
+    .edition-date { white-space: nowrap; }
+    header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
+    header strong { margin-right: .5rem; }
+    .skip { position: absolute; left: .5rem; top: .5rem; transform: translateY(-200%); }
+    .skip:focus { transform: none; padding: .5rem; background: #fff; color: #102d45; }
+    .layout { display: grid; grid-template-columns: minmax(11rem, 16rem) minmax(0, 77ch);
+      gap: clamp(1rem, 4vw, 3.5rem); max-width: 81rem; margin: 0 auto;
+      padding: 1.75rem clamp(1rem, 4vw, 3rem) 3rem; }
+    .outline { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem);
+      overflow: auto; align-self: start; padding: 1rem 1rem .75rem;
+      background: #eaf1f6; border: 1px solid #d4e2ea; border-radius: .5rem; font-size: .92rem; }
+    .outline p { margin: 0; font-weight: 650; }
+    .outline ul { list-style: none; margin: .45rem 0 0; padding: 0; }
+    .outline li > ul { margin-top: .15rem; }
+    .outline a { display: block; padding: .4rem .45rem; border-radius: .25rem;
+      text-decoration: none; line-height: 1.35; }
+    .outline > ul > li > a { font-weight: 650; }
+    .outline li + li { border-top: 1px solid #d4e2ea; }
+    .outline li > ul > li > a { padding-left: .9rem; }
+    .outline a:hover, .outline a:focus-visible { background: #dbeaf1; }
+    main { min-width: 0; background: #fff; padding: clamp(1rem, 4vw, 2.75rem);
+      border: 1px solid #dce7ed; border-radius: .65rem; overflow-wrap: anywhere; }
+    main h1, main h2, main h3 { color: #102d45; line-height: 1.22; }
+    h1 { margin-top: 0; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -.025em; }
+    h2 { margin-top: 2.15em; padding-bottom: .35rem; border-bottom: 2px solid #dae9ec; font-size: 1.45rem; }
+    section { scroll-margin-top: 1rem; }
+    section:target > h2 { border-color: #178080; }
+    code { font-family: ui-monospace, monospace; font-size: .92em; }
+    :not(pre) > code { background: #edf4f6; padding: .08em .28em; border-radius: .2rem; }
+    pre { overflow-x: auto; overflow-wrap: normal; padding: 1rem; margin: 1rem 0;
+      background: #edf4f6; border: 1px solid #dce9ed; border-radius: .45rem; line-height: 1.5; }
+    pre code { font-size: .85em; }
+    .copy-tools { display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: flex-end; gap: .25rem .65rem; margin: 1rem 0 .35rem;
+      color: #304e62; font-size: .83rem; }
+    .copy-tools + pre { margin-top: 0; }
+    .practice-sheet pre.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .practice-sheet pre.text code { font: inherit; }
+    .copy-tools button { padding: .25rem .55rem; border: 1px solid #a9c4d3;
+      border-radius: .3rem; background: #f5fafc; color: #163b51;
+      font: inherit; cursor: pointer; }
+    .copy-tools button:hover { background: #e6f2f7; }
+    .copy-buffer { position: fixed; inset: 0 auto auto 0; width: 1px;
+      height: 1px; opacity: 0; pointer-events: none; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .93rem; }
+    th, td { text-align: left; padding: .6rem .7rem; border: 1px solid #d8e4e9; vertical-align: top; }
+    th { background: #eaf2f5; }
+    hr { border: 0; border-top: 1px solid #d8e4e9; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem; }
+      .outline { position: static; max-height: none; }
+    }
+    @media print {
+      .layout { display: block; padding: 0; }
+      header, .outline, .skip, .copy-tools { display: none; }
+      main { padding: 0; border: 0; }
+      pre { white-space: pre-wrap; }
+    }
+  </style>
+</head>
+<body class="practice-sheet">
+  <a class="skip" href="#manual-content">Skip to manual</a>
+  <header class="masthead">
+    <nav aria-label="Documentation formats">
+      <strong>wb-client documentation</strong>
+      <a href="SUMMARY.html">Reveal.js summary</a>
+      <a href="SUMMARY.pdf">PDF summary</a>
+      <a href="USER_MANUAL.html">Full manual</a>
+      <a href="PRACTICE_TESTS.md">Markdown worksheet</a>
+    </nav>
+    <div class="edition">
+      <span class="edition-date">Package 0.2.3 · Documentation edition <time datetime="2026-11-26">2026-11-26</time></span>
+      <a href="USER_MANUAL.html#documentation-provenance">Documentation provenance</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="outline" aria-labelledby="outline-heading">
+      <p id="outline-heading">On this page</p>
+      <ul>
+      <li><a href="#wb-client-practical-verification-worksheet"
+      id="toc-wb-client-practical-verification-worksheet">wb-client
+      practical verification worksheet</a>
+      <ul>
+      <li><a href="#verify-the-reviewed-host-installation"
+      id="toc-verify-the-reviewed-host-installation">Verify the reviewed
+      Host installation</a></li>
+      <li><a href="#check-the-deployed-one-shot-endpoint"
+      id="toc-check-the-deployed-one-shot-endpoint">Check the deployed
+      one-shot endpoint</a></li>
+      <li><a
+      href="#connect-from-the-host-and-record-the-profile-selected"
+      id="toc-connect-from-the-host-and-record-the-profile-selected">Connect
+      from the Host and record the Profile selected</a></li>
+      <li><a href="#render-the-personal-style-sine-and-comparison"
+      id="toc-render-the-personal-style-sine-and-comparison">Render the
+      personal-style sine and comparison</a></li>
+      <li><a href="#ask-for-analysis-and-review-in-your-selected-thread"
+      id="toc-ask-for-analysis-and-review-in-your-selected-thread">Ask
+      for analysis and review in your selected Thread</a></li>
+      <li><a
+      href="#request-personal-style-plotting-source-from-available-roles"
+      id="toc-request-personal-style-plotting-source-from-available-roles">Request
+      personal-style plotting source from available roles</a></li>
+      <li><a href="#follow-up-in-the-same-thread-with-a-second-color"
+      id="toc-follow-up-in-the-same-thread-with-a-second-color">Follow
+      up in the same Thread with a second color</a></li>
+      </ul></li>
+      </ul>
+    </nav>
+    <main id="manual-content" tabindex="-1">
+      <section id="wb-client-practical-verification-worksheet"
+      class="level1">
+      <h1>wb-client practical verification worksheet</h1>
+      <p>Dry worksheet. Rendering only displays planned actions and
+      reference material. Every outcome below is blank.</p>
+      <section id="verify-the-reviewed-host-installation"
+      class="level2">
+      <h2>Verify the reviewed Host installation</h2>
+      <p><code>OFFLINE-IMPORT</code><br />
+      <strong>Mode</strong> <code>offline</code> · Work with local
+      reference material or fixtures without a live runtime.<br />
+      <strong>Planned evidence kind</strong>
+      <code>user_report</code></p>
+      <section id="prerequisites" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>The exact reviewed wb-client wheel is on the Host outside Sandbox-writable mounts.
+
+Create or select the Host-only Python 3.11+ virtual environment described in the full manual.</code></pre>
+      </section>
+      <section id="action" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>From the Host-only directory, run the import check below. Record the Python edition, package edition and status.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>.venv/bin/python -I -B -c &#39;import wb_client; print(wb_client.__version__); print(wb_client.__file__)&#39;</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>The version is 0.2.3, the module path is inside the chosen venv, and no live endpoint is involved.</code></pre>
+      </section>
+      <section id="refusal-or-recovery" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>Stop on a wrong version or import path. Reconcile the reviewed wheel and interpreter before connecting.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      <section id="check-the-deployed-one-shot-endpoint" class="level2">
+      <h2>Check the deployed one-shot endpoint</h2>
+      <p><code>SANDBOX-READ</code><br />
+      <strong>Mode</strong> <code>sandbox-local</code> · Carry out the
+      action inside the selected Sandbox within its stated scope.<br />
+      <strong>Planned evidence kind</strong> <code>native</code></p>
+      <section id="prerequisites-1" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>Run inside the intended Sandbox with its approved endpoint launcher and trusted read-only policy.
+
+The test operator has selected which Profile may be listed.</code></pre>
+      </section>
+      <section id="action-1" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>Run command -v wb-python-endpoint. Send the reference JSON below to that exact command on stdin, then close stdin.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt-1" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>{&quot;schema&quot;:&quot;wb.python.remote.v1&quot;,&quot;id&quot;:&quot;worksheet-local-read&quot;,&quot;operation&quot;:&quot;profile.list&quot;,&quot;arguments&quot;:{}}</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion-1"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>The launcher resolves, exits 0 and returns one v1 JSON response with the same id and exactly the Profile names admitted for the selected test account.</code></pre>
+      </section>
+      <section id="refusal-or-recovery-1" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>A missing command calls for the Sandbox installation check in the manual. A correlated policy denial calls for operator review. Keep the read policy unchanged.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review-1" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      <section
+      id="connect-from-the-host-and-record-the-profile-selected"
+      class="level2">
+      <h2>Connect from the Host and record the Profile selected</h2>
+      <p><code>HOST-READ</code><br />
+      <strong>Mode</strong> <code>host-read</code> · Use the named
+      read-only Host path within its stated access scope.<br />
+      <strong>Planned evidence kind</strong> <code>native</code></p>
+      <section id="prerequisites-2" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>Complete the offline import and Sandbox checks. Verify the actual restricted SSH account, fixed command and read-only policy.
+
+Use reviewed connection.py from your Host-only directory and the operator-approved SSH or SandboxSSHTransport values.</code></pre>
+      </section>
+      <section id="action-2" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>Run .venv/bin/python -B connection.py. Choose one returned Profile name and record the selection locally.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt-2" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>client.profiles() / profile.list only. For host_probe.py use read without --profile under a list-only policy.</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion-2"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>The admitted Profile list is visible. Record the date, path, transport and selected Profile. A local Profile reference can be created with client.profile(name).</code></pre>
+      </section>
+      <section id="refusal-or-recovery-2" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>If the expected Profile is absent, record NOT_RUN and ask the operator about scope. Do not guess a Thread or replace the endpoint policy.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review-2" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      <section id="render-the-personal-style-sine-and-comparison"
+      class="level2">
+      <h2>Render the personal-style sine and comparison</h2>
+      <p><code>LOCAL-PLOT</code><br />
+      <strong>Mode</strong> <code>offline</code> · Work with local
+      reference material or fixtures without a live runtime.<br />
+      <strong>Planned evidence kind</strong> <code>fixture</code></p>
+      <section id="prerequisites-3" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>Use a separate reviewed plotting Python with Matplotlib, NumPy, wb-plot-styles and its cmcrameri data.
+
+Use the reviewed examples/personal_sine.py and an existing output directory with two unused filenames.</code></pre>
+      </section>
+      <section id="action-3" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>From the Client source root run the script twice, first with --output sine.png, then with --with-cosine --output sine-cosine.png. Review the two PNG files.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt-3" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>Synthetic x in [0, 2π] radians. Sine is #185562 and the optional dashed cosine is #e19752. The codes are batlow at 0.2 and 0.7.</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion-3"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>The sine samples at quarter turns are 0, 1, 0, -1, 0 within floating-point tolerance. The second image has both curves. The script reports the exact HEX colors and creates only the selected PNG.</code></pre>
+      </section>
+      <section id="refusal-or-recovery-3" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>Use a fresh PNG path on each run. A dependency or style error stops the render. No private data or Agent output is needed.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review-3" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      <section id="ask-for-analysis-and-review-in-your-selected-thread"
+      class="level2">
+      <h2>Ask for analysis and review in your selected Thread</h2>
+      <p><code>LIVE-SCALAR</code><br />
+      <strong>Mode</strong> <code>live-approved</code> · Confirm the
+      stated scope and applicable approval before the live action.<br />
+      <strong>Planned evidence kind</strong> <code>model</code></p>
+      <section id="prerequisites-4" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>Complete HOST-READ. Choose an existing Profile and exact test Thread admitted by the operator.
+
+The operator has configured only the necessary session.attach, request.submit, request.status and request.result admissions. The manual&#39;s result script also uses request.events. Confirm whether start or resume is needed and separately authorized.
+
+Use the manual&#39;s submit and reconnect scripts and replace the submitted message with the reference prompt.</code></pre>
+      </section>
+      <section id="approval-required-for-this-action" class="level3">
+      <h3>Approval required for this action</h3>
+      <pre class="text"><code>An approved test Thread in the chosen Profile, the synthetic prompt and this single submission. Separate authorization for any needed start or resume.</code></pre>
+      </section>
+      <section id="action-4" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>Attach the selected Profile and Thread. Submit the prompt once, retain the handle, and read the terminal result in a new process.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt-4" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>If authorized and available, ask an analysis Agent to find the median and count strictly positive values in [-2, 0, 4]. Ask a reviewer to check the arithmetic if one is available. State who actually contributed and say when a role was unavailable. Use only these synthetic values.</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion-4"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>Median 0 and positive count 1. The recorded Thread matches the selection. Agent role use is verified only by the native evidence you are authorized to inspect.</code></pre>
+      </section>
+      <section id="refusal-or-recovery-4" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>If the policy only permits listing or otherwise disallows submission, record NOT_RUN and the missing prerequisite. Reconcile an uncertain acknowledgement by handle or existing operator records before any further submission.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review-4" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      <section
+      id="request-personal-style-plotting-source-from-available-roles"
+      class="level2">
+      <h2>Request personal-style plotting source from available
+      roles</h2>
+      <p><code>LIVE-SINE</code><br />
+      <strong>Mode</strong> <code>live-approved</code> · Confirm the
+      stated scope and applicable approval before the live action.<br />
+      <strong>Planned evidence kind</strong> <code>model</code></p>
+      <section id="prerequisites-5" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>Select an admitted Profile and exact test Thread. Use the same explicit attach, submit and reconnect sequence as LIVE-SCALAR.
+
+Use the selected synthetic prompt only. Review returned source before any separate local execution.</code></pre>
+      </section>
+      <section id="approval-required-for-this-action-1" class="level3">
+      <h3>Approval required for this action</h3>
+      <pre class="text"><code>The specific existing test Thread, synthetic plotting prompt and required operations. No approval to execute generated code is implied.</code></pre>
+      </section>
+      <section id="action-5" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>Submit the reference prompt once. Save the handle. At terminal completion read request.generated() and compare the returned source with the oracle and local reference.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt-5" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>Use an authorized plotting specialist if available, and a reviewer if permitted. Generate Python for sin(x) on 0 to 2π radians in the wb personal color style. Use explicit curve color #185562, inward ticks and x/y labels. Show the selected HEX code in the explanation. Return one wb.generated-result.v1 JSON object with explanation, code items (id, language=&#39;python&#39;, source), dependencies and validation (status, evidence). Do not use private data, install packages or run the generated code for me. State which roles actually helped, if any.</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion-5"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>The validated Result is attached to the original handle and selected Thread. It contains inert Python source with #185562, the selected limits and correct sine calculation. Compare with examples/personal_sine.py. An Agent&#39;s validation report is not independent execution evidence.</code></pre>
+      </section>
+      <section id="refusal-or-recovery-5" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>If the result is plain text or invalid structured JSON, record the outcome and inspect request.result() as inert text. Do not auto-execute it or replay a request after a lost acknowledgement.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review-5" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      <section id="follow-up-in-the-same-thread-with-a-second-color"
+      class="level2">
+      <h2>Follow up in the same Thread with a second color</h2>
+      <p><code>LIVE-FOLLOWUP</code><br />
+      <strong>Mode</strong> <code>live-approved</code> · Confirm the
+      stated scope and applicable approval before the live action.<br />
+      <strong>Planned evidence kind</strong> <code>model</code></p>
+      <section id="prerequisites-6" class="level3">
+      <h3>Prerequisites</h3>
+      <pre class="text"><code>LIVE-SINE has a terminal result and saved handle. Reuse its authorized Profile and Thread. Use resume only if it is necessary and explicitly allowed.</code></pre>
+      </section>
+      <section id="approval-required-for-this-action-2" class="level3">
+      <h3>Approval required for this action</h3>
+      <pre class="text"><code>An explicit follow-up in the previously approved Thread plus the operations needed for this new request.</code></pre>
+      </section>
+      <section id="action-6" class="level3">
+      <h3>Action</h3>
+      <pre class="text"><code>Open a new Host process. Attach to the same Thread, submit one follow-up, keep the new handle and inspect the terminal result.</code></pre>
+      </section>
+      <section id="reference-input-or-prompt-6" class="level3">
+      <h3>Reference input or prompt</h3>
+      <pre class="text"><code>Keep the sine plot and its #185562 curve. Add a dashed cos(x) comparison in #e19752 on the same axes. Preserve the previous x interval and labels. Return wb.generated-result.v1 as before. Keep returned code inert.</code></pre>
+      </section>
+      <section id="expected-observation-and-pass-criterion-6"
+      class="level3">
+      <h3>Expected observation and pass criterion</h3>
+      <pre class="text"><code>The same Thread produces a new Request handle and a separate Turn when observed. Check both colors, the dashed comparison and the retained interval and labels.</code></pre>
+      </section>
+      <section id="refusal-or-recovery-6" class="level3">
+      <h3>Refusal or recovery</h3>
+      <pre class="text"><code>Keep the prior and follow-up records separate. On identity mismatch or uncertain acknowledgement stop and reconcile via the operator. Never substitute a different Thread.</code></pre>
+      </section>
+      <section id="record-after-a-run-or-review-6" class="level3">
+      <h3>Record after a run or review</h3>
+      <ul>
+      <li>Status (PASS, FAIL, ERROR, TIMEOUT, INCOMPLETE, NOT_RUN or
+      SKIP) ____________________</li>
+      <li>Tester and time ____________________</li>
+      <li>Runtime and source edition ____________________</li>
+      <li>Observed result ____________________</li>
+      <li>Evidence location ____________________</li>
+      </ul>
+      </section>
+      </section>
+      </section>
+    </main>
+  </div>
+  <script>
+    function copyThroughSelection(text, button) {
+      const field = document.createElement("textarea");
+      field.className = "copy-buffer";
+      field.value = text;
+      field.readOnly = true;
+      document.body.append(field);
+      field.select();
+      field.setSelectionRange(0, text.length);
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        button.focus({ preventScroll: true });
+      }
+    }
+
+    const copyable = "main pre.python > code, main pre.sh > code, "
+      + '.practice-sheet main section[id^="reference-input-or-prompt"] pre.text > code';
+    for (const code of document.querySelectorAll(copyable)) {
+      const block = code.parentElement;
+      const toolbar = document.createElement("div");
+      toolbar.className = "copy-tools";
+      const status = document.createElement("span");
+      status.setAttribute("role", "status");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = block.classList.contains("text") ? "Copy text" : "Copy code";
+      toolbar.append(status, button);
+      block.before(toolbar);
+      button.addEventListener("click", async () => {
+        status.textContent = "";
+        const text = code.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          try {
+            if (!copyThroughSelection(text, button)) throw new Error("Copy unavailable");
+          } catch {
+            status.textContent = "Copy unavailable. Select and copy the code manually.";
+            return;
+          }
+        }
+        status.textContent = "Copied";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+---
+title: "The Jupyter interface"
+subtitle: "Follow a particle from a question to a saved figure"
+author-meta: "Gunwoo Park"
+format:
+  revealjs:
+    template: deck.html
+    theme: serif
+    menu: false
+    css: field.css
+    embed-resources: true
+    html-math-method: mathml
+    slide-number: true
+    hash: true
+    width: 1200
+    height: 760
+    scroll-activation-width: 0
+    controls-tutorial: false
+    footer: "Workbench · Jupyter interface · 1.4    /    14 December 2026"
+    template-partials: [title-slide.html]
+---
+
+## Choose a starting page {#new-notebook}
+
+**New → Python 3 (ipykernel)** starts blank. **wb-python 3** uses the same kernel and adds a local guide.
+
+![](figures/starter.png){width=70% fig-alt="A dated Markdown title, a table of conventions and the unexecuted Code cell in a wb-python 3 Notebook."}
+
+[Check the User ID](report.html#new-notebook) before sharing. The [Org companion](report.html#org-start) adds **wb-Org (Emacs)**.
+
+## Start with a question {#question}
+
+What is the mean squared displacement after two seconds?
+
+![](figures/menu.png){width=80% fig-alt="Workbench menu open in the example Notebook on the documentation commands."}
+
+Select the cell. Check the [destination](report.html#connect). **wb-Q** can send immediately. **wb-?** inserts local help.
+
+## Keep the question intact {#answer}
+
+![](figures/cells.png){width=86% fig-alt="Explanation, unrun code and interpretation appear as three separate parts."}
+
+[Check a missing reply](report.html#check-answer) before sending again. Only [insert a reviewed proposal](report.html#cells). Run Python separately.
+
+## Keep the evidence with the answer {#evidence}
+
+![](figures/note.png){width=95% fig-alt="An example request, Response note, Copy note and a separate unexecuted Python cell."}
+
+The cell supplied the scale. The [request card](report.html#evidence) records that the Python has not run. Use **Copy note** to keep the explanation separately.
+
+## Record an assumption {#org}
+
+![](figures/comment.png){width=66% fig-alt="The Org reader places a question beside the phrase independent paths."}
+
+[Open Motion.org](report.html#org). [Quote a passage](report.html#passage) or annotate it. Download notes before closing.
+
+## Capture a follow-up {#capture}
+
+:::: {.columns}
+::: {.column width="46%"}
+![](figures/capture.png){height=472px fig-alt="The Capture form with a date, time, a task and the Paste entry button."}
+:::
+::: {.column width="54%"}
+[Register files](report.html#org-files), then choose [Org Capture](report.html#org-capture). Select *Lab / Checks.org*. **Now** resets the time.
+
+Choose **Review and save…**. Check the filename. **Append and save** adds one task to a file with no unsaved edits.
+
+[Copy or paste](report.html#org-save) a draft when you want to move it. Copying alone leaves the file unchanged.
+:::
+::::
+
+## Return to a passage {#agenda}
+
+:::: {.columns}
+::: {.column width="47%"}
+Choose *All entries*. Check *Lab* for your new task. The image shows the original lists.
+
+Use **Global** to include *Walk.org*.
+
+Choose **Confirm the scale**, due 18 December. Check the file, line and date in the [reading pane](report.html#org-agenda).
+:::
+::: {.column width="53%"}
+![](figures/agenda.png){height=487px fig-alt="The Agenda lists the source and date of each task across two example Profiles."}
+:::
+::::
+
+## Make an offline Org note {#orgexport}
+
+![](figures/org-export.png){height=425px fig-alt="The preview shows the local figure checkbox, title, equation and section list."}
+
+[Preview the selected files](report.html#org-export). Compare the table with the chart in the [HTML](../examples/Walk.html) and [PDF](../examples/Walk.pdf). Ten pixels correspond to **4.0 µm** in the synthetic example.
+
+## Ask for a calculation {#project-jobs}
+
+Ask **wb-D** for a calculation. Here the reply is scripted and Python ran in isolation.
+
+![](figures/project.png){height=410px fig-alt="An earlier reply and a later successful project receipt. The saved file is ready to review."}
+
+[Inspect the job](report.html#project-jobs) in the same study. Review **numbers.csv**. Insert below the unchanged request cell. Check the loader before you run it.
+
+## Calculate while you keep talking {#queue}
+
+:::: {.columns}
+::: {.column width="27%"}
+![](figures/queue.png){height=505px fig-alt="Review the numeric inputs before queuing."}
+:::
+::: {.column width="46%"}
+[Review the recipe](report.html#jobs) on a managed job service.
+
+**Queue** once and keep its ID.
+
+Keep talking on the same study. AI replies stay sequential.
+
+**Review** the saved data. You choose when to [bring it back](report.html#return).
+:::
+::: {.column width="27%"}
+![](figures/result.png){height=505px fig-alt="Review the saved graph, download the rows or insert them below the request."}
+:::
+::::
+
+## Test a prediction {#result}
+
+![](figures/read.png){width=62% fig-alt="Mean squared displacement rises to 5.917 square micrometres at two seconds."}
+
+[The saved estimate](report.html#numbers) is **5.917 ± 0.053 µm²**. The prediction is **6 µm²**. The error is one standard error across independent paths.
+
+## Decide what the reader will see {#view}
+
+![](figures/explorer.png){width=54% fig-alt="The local preview marks the time at which the response is one over e."}
+
+Explore the parameter in [Interactive Tools](report.html#explore). For print, run a reviewed plot cell and save its output.
+
+## Export the saved evidence {#export}
+
+![](figures/outline.png){width=61% fig-alt="The Documentation dialog shows the proposed section tree and the export controls."}
+
+Check headings and figures in [Preview](report.html#reading). Compare the [HTML](../examples/reading.html#fig-1) and [PDF](../examples/reading.pdf). Export never reruns a simulation.
+
+## Choose where work happens {#host}
+
+**Browser on Host**  
+A browser can display Jupyter while both server and kernel remain in the sandbox.
+
+**Jupyter server on Host**  
+Review the Client and transport first. Share one synthetic cell. Keep its handle for recovery. A study queue requires separate support.
+
+**What has been checked**  
+Separate sandbox accounts and a local test transport. Real Host and SSH qualification remains open.
+
+[Host trial](report.html#host) · [Troubleshooting](report.html#recover) · [Project](report.html#about) · [Software](report.html#software)
+
+
+## Software and credits {#notices}
+
+**Gunwoo Park** directs Agentic Workbench. All exercises use synthetic examples.
+
+| Material | Citation or notice to retain |
+|:--|:--|
+| wb Notebook, Org reader and research-ui | [Editions and controls](report.html#software). Preserve the [MIT license](LICENSE). |
+| Notebook 7.4.7 and MathJax 3.2.2 | Editing and equations. BSD-3-Clause and Apache-2.0. |
+| NumPy 2.2.4, Matplotlib 3.10.1 and batlow | Diffusion graph. Preserve the licenses and credit F. Crameri, *Scientific colour maps* 8.0. |
+| Quarto 1.8.26 and Reveal.js 5.1.0 | Guide and presentation. Retain the applicable MIT and [bundled notices](THIRD_PARTY_NOTICES.md). |
+
+[Full software table](report.html#software) · [File identities](report.html#identities) · [How the examples were made](report.html#provenance)

@@ -1,0 +1,419 @@
+{
+  "schema": "wb.notebook.distribution.v1",
+  "entries": [
+    {
+      "path": ".gitignore",
+      "sha256": "7ad29fe6aafb9ac71cf7feaa6d55c02ecc6824d3cdeddece03a50be31869ba74",
+      "bytes": 99,
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fd657a5b6158129af52d8c4145d80b80c52a15cce9e089a04e1d2e8a21edd99f",
+      "bytes": 1068,
+      "mode": "100644"
+    },
+    {
+      "path": "MANIFEST.in",
+      "sha256": "994523d30af9034ee058d8dbd1b94a9ae05bb577f783f7660962235e8e2b5acd",
+      "bytes": 627,
+      "mode": "100644"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "003bd59c1ccb96fec851752cdafb54040d3900eff34b906922c83992bd9d4294",
+      "bytes": 2061,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "sha256": "780c3d7b1415545fec38f9b78022c90747b2c2b8dcf3a932ef8e7512b145dfda",
+      "bytes": 38904,
+      "mode": "100644"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "485ea29318771fcf6424c648dbf23abf0f3278a5af6886142ef063e7695daa46",
+      "bytes": 19589,
+      "mode": "100644"
+    },
+    {
+      "path": "examples/jupyter_server_config.py",
+      "sha256": "0d9a6fff2a92b24dde45f097a3782ec56d2eab7d2cf097c5b273dd758de5daf6",
+      "bytes": 5322,
+      "mode": "100644"
+    },
+    {
+      "path": "examples/managed_study_config.py",
+      "sha256": "0b9090e39df08281de87b4a8caf627d4d0ae7292d1a71cd400f4d2b6e167e5ee",
+      "bytes": 770,
+      "mode": "100644"
+    },
+    {
+      "path": "examples/research.ipynb",
+      "sha256": "602fd922e162d6eea1b1b1354ffa82733bfe97d2f728d323c67e5e96c149130f",
+      "bytes": 7529,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/activity.js",
+      "sha256": "a614bbc6e26ab29e497322b32eee3d1e26cd671e3952cab60d4c29ebaceebec3",
+      "bytes": 6147,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/build.cjs",
+      "sha256": "18ba39fb878ef8df2477b755f5e0d75354eeef81e5326d182e3bb435e711d372",
+      "bytes": 2296,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/build_style_references.py",
+      "sha256": "af8935157291318965828f644389283c14ff56b60e2e442beb6648c31264c9c0",
+      "bytes": 4335,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/cellReturns.js",
+      "sha256": "a63efaf486583562070867f9d9548f99cf82381033ad840f680a5d046eb3abd6",
+      "bytes": 8816,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/contextComposer.js",
+      "sha256": "eb7aa1749a0ef3b956f46514fdfd710f09bc79ae3c91702e9af84eed1d6aa0cd",
+      "bytes": 9524,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/continuity.js",
+      "sha256": "441c050b101f9726c3701294c2ca60751420c58aedee8c9f75e94c5bfdd23ce2",
+      "bytes": 3317,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/conventions.js",
+      "sha256": "754aa35bcb98197ba4cc8773b59e3395c92b4e226e6abbea94863116bf94aea5",
+      "bytes": 8455,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/csv.js",
+      "sha256": "4ee0d43f2353cc3ab0d674978879d4d62cb6459324c408fe4830847a1cfd52c2",
+      "bytes": 1854,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/documentation.js",
+      "sha256": "99f43d256e7c9f3eebdc1aa2e7816f04447715a50291a83a06766e9622ef62e1",
+      "bytes": 29001,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/exchange.js",
+      "sha256": "01b8b1a0e6b2469bdcb87deda0c751fafe205c67a7d64b90ae19ef100d32eecc",
+      "bytes": 9808,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/index.js",
+      "sha256": "aceb0ec2d7e7bf99f1fba53d74e305c9ad331b89d2c235a1734f696b386f5631",
+      "bytes": 118780,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/linked.js",
+      "sha256": "93f2ba773a43ec9a6e019145232375dacb2b6d60b52e23f4554a62e4de38d0bf",
+      "bytes": 3063,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "eb6e71e157328ce2f7f38d689b134e9eb00e4aa60efefddc3f9a5212e2e4b7c2",
+      "bytes": 31064,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "50e8043a2fa49011c7e6b77adce8cf206b45802d487b3bb7d8d91cbf8e4d2bab",
+      "bytes": 323,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/plotPreview.js",
+      "sha256": "97d20cd8261ddc50ad67f88bf8e6521599537fc745cb39ef87201733253d3460",
+      "bytes": 6637,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/plotRecipes.js",
+      "sha256": "e999e143b3e3d99ef2f21012891e25d4d258c347e57bfea6c85712af63efeb7e",
+      "bytes": 10331,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/plotTools.js",
+      "sha256": "32a85d9fec0b208255978ea142ecdd5b596d89ebbd5bc8d0bcc29897e14bf2f1",
+      "bytes": 10163,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/profileActions.js",
+      "sha256": "7d199babcb5ce1f6f4b940d9466dbd3ba08ef0951dea707c5479042b8d9a1875",
+      "bytes": 11100,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/projectJobs.js",
+      "sha256": "1b7bc61e5420397ccc65770daacd23aca51f9926724c3545225ba3cf7deacc78",
+      "bytes": 11331,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/reference.js",
+      "sha256": "7570fc2d8b9f7066f9a99fa8831963ddc5cabf254411b2d075c0108e06e46c15",
+      "bytes": 4093,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/rules.js",
+      "sha256": "e81eacbca87c0113d79770eadf05b97c158a70cf87d77a2b0e392ce30a1f4d99",
+      "bytes": 6520,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/sandboxJobs.js",
+      "sha256": "9b6bdc009307117ea3365e9a33de97190260eb01c54dff9de906d892655a2701",
+      "bytes": 20529,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/schema/interaction.json",
+      "sha256": "7f75d1368f43759ec0abe637ffe3ec930d4bbb198e5ba3339ee6e8304d06476a",
+      "bytes": 5342,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/selection.js",
+      "sha256": "76352fcea422c4e3ededd1a81754555819a8876d589534e0147bc802fb595c97",
+      "bytes": 11746,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/starter.js",
+      "sha256": "e70e0b7136723f85b3b75d715a081e710ac8cb46e0b304db0bc505be8de7be7f",
+      "bytes": 7392,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/starter.test.mjs",
+      "sha256": "ea8e4d19d00dda9639d062268da227f018878897bca0233b9a1f3c5d1eba2284",
+      "bytes": 4911,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/studies.js",
+      "sha256": "71b4f9bdde1eabef8884eb431ea6aa6776d468e23c75f8dd3705eac0410ab404",
+      "bytes": 54479,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/view.js",
+      "sha256": "8ec4ad7dcd9396c6c0b4a24f8f1a0eabaa6721760bd840f3931c5c0ea1309e0e",
+      "bytes": 5825,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/visits.js",
+      "sha256": "a7c640a69b6c9e180fcccdd6d2e9b330c21fbea8794dcbaae6b6c4bf0fa71808",
+      "bytes": 13158,
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/workingCopy.js",
+      "sha256": "7f76a6d8b89744c627ec623a916433edcc7441d8c516eed85f997c57a55dfce2",
+      "bytes": 3917,
+      "mode": "100644"
+    },
+    {
+      "path": "jupyter-config/wb_jupyter.json",
+      "sha256": "4a4e3d60d6a30d97d6124063afbd76f3bc68bc4e2ab0157b690a86127e751db2",
+      "bytes": 58,
+      "mode": "100644"
+    },
+    {
+      "path": "labextension/LICENSE-webpack.txt",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "bytes": 1071,
+      "mode": "100644"
+    },
+    {
+      "path": "labextension/package.json",
+      "sha256": "20f1b83ad322c659cbcb5c7b8b8dd686c4f5ad5b039e7cf3f7c2ec69f60ea24d",
+      "bytes": 315,
+      "mode": "100644"
+    },
+    {
+      "path": "labextension/schemas/wb-notebook/interaction.json",
+      "sha256": "7f75d1368f43759ec0abe637ffe3ec930d4bbb198e5ba3339ee6e8304d06476a",
+      "bytes": 5342,
+      "mode": "100644"
+    },
+    {
+      "path": "labextension/schemas/wb-notebook/package.json.orig",
+      "sha256": "50e8043a2fa49011c7e6b77adce8cf206b45802d487b3bb7d8d91cbf8e4d2bab",
+      "bytes": 323,
+      "mode": "100644"
+    },
+    {
+      "path": "labextension/static/690.7362a3ca27a5.js",
+      "sha256": "d76c5a35bef66fdc82128657b324237e4c81a501d1451cd7faaf920cd78908cb",
+      "bytes": 379237,
+      "mode": "100644"
+    },
+    {
+      "path": "labextension/static/remoteEntry.c681c54a0f0a.js",
+      "sha256": "e1abe20e38c4bbf56d2ec65382135e5db0c8fd8bb4d710465b8c0a0e1d75d884",
+      "bytes": 24891,
+      "mode": "100644"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "b5bfaf89439f81e7b3e084194c0f32a4545a6678c7820365cee7bfdda78f30ee",
+      "bytes": 1830,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/__init__.py",
+      "sha256": "1fd358ccc4618c9fb763601fb44244cf4f117a4749fdd5328a04832d554d74af",
+      "bytes": 2151,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/authority.py",
+      "sha256": "14c23bd2f1f546caa94e90d056d8a23718ad14a42180f09555d1f1683a5e8e08",
+      "bytes": 2488,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/bridge.py",
+      "sha256": "220c7a317b6f224a764e2f2b7d6a022812330f8cb698c31ba2eaa812c9d8a51e",
+      "bytes": 36807,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/capacity.py",
+      "sha256": "67db2cf905380b9d6f894a3efb80b7c8b6bf35d41c397afd3cfb33ad7fc85b34",
+      "bytes": 3329,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/cell_response.py",
+      "sha256": "ffdaaf8df7b8e8236127a4582db298fc9a55e1fcbf68ac5edd0c35d34abc415e",
+      "bytes": 23335,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/comments.py",
+      "sha256": "b00ce3d3b4601631df626b772f619d6ddaa4da97fd8a73f0742eb93595975101",
+      "bytes": 6532,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/context.py",
+      "sha256": "a827520c6b148682d6daf8696c3785f7a901bb1d37d0b7609a518c1482ab8e17",
+      "bytes": 23051,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/demo.py",
+      "sha256": "778392cb2429d8dbcaa1f08e7a0b1faec889a329d55e3015e68b3a1a2c735f72",
+      "bytes": 2131,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/documentation.py",
+      "sha256": "1575507a1241c1e452497a4fa909efbc23e715df0b4f78856cb89e78b3345f62",
+      "bytes": 7822,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/editing.py",
+      "sha256": "7358948790367a597ff3985815f492d5fe08d846f11502847ab0bd6ae3875766",
+      "bytes": 10812,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/exchange.py",
+      "sha256": "fcba71d8edae209a7ba06819ee6a5e4c6b89bea20aff338e3ef7a92e1d76c1f5",
+      "bytes": 3948,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/linked.py",
+      "sha256": "c8d7bd920ef394a471186385676528065be3ad9ffbaeb88dbd69b0ce66f2ab01",
+      "bytes": 1939,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/magics.py",
+      "sha256": "6475ea4e8f2cbb8df7e2d0ae45ebf8e623f7dbd0b7ef022c47f34ad69b1d0d18",
+      "bytes": 18003,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/managed_cells.py",
+      "sha256": "a6fbcdbdf7cc52d2db2d584e688be582f101892ab7b9d7a3cd56b96769db6ba0",
+      "bytes": 11176,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/presets.py",
+      "sha256": "dabd5c7a6c2c2e10ff611b92234959aad8bdd5de5c75699e1ccac9db37df91fe",
+      "bytes": 14089,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/profile_actions.py",
+      "sha256": "996515fab9c93170a350127b93d0e13aba78a7fc86f65a08d27b76faf774aa52",
+      "bytes": 16564,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/rule_cells.py",
+      "sha256": "d32cc19d8796db100bac7263a14f7ff9b5a887be6e998bc6ac77bf126c094155",
+      "bytes": 5041,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/science.py",
+      "sha256": "90e07e9973c0941a825eb9c010975f4afdc19626d3ac5af8ca567878c1b4f413",
+      "bytes": 5984,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/server.py",
+      "sha256": "d574a17aa9ad99cbf14df58d7b25d9525edc5013ff2b54e46ad34884086e9245",
+      "bytes": 5389,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/studies.py",
+      "sha256": "34d752c357ad12b10e4b89f95dc551bb8ead8373a99fc3bf9f4ef946110db336",
+      "bytes": 19207,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/style_references.json",
+      "sha256": "95c521dd4f99c56fabc5e6c8d553dd187fd593c9ec972ae51de843bd28c71e0f",
+      "bytes": 3074,
+      "mode": "100644"
+    },
+    {
+      "path": "wb_jupyter/workspace.py",
+      "sha256": "81e1616d32085bcbb1b0baad4e83cb4b071b9755df313ab9ff81b03a7be86bdd",
+      "bytes": 3830,
+      "mode": "100644"
+    }
+  ]
+}

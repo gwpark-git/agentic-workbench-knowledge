@@ -1,0 +1,237 @@
+#+title: wb-client — independent public Python API
+#+OPTIONS: ^:nil
+#+language: en
+
+* Public surface
+Code imports Client, Profile, Session, Request, Artifact, ClientError, RemoteError,
+TransportError, SSHTransport, SandboxSSHTransport, GENERATED_SCHEMA and
+parse_generated_result from =wb_client=. Client(transport) accepts an explicitly
+selected synchronous adapter with exchange(bytes) -> bytes and optional close().
+Client supports context management; close releases the selected adapter.
+Client.inspect_profile(name, thread_id=...) and Profile.inspect share semantics.
+Session fields and Request.handle are identity labels. Treat returned IDs as opaque.
+Artifact.descriptor and Artifact.data are inert metadata and bytes.
+ClientError exposes code, message, acceptance_unknown, native_acknowledged,
+known_reference, request_handle and as_dict(). TransportError carries bounded
+partial stdout for a caller-supplied transport to report failed exchanges.
+Pass a known reference as Request(client, handle, native=...) when reconstructing
+one from a validated ClientError, e.g. in Jupyter. Generally use Client.request(handle).
+Underscore-prefixed members and provider-specific native RPC are internal.
+The [[file:../protocol/v1/CONTRACT.md][wire contract]] lists the exact wire field shapes.
+
+* Connection and scopes
+=SandboxSSHTransport(target, user=..., sbx_home=..., port=22, timeout=30,
+sbx_executable=None, hostname=None, host_key_alias=None)= selects the separate
+Sandbox SSH route. Target is one restricted Sandbox label plus .sbx. The trusted
+binary defaults to /opt/homebrew/bin/sbx. Use an explicit literal absolute path
+for other installations. HostName defaults to lowercase target and the original
+target supplies %n. HostKeyAlias is optional. OpenSSH passes the selected lookup
+identity with %H to the fixed known-hosts helper. With -F /dev/null, SSH invokes
+only the fixed sbx proxy/known-hosts helper shapes for this route. No ambient
+configuration or arbitrary command/argument template is accepted. Explicit
+sbx_home supplies HOME to the child for daemon state. The reported sbx 0.54
+configuration guided this adapter. Other versions and platforms need live
+verification. See [[file:VERIFICATION.org][verification]].
+
+=SSHTransport(host, user=..., known_hosts=..., identity_file=..., port=22,
+timeout=30)= opens one bounded fixed-command SSH process per exchange. There is
+no raw remote command/RPC, config, interpreter or filesystem argument. The supplied
+auth paths are explicit transport inputs, never submitted model context.
+=Client(transport)= performs no I/O. =connect()= checks one permitted Profile-list
+exchange and returns the client; it starts no persistent runtime/agent. A policy
+that denies profile.list can still use separately permitted calls without connect.
+
+Server policy/admission remains authoritative on every operation. Host objects
+are references/cached acknowledgement metadata, not a Profile/Session/permission
+registry or execution status authority. Profile names never substitute native IDs.
+
+| API | Behavior |
+|-----+----------|
+| client.profiles() | Tuple of visible Profile objects, each with name. |
+| client.profile(name) | Local selected name reference; no body/file read. |
+| profile.inspect(thread_id=...) | Server-selected registration/recovery metadata; no private body/confirmation. |
+| client.sessions() | Tuple of server-policy-selected native Session/Thread references. |
+| client.attach(profile, thread_id, resume=False) | Exact native Thread/Profile selection; explicit native resume only when requested/authorized. |
+| profile.attach(thread_id, resume=False) | Same operation using the selected Profile name. |
+| session.resume() | Explicit same-Thread resume; never creates a replacement Session. |
+| session.submit(message, context=(), resume=False) | Explicit bounded text/context only; returns an acknowledged Request with stable handle/native metadata. |
+| client.request(handle) | Reconnect reference from a published application handle; server verifies ownership on use. |
+| request.status()/events()/result() | Fresh native snapshot/observed metadata/inert terminal output through the server. |
+| request.start() | Optional policy-admitted exact queue/start or read-only already-started reconciliation; never used automatically. |
+| request.artifact(id) | Resolve terminal Result, pin descriptors, compare download provenance and independently verify bytes; no path/save/execute. |
+| request.wait(timeout=30, interval=0.5) | Read-only polling budget, not a hard I/O deadline; timeout does not cancel/resubmit. |
+| client.close() | Releases only client-owned transport resources; no native cancellation. |
+| client.create_session(...) | Explicit unsupported-operation refusal with existing operator-bootstrap/scope remedy. |
+
+Session carries =profile,thread_id,session_id=. Native session_id may be shared
+by a tree; Thread identity controls continuation. Request =handle= is an application
+receipt content address, not a native queue/Turn/client ID. =request.native= is
+the validated acknowledgement and subsequently derived native identities, or None
+before the first observation on a handle-only reconnect. All known tree/Thread/
+queue/client/Turn/correlation identities constrain later success, error and partial
+ACK responses; flat error queue_id/client_message_id aliases are normalized.
+Conflicts retain original expected IDs/handle and refuse without replay. Learning
+the first unique Turn/item is identity metadata, not a cached liveness authority.
+Actual state is always read from server/native authority. No local state directory
+or request manager is created. After a successfully validated terminal Result, the
+object remembers item IDs, SHA-256 of message text and phases. Changed membership,
+text or phase and duplicate items are protocol errors. Generated code derives
+from the same checked result. A fresh object establishes an independent first
+observation. This consistency check relies on the selected Endpoint for provenance.
+
+* Explicit content and results
+Message must be nonblank UTF8 <=32768bytes. Context accepts at most8explicit text
+fragments <=16384bytes each, with total wire request <=65536bytes. Lists/tuples of
+strings are accepted; files, object introspection, variables, environment/kernel/
+notebook/history collection and arbitrary native overrides have no operation.
+Returned text/code/base64 artifacts remain inert. In0.2.1, artifact retrieval
+first requires a validated terminal Result with an exact native Turn. A handle-only
+reconnect fetches that Result before any download. The object pins the complete
+descriptor set with its Request handle; duplicate IDs and later set drift refuse.
+Caller edits to returned dictionaries cannot change this pin. Download fields
+must all match: artifact ID, Thread, Turn, native item, media type, byte count,
+SHA256 and response Request handle. Decoding/byte count/SHA256 checks then verify
+content separately. Missing artifacts/unresolved Turns are not downloaded.
+This is continuity relative to server-registered data, not independent server
+authentication. A fresh process establishes its baseline from the Result; carry/
+review earlier descriptors separately if historic cross-process pinning is needed.
+
+* Wait and interactive use
+=wait(timeout=..., interval=...)= implements a polling budget (option B). The
+deadline is checked after a nonterminal status, before sleeping. At least one
+status exchange occurs even with timeout=0. A terminal observation calls result
+and returns it, even if the budget was exceeded in status/result. Every exchange
+has its transport's independent timeout (SSH default30s, maximum120s), plus bounded
+process cleanup; these can extend total time beyond wait(timeout). This is not a
+hard wall-clock deadline. All SSH exchanges are synchronous. For notebooks use
+submit(), continue other cells, and inspect status/events/result later. Calling
+wait() occupies the calling Python/Kernel thread.
+
+* Failures and reconnect
+=ClientError= exposes code/message/acceptance_unknown and optional known native
+reference, native_acknowledged and request_handle. =RemoteError= denotes one valid
+correlated endpoint error; transport/protocol errors are separate. Lost/invalid
+write acknowledgements remain uncertain and are never automatically replayed.
+Known IDs/handle from a complete correlated acknowledgement are preserved when
+available, including a later transport failure. A recovered Events response
+contributes its validated first snapshot. Recovery merges validated identities
+into the original reference and retains the known request hash. A bad Submit
+digest leaves acceptance unknown while retaining validated reconciliation IDs
+and the original digest. Invalid/foreign partial JSON is
+never guessed into acceptance. Raw SSH stderr/config/credentials are not returned.
+
+Keep the published handle explicitly in caller-owned records, then reconstruct
+=Client(...).request(handle)= in another process. No Host Session cloning or wb
+installation is involved. An idle Thread may unload after a stateless call; for
+followup choose resume=True on submit within its connection and permit the
+server's session.resume operation. Read-only results do not auto-resume.
+
+Resume flag/Profile/Thread/tree checks run inside the common response validator
+for normal success and complete responses recovered after transport failure.
+Conflicting or semantically wrong responses are not valid ACKs. Mutation acceptance
+remains unknown and the original Session reference is retained. A valid explicit
+rejection remains rejection; a valid same-ID ACK followed by transport failure
+preserves native_acknowledged without retrying. On remote errors native_acknowledged
+describes existing queue evidence, while acceptance_unknown describes the current
+mutation. Both may be true for start. A submit response cannot claim both for the
+same queue acceptance. When a known request digest is available, an error carrying
+a different digest is rejected without replacing the original reference.
+
+| Evidence after failure | Safe recovery; never automatic replay |
+|------------------------+--------------------------------------|
+| Published handle | New Client.request(handle), status/events/result; same server principal/scope required. |
+| Queue/client IDs, no handle | Keep known_reference. Operator locates existing principal receipts by contents/native IDs and verifies hash/scope before returning an existing handle; no remote lookup API exists. |
+| Entire ACK lost | Wire UUID is response correlation, not idempotency/lookup. Client may know only the Session; operator inspects selected queue/history/receipts. No reliable match means unresolved; never guess latest Turn/resubmit. |
+| Turn started before Client exit | Read existing handle/snapshots from another process. Transport close does not cancel native work; daemon/outage durability is not promised. |
+| Accepted, receipt persistence failed | Preserve acknowledged IDs from error. Operator reconciles records; no durable published handle or automatic reconstruction is promised. |
+
+Recovery uses existing Management/operator authority, without unrelated history
+scans, fabricated Sessions or another registry. See [[file:VERIFICATION.org][staged verification]].
+
+* Static capabilities (0.2)
+:PROPERTIES:
+:CUSTOM_ID: wbpy-client-capabilities
+:END:
+=client.capabilities()= performs no I/O and returns a
+=wb.client.capabilities.v1= table of =kind:static_api_support= and
+=policy_admission:not_evaluated=. Snapshot status, events, structured generated
+code, inert code and artifact retrieval are supported. Session creation,
+approval/input reply, cancellation, event replay and Host catalog discovery are
+unsupported. True never grants policy admission or reports native liveness.
+Applications must serialize calls sharing a Client, its references and
+transport, including close. Request reads update observed identity and provenance.
+For a notebook, submit from the ordinary serial Kernel path and poll from later
+cells. If a UI uses background execution, serialize calls with one external lock
+or dedicate a worker to the Client. Separate clients have separate observations
+and remain subject to native busy checks and the operator's authorization.
+
+Exclusions are intentional for this release: creation retains the operator
+bootstrap/exact admission; approval/input replies retain native review authority;
+cancellation lacks a verified lifecycle contract; replay lacks a durable stream;
+remote catalog is outside the closed surface. Do not automatically enable these
+features during correction. Later support requires its own contract and tests.
+
+* Strict generated-code content (0.2)
+:PROPERTIES:
+:CUSTOM_ID: wbpy-client-generated
+:END:
+=parse_generated_result(text)= is pure and accepts exactly one whole finite UTF8
+JSON document, with these required fields and no extra/duplicate keys:
+
+#+begin_example
+{"schema":"wb.generated-result.v1","explanation":"Synthetic proposal","code":[{"id":"square","language":"python","source":"def square(x):\n    return x * x\n"}],"dependencies":[],"validation":{"status":"not_run","evidence":[]}}
+#+end_example
+
+Whole input <=262144bytes; explanation <=16384bytes (may be empty); one to eight
+code entries with unique bounded IDs, language exactly =python=, nonblank source
+<=131072bytes each. Dependencies: <=32nonblank strings <=512bytes each. Validation
+has exactly =status,evidence=: status =not_run=, =reported_pass= or =reported_fail=;
+evidence <=32nonblank strings <=4096bytes each. Invalid UTF8/surrogates, NUL,
+nonfinite values and unknown nested keys refuse. No arbitrary-fence extraction,
+import, installation, eval or execution occurs.
+
+Returned content adds exact UTF8 =source_sha256= to each code entry,
+=code_execution:inert_text_only= and
+=validation_provenance:{classification:agent_reported,independently_verified:false}=.
+Dependency/evidence strings remain claims; hashes establish byte identity only.
+Pure parsing does not authenticate authorship or native origin.
+
+=request.generated(item_id=None)= calls the existing validated =result()= and
+requires native completion. Omitted item_id requires exactly a single =final_answer=
+message; no/multiple finals refuse even if only one parses. Explicit item_id
+must identify exactly one observed message (any phase). Malformed content refuses
+without fallback/retry; errors retain the handle/known native reference.
+
+Return keys: =content=, =provenance= and existing validated =artifacts= descriptors.
+Provenance derives outside agent JSON: request_handle, native identities,
+native_item_id, exact message_sha256, selection (=unique_final_answer= or
+=explicit_item_id=), source (=validated_native_result=). The user-message
+correlation item and selected agent-message native_item_id remain distinct.
+No artifact bytes download or proposed source execution occurs automatically.
+Request.generated uses unchanged request.result wire v1.
+
+=examples/generated_result.py= demonstrates pure parsing/static capabilities.
+The synthetic suite covers strict bounds, selection, identity/provenance and
+inertness; it does not establish actual native/Jupyter/Host behavior.
+
+AI-generated technical documentation. Navigation/format revision: OpenAI Codex,2026-11-24; exact model unverified. Earlier source/evidence editions retain their scope; this document change is not new behavior verification.
+
+* Negotiated capacity on an existing Session (0.2.4)
+
+=Session.capacity()= is a read-only request to the paired endpoint. It reports independently authenticated account limits for that Profile, Thread and Session. =available_input_tokens=None= identifies unknown native headroom. The optional model-window and output-reserve values come from operator configuration. The ordinary v1 =Session.submit= and =Request.result= retain their original sizes and schemas. A legacy peer can explicitly report unsupported on discovery. A denial or transport failure cannot authorize a broader fallback.
+
+Pass the same returned quote to =session.submit_expanded(message, context=parts, action_id=uuid, capacity=quote)= for one explicit action. Generate a fresh canonical UUID only for a new author-approved action. The method checks the complete selected UTF-8 input, prepares one manifest and commits it once. Inputs larger than one exchange use 32 KiB chunks over the same fixed SSH command or local wire. Digest canonicalization uses compact sorted JSON with UTF-8 literals and the selected =wb.python.v2= schema. No retry loop resubmits a native turn. Recover a lost ACK with =session.recover_expanded(action_id, request_sha256, capacity=quote)=. An unresolved commit may have reached the native queue. A received chunk is already a disclosure even if the native turn was never accepted.
+
+Read the validated terminal value with =request.result_expanded()=. Pages are correlated with the authorized handle and complete content digest before the returned message list becomes available. The caller owns consent, use and any later insertion. The transport handles only the exact text supplied by the caller. File, kernel and variable lookup are outside these APIs. See the [[file:../protocol/v2/CONTRACT.md][expanded wire contract]] for failure and retention semantics.
+
+** Connection settings (0.2.5)
+
+=Session.configuration()= reads the capacity quote and the selected native
+Thread's configured model and reasoning effort in one response. Inspect
+=model_settings.requested=, =effective=, =model_limits=, =sources= and
+=adjustments= for operator preferences and the effect of matching model
+capabilities. Unknown native settings and remaining tokens can be null.
+Use the same response's =capacity= for an expanded submission. An older
+v2 endpoint that rejects the projection argument still serves its original
+quote with =model_settings=None=. Existing =Session.capacity()= keeps its exact
+shape. A scoped authorization failure is returned to the caller.

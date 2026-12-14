@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Org Reader",
+  "description": "Org editing, reading, capture, agenda and local export.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "jupyter.lab.menus": {
+    "main": [
+      {
+        "id": "wb-main-menu",
+        "label": "Workbench (wb)",
+        "rank": 650,
+        "items": [
+          {
+            "command": "wb-org-reader:open",
+            "rank": 79
+          },
+          {
+            "command": "wb-org-reader:capture",
+            "rank": 79.2
+          },
+          {
+            "command": "wb-org-reader:agenda",
+            "rank": 79.4
+          },
+          {
+            "command": "wb-org-reader:new",
+            "rank": 79.6
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "wb.reading.tree.v1",
+  "notebook": "d01749ef322151cace250e73e2064fe6c1c36571250e29dee4a9354701af408b",
+  "title": "A free particle at two seconds",
+  "purpose": "learning",
+  "sections": [
+    {
+      "title": "Predict the displacement",
+      "level": 1,
+      "cells": [
+        3
+      ]
+    },
+    {
+      "title": "Compare the saved estimates",
+      "level": 1,
+      "cells": [
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Read the difference",
+      "level": 1,
+      "cells": [
+        8
+      ]
+    }
+  ]
+}

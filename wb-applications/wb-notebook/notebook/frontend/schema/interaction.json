@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Workbench cell actions",
+  "description": "Workbench sessions, interactive research and local reading copies.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "jupyter.lab.toolbars": {
+    "Cell": [
+      {
+        "name": "wb-generate-quick",
+        "command": "wb-notebook:generate-quick",
+        "rank": 49
+      },
+      {
+        "name": "wb-generate-deep",
+        "command": "wb-notebook:generate-deep",
+        "rank": 49.5
+      },
+      {
+        "name": "wb-generate-full",
+        "command": "wb-notebook:generate-full",
+        "rank": 49.75
+      },
+      {
+        "name": "wb-quick-reference",
+        "command": "wb-notebook:reference",
+        "rank": 49.85
+      }
+    ]
+  },
+  "jupyter.lab.shortcuts": [
+    {
+      "command": "wb-notebook:generate-quick",
+      "keys": [
+        "Alt Shift Q"
+      ],
+      "selector": ".jp-Notebook"
+    },
+    {
+      "command": "wb-notebook:generate-deep",
+      "keys": [
+        "Alt Shift D"
+      ],
+      "selector": ".jp-Notebook"
+    },
+    {
+      "command": "wb-notebook:generate-full",
+      "keys": [
+        "Alt Shift F"
+      ],
+      "selector": ".jp-Notebook"
+    }
+  ],
+  "jupyter.lab.menus": {
+    "main": [
+      {
+        "id": "wb-main-menu",
+        "label": "Workbench (wb)",
+        "rank": 650,
+        "items": [
+          {
+            "type": "submenu",
+            "submenu": {
+              "id": "wb-menu-cells",
+              "label": "Cell Actions",
+              "items": [
+                {
+                  "command": "wb-notebook:quick-menu"
+                },
+                {
+                  "command": "wb-notebook:deep-menu"
+                },
+                {
+                  "command": "wb-notebook:full-menu"
+                },
+                {
+                  "command": "wb-notebook:edit-menu"
+                },
+                {
+                  "command": "wb-notebook:explain-menu"
+                },
+                {
+                  "command": "wb-notebook:comments-menu"
+                },
+                {
+                  "command": "wb-notebook:ask-error-menu"
+                },
+                {
+                  "command": "wb-notebook:fix-error-menu"
+                }
+              ]
+            }
+          },
+          {
+            "command": "wb-notebook:ask"
+          },
+          {
+            "command": "wb-notebook:jobs"
+          },
+          {
+            "type": "submenu",
+            "submenu": {
+              "id": "wb-menu-rules",
+              "label": "Notebook Rules",
+              "items": [
+                {
+                  "command": "wb-notebook:set-menu"
+                },
+                {
+                  "command": "wb-notebook:deactivate-menu"
+                },
+                {
+                  "command": "wb-notebook:remove-menu"
+                },
+                {
+                  "command": "wb-notebook:inspect-rules"
+                }
+              ]
+            }
+          },
+          {
+            "command": "wb-notebook:session"
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "submenu",
+            "submenu": {
+              "id": "wb-menu-plots",
+              "label": "Plot Templates",
+              "items": [
+                {
+                  "command": "wb-notebook:plot-compare"
+                },
+                {
+                  "command": "wb-notebook:plot-errors"
+                },
+                {
+                  "command": "wb-notebook:plot-panels"
+                },
+                {
+                  "command": "wb-notebook:plot-matrix"
+                }
+              ]
+            }
+          },
+          {
+            "type": "submenu",
+            "submenu": {
+              "id": "wb-menu-tools",
+              "label": "Interactive Tools",
+              "items": [
+                {
+                  "command": "wb-notebook:plot-decay"
+                },
+                {
+                  "command": "wb-notebook:plot-fit"
+                }
+              ]
+            }
+          },
+          {
+            "type": "submenu",
+            "submenu": {
+              "id": "wb-menu-reading",
+              "label": "Documentation",
+              "items": [
+                {
+                  "command": "wb-notebook:generate-reading"
+                },
+                {
+                  "command": "wb-notebook:review-tree"
+                },
+                {
+                  "command": "wb-notebook:equation-labels"
+                },
+                {
+                  "command": "wb-notebook:preview-reading"
+                },
+                {
+                  "command": "wb-notebook:export-html"
+                },
+                {
+                  "command": "wb-notebook:export-pdf"
+                },
+                {
+                  "command": "wb-notebook:assisted-pdf"
+                }
+              ]
+            }
+          },
+          {
+            "command": "wb-notebook:conventions"
+          },
+          {
+            "command": "wb-notebook:reference"
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "command": "wb-notebook:settings"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+  <meta name="generator" content="Pandoc via Quarto 1.8.26 + Reveal.js 5.1.0">
+  <meta name="summary-source-sha256" content="$summary-sha256$">
+  <title>$title$ · Host Python quick start</title>
+$for(header-includes)$
+$header-includes$
+$endfor$
+  <style>
+    html.reveal-full-page { background: #f5f8fb; }
+    .reveal {
+      --r-background-color: #f5f8fb;
+      --r-main-font: system-ui, sans-serif;
+      --r-main-font-size: 32px;
+      --r-main-color: #182b42;
+      --r-link-color: #075279;
+      --r-link-color-hover: #11445c;
+      color: var(--r-main-color);
+      font: 400 var(--r-main-font-size)/1.4 var(--r-main-font);
+    }
+    .reveal .slides section { text-align: left; }
+    .reveal h1, .reveal h2 { color: #12263b; line-height: 1.2; }
+    .reveal h1 { font-size: 3em; margin: 0; }
+    .reveal h2 { font-size: 1.7em; border-bottom: 3px solid #177b83; padding-bottom: .25em; margin: 0 0 .7em; }
+    .reveal p { margin: .8em 0; }
+    .reveal li { margin-bottom: .5em; }
+    .reveal a { color: var(--r-link-color); text-decoration: underline; }
+    .reveal a:hover { color: var(--r-link-color-hover); }
+    .reveal pre { padding: .65em; background: #e7eef5; border-radius: .2em; font-size: .82em; }
+    .reveal code { font-family: ui-monospace, monospace; }
+    .reveal .subtitle { color: #34516d; }
+    .reveal .detail-link { font-size: .75em; }
+    .reveal .cover-credits {
+      margin: 1.7em 0 0;
+      padding: .1em 0 .1em .9em;
+      border-left: 3px solid #177b83;
+      font-size: .60em;
+      color: #34516d;
+    }
+    .reveal .cover-credits p { margin: .24em 0; }
+    .reveal .cover-credits .director { margin-top: .65em; }
+    .summary-stamp, .summary-print-stamp {
+      position: absolute;
+      z-index: 30;
+      right: 56px;
+      bottom: 10px;
+      color: #34516d;
+      font: 500 clamp(10px, 1.05vw, 13px)/1.3 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+    .summary-stamp { position: fixed; }
+    .summary-print-stamp { right: 59px; bottom: 8px; font-size: 13px; }
+    @media print {
+      .summary-stamp { display: none !important; }
+    }
+    .reveal .controls, .reveal .progress { color: #075279; }
+    .reveal .slide-number { font-family: system-ui, sans-serif; }
+    @media print { .reveal .speaker-notes { display: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="reveal">
+    <div class="slides">
+      <section id="title-slide">
+        <h1>$title$</h1>
+        <p class="subtitle">$subtitle$</p>
+        <div class="cover-credits" aria-label="Documentation credits">
+          <p><strong>AI documentation</strong> $ai-model$ · $ai-tool$</p>
+          <p><strong>Package</strong> $package-version$ · <strong>Documentation edition</strong>
+            <time datetime="$edition-date$">$edition-date$</time></p>
+          <p><strong>Documentation review</strong> $communication-reviewer$</p>
+          <p class="director"><strong>Project Director</strong> $project-director$</p>
+        </div>
+      </section>
+$body$
+    </div>
+    <footer class="summary-stamp" hidden>
+      $package-name$ $package-version$ · <time datetime="$edition-date$">$edition-date$</time>
+    </footer>
+  </main>
+  <script>
+    const printMode = new URLSearchParams(location.search).has("print-pdf");
+    const stamp = document.querySelector(".summary-stamp");
+    Reveal.initialize({
+      width: 1120,
+      height: 700,
+      margin: 0.08,
+      hash: true,
+      transition: "none",
+      controls: true,
+      controlsTutorial: false,
+      controlsLayout: "edges",
+      scrollActivationWidth: null,
+      navigationMode: "linear",
+      progress: true,
+      slideNumber: "c/t",
+      pdfSeparateFragments: false
+    }).then(() => {
+      if (!printMode) {
+        const showEdition = () => {
+          stamp.hidden = Reveal.getCurrentSlide().id === "title-slide";
+        };
+        showEdition();
+        Reveal.on("slidechanged", showEdition);
+        return;
+      }
+      const addPrintCredits = () => {
+        for (const page of document.querySelectorAll(".pdf-page")) {
+          if (page.querySelector("#title-slide, .summary-print-stamp")) continue;
+          const credit = stamp.cloneNode(true);
+          credit.className = "summary-print-stamp";
+          credit.hidden = false;
+          page.append(credit);
+        }
+      };
+      addPrintCredits();
+      Reveal.on("pdf-ready", addPrintCredits);
+    });
+  </script>
+</body>
+</html>

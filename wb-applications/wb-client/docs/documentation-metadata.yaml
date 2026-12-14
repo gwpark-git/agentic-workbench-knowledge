@@ -1,0 +1,7 @@
+package-name: "wb-client"
+package-version: "0.2.3"
+edition-date: "2026-11-26"
+ai-model: "gpt-6.2-sol"
+ai-tool: "OpenAI Codex"
+communication-reviewer: "P-Communication"
+project-director: "Gunwoo Park"

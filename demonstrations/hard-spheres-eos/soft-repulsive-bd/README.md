@@ -4,11 +4,13 @@ This is the retained subset of the plain-Codex osmotic-pressure experiment. Read
 
 The report describes LAMMPS overdamped Brownian dynamics for a finite-range cosine repulsion, with N = 216, nominal volume fractions 0.05, 0.15 and 0.30, and A/kBT = 10 and 100. Pressure combines the ideal term with the configurational pair virial. Carnahan–Starling is a fixed-nominal-diameter reference for hard spheres, rather than an exact target for these soft particles.
 
+The “contact barriers” of 20 and 200 kBT in the report are the energies at complete centre overlap (r = 0), where the cosine potential reaches 2A. At nominal surface contact (r = σ), both the potential energy and the force vanish.
+
 ## Included materials
 
 - `scripts/`: resource wrapper, input generation, simulation, verification, analysis and report/finalization code.
 - `inputs/`: parameter manifests, LAMMPS input scripts and initial configurations.
-- [Equation of state](figures/equation_of_state.png), also as [PDF](figures/equation_of_state.pdf), and [sampling diagnostics](figures/sampling_diagnostics.png).
+- [Equation of state](figures/equation_of_state.png), also as [PDF](figures/equation_of_state.pdf) with [embedded-font notices](../LICENSE_DEJAVU.txt), and [sampling diagnostics](figures/sampling_diagnostics.png).
 - `REPORT.md` and `PACKAGE_SELECTION.md`: preserved historical bodies with separate publication notices.
 
 ## Reproduction boundary

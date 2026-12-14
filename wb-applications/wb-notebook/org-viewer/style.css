@@ -1,0 +1,17 @@
+.jp-FileEditor.wb-org-split > .jp-FileEditorCodeWrapper { width:46%!important }
+.wb-jupyter-org {
+  background:var(--wb-paper); color:var(--wb-ink); padding:14px 20px 70px;
+  overflow:auto; overflow-wrap:anywhere; position:absolute; inset:0 0 0 46%; z-index:2;
+  box-sizing:border-box; border-left:1px solid var(--wb-line); font:15px/1.53 var(--jp-ui-font-family,system-ui);
+  overscroll-behavior:contain;
+}
+.wb-jupyter-org[hidden],.wb-jupyter-org [hidden] {display:none!important}
+@media(max-width:850px) {
+  .jp-FileEditor.wb-org-split > .jp-FileEditorCodeWrapper {width:100%!important;height:38%!important}
+  .wb-jupyter-org {inset:38% 0 0 0;border-left:none;border-top:1px solid var(--wb-line);padding:10px}
+}
+
+.jp-FileEditor.wb-org-split[data-org-mode=view] > .jp-FileEditorCodeWrapper{display:none!important}
+.jp-FileEditor.wb-org-split[data-org-mode=view] > .wb-jupyter-org{inset:0;border-left:none}
+.jp-FileEditor.wb-org-split[data-org-mode=stack] > .jp-FileEditorCodeWrapper{width:100%!important;height:41%!important}
+.jp-FileEditor.wb-org-split[data-org-mode=stack] > .wb-jupyter-org{inset:41% 0 0 0;border-left:0;border-top:1px solid var(--wb-line)}

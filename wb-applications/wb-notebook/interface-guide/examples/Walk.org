@@ -1,0 +1,46 @@
+#+title: A calibration check
+#+date: 2026-12-13
+#+language: en
+#+author: Example reviewer
+
+* From pixels to distance
+:PROPERTIES:
+:CUSTOM_ID: scale
+:END:
+The camera recorded positions in pixels. To compare the three readings, use the same calibration for every reading. All values in this example are synthetic.
+
+#+name: eq-distance
+#+caption: Distance from a pixel shift
+\[
+  \boxed{d = s \, \Delta p}
+\]
+
+Here \(s\) is the scale in micrometres per pixel. At 0.4 micrometres per pixel, a shift of 5 pixels gives a distance of 2 micrometres.
+
+* Check the readings
+:PROPERTIES:
+:CUSTOM_ID: readings
+:END:
+Compare [[eq-distance][the conversion]] with the values below. The third reading gives twice the distance of the first.
+
+#+name: tab-check
+#+caption: Three recorded shifts
+| Reading | Shift (px) | Distance (µm) |
+|---------+------------+---------------|
+| A       |          5 |           2.0 |
+| B       |          8 |           3.2 |
+| C       |         10 |           4.0 |
+
+#+name: fig-distance
+#+caption: Converted distance at each reading
+[[file:calibration.png]]
+
+#+name: py-check
+#+begin_src python :eval never
+scale = 0.4
+distances = [scale * pixels for pixels in (5, 8, 10)]
+#+end_src
+
+** TODO Confirm the scale                      :review:
+DEADLINE: <2026-12-18 Fri 11:00>
+Return to [[#scale][the original calibration]] before applying this conversion to other images.

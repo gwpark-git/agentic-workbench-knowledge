@@ -1,0 +1,87 @@
+---
+title: "wb-client"
+subtitle: "Host Python quick start · Wire protocol v1"
+lang: en
+---
+
+## What crosses the boundary {#architecture}
+
+```text
+Host Python              Docker Sandbox
+wb_client <─ SSH/JSON ─> wb-python-endpoint
+                         Existing Thread and Agent
+```
+
+- The request carries the message and context strings you explicitly select.
+- The Sandbox owns authorization, the Thread and Agent execution.
+- The Host receives inert text and artifact bytes. Review output before sharing
+  or executing it.
+
+::: {.detail-link}
+[Full explanation of the Host and Sandbox boundary](USER_MANUAL.html#where-things-run)
+:::
+
+## Install and verify offline {#install}
+
+1. Review the exact wheel and source. Compare the copied wheel's SHA-256 against
+   your independently retained approved digest.
+2. In a Host-only directory outside Sandbox-writable mounts, create a Python
+   3.11+ venv and install the reviewed wheel with `--no-index --no-deps`.
+3. Import `wb_client`. Confirm `0.2.3` and a module path inside that venv.
+
+A venv isolates dependencies. The Client runs with your Host process permissions.
+
+::: {.detail-link}
+[Full installation procedure](USER_MANUAL.html#review-and-install-on-the-host)
+:::
+
+## Start with a Profile list {#read}
+
+- Have the Sandbox operator confirm the restricted account, fixed endpoint
+  binding, host key source and `profile.list` admission.
+- Select `SandboxSSHTransport` with approved Docker `sbx` settings. Use
+  `SSHTransport` for an approved direct route with explicit key and trust files.
+- Call `client.profiles()` and inspect the visible Profile names. Stop on
+  denial or unexpected scope. The actual Host route still needs verification.
+
+::: {.detail-link}
+[Full read-only connection procedure](USER_MANUAL.html#make-the-first-read-only-call)
+:::
+
+## Submit once, then reconnect {#submit}
+
+1. Select the exact approved Profile and Thread. Attach and submit the agreed
+   synthetic message once. Keep the returned handle and native IDs.
+2. The acknowledgement records queue acceptance. Work may start automatically.
+   Explicit start and resume each require admission.
+3. Open a fresh process and use `client.request(handle)`. Check status, then read
+   the terminal result and any approved artifact by its registered ID.
+
+::: {.detail-link}
+[Full request workflow](USER_MANUAL.html#select-a-thread-and-submit-one-approved-request)
+:::
+
+## Recover without replay {#recover}
+
+- A lost acknowledgement can leave acceptance unknown. Preserve the handle or
+  native IDs and reconcile the existing request before taking further action.
+- If you have a handle, read it again. Without one, use the operator's existing
+  records. There is no public correlation-ID lookup.
+- Calls are synchronous. `wait()` uses a polling budget and does not cancel a
+  Request. Serialize calls sharing the same Client and its references.
+
+::: {.detail-link}
+[Full recovery guidance](USER_MANUAL.html#recover-without-replay)
+:::
+
+## Follow the full manual {#manual}
+
+[Full English manual](USER_MANUAL.html) (`docs/USER_MANUAL.html`) ·
+[Markdown source](USER_MANUAL.md) · [Staged deployment checks](VERIFICATION.org)
+
+The [full documentation provenance](USER_MANUAL.html#documentation-provenance)
+records the authoring environment, scope and review details.
+
+`docs/USER_MANUAL.html#documentation-provenance`
+
+[Project license](../LICENSE)

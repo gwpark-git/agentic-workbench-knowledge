@@ -1,0 +1,21 @@
+{
+  "schema": "wb.public-applications.catalog.v1",
+  "publication_model": "bundled-source",
+  "applications": [
+    {
+      "id": "wb-client",
+      "path": "wb-client",
+      "entry": "README.md",
+      "version": "0.2.5"
+    },
+    {
+      "id": "wb-notebook",
+      "path": "wb-notebook",
+      "entry": "README.md",
+      "version": "0.8.0rc8",
+      "required_client": "0.2.5",
+      "templates_collection": "0.8.0",
+      "distribution_manifest": "DISTRIBUTION_MANIFEST.json"
+    }
+  ]
+}

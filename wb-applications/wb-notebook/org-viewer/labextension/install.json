@@ -1,0 +1,5 @@
+{
+  "packageManager": "python",
+  "packageName": "wb-org-reader",
+  "uninstallInstructions": "Remove wb-org-reader from the Jupyter server environment and restart the server."
+}

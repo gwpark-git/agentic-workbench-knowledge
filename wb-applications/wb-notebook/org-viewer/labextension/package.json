@@ -1,0 +1,14 @@
+{
+  "name": "wb-org-reader",
+  "version": "0.3.1",
+  "description": "Edit, read, capture and export Org notes in Jupyter Notebook 7",
+  "license": "MIT",
+  "jupyterlab": {
+    "extension": true,
+    "schemaDir": "schema",
+    "_build": {
+      "load": "static/remoteEntry.16c3a934f2a7.js",
+      "extension": "./extension"
+    }
+  }
+}

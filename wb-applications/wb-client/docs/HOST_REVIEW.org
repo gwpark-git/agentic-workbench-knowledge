@@ -1,0 +1,123 @@
+#+title: wb-client — direct user review and trusted Host installation
+#+language: en
+#+date: 2026-11-26
+
+* Role and trust boundary
+One small independently installable Host Client is an intended supported component.
+It imports no Sandbox SDK, Agent runtime, Profile definitions, Jupyter or science
+package. Its narrow role is selected request construction, restricted transport,
+validated references/status/results and inert returned content. It is trusted
+Host software once installed/imported, with its process's ordinary permissions.
+The earlier0.2.0candidate had6runtime modules/940lines. Corrective0.2.1 retains
+6modules/no Python runtime dependencies. OpenSSH and, for the explicit Sandbox
+route, the existing Host sbx tool are external trusted executables. The packet
+records current counts/digests. Counts are review scope, not
+proof of minimality, safety or human acceptance.
+
+A venv separates dependencies and Python -I narrows import behavior; neither
+confines filesystem/network access. A library imported into a research Python or
+Jupyter process shares that process's permissions and access to memory. Explicit
+context/no-reverse-tool contracts constrain the designed API; they do not confine
+malicious Client code. Stronger confinement needs an actual OS/process boundary.
+
+* Direct review before Host execution
+Before installing/importing/running a new Host candidate, the user directly reads
+the exact selected implementation and its effects. Agent review and tests support
+that decision; neither substitutes for it. A general intent to use a Client,
+knowledge of an SSH alias, silence, checklist completion or a hash is not approval
+of a particular executable edition. Do not ask the user to run an unreviewed
+development-tree launcher as the first step of reviewing its safety.
+
+Prepare one bounded packet containing complete runtime source and line/digest
+identity, packaging/build/install metadata, actual distribution membership,
+declared dependencies, entrypoints, file/process/network/SSH behavior, validation
+and error boundaries, existing evidence scope and unresolved transport/deployment
+items. Keep actual private policies/keys/Profiles/requests outside it. Full source
+must be readable without installation or execution. Explanations accompany code
+rather than replacing it with excerpts or AI assurances.
+
+The real user records reviewed scope/edition, permitted use, concerns and decision
+separately from agent findings. Do not prefill a human approval. No executable
+approval checker, new registry or recurring service is required by this procedure.
+Review approval and actual Host installation/connection/isolation verification
+remain separate facts. Routine intended use of an unchanged approved edition does
+not require a new source-review decision every call; existing wb operation/approval
+rules continue to apply. Material source/install/transport changes need review of
+the actual delta before changed code first executes on the Host.
+
+* Read this implementation in a practical order
+| File | What to inspect |
+|------+---------------------------------------------|
+| pyproject.toml | Package dependencies, build backend and installation effects. |
+| wb_client/__init__.py, errors.py | Public imports, import-time effects and error sanitization. |
+| wb_client/contract.py | Closed schema, identifiers, explicit context and payload bounds. |
+| wb_client/transport.py | Local process and SSH arguments, configuration, byte limits, deadlines and cleanup. |
+| wb_client/client.py | Profile, Session and request mapping, native identity and ACK handling, and result and reconnection guards. |
+| wb_client/generated.py | Inert code and dependencies, provenance and attribution of validation to its reporting Agent. |
+
+Inspect LICENSE/NOTICE and the actual wheel/source archive too. A source directory
+name or .gitignore does not establish payload membership. Building source invokes
+the declared build backend/toolchain; installing a prepared wheel is a distinct
+operation. Verify what the actual selected artifact contains, including hidden
+files, entrypoints, native code and .pth/startup files; do not infer absence from
+the six-source-file summary alone.
+
+* Effects and limits to review
+Importing the Client defines Python classes/functions and imports stdlib modules;
+it is not designed to connect, install, start an Agent or collect ambient context.
+Client(transport) holds a caller-selected adapter. Network/process I/O occurs when
+an operation invokes that adapter. The standard SSH transport executes fixed
+/usr/bin/ssh and remote wb-python-endpoint, with explicit auth/trust inputs,
+no ambient SSH config/proxy and bounded cleanup. OpenSSH reads its selected local
+auth/trust inputs. It does not send their contents as model context. Inspect the
+actual deployment's identity/account/policy mapping independently.
+
+Only explicitly supplied bounded message/context enters requests. No automatic
+Host files, variables, notebook/kernel/environment/history export, reverse Host
+tool or remote Python/shell/filesystem operation exists in the public API.
+Results/artifacts are inert text/bytes and are not saved/executed automatically.
+Callers may explicitly print/save/run them later under separate authority. Error
+handling preserves known IDs and uncertain acceptance without automatic replay;
+event snapshots are not durable replay and reported validation is not verification.
+
+The earlier0.2.0SSHTransport does not load aliases/ProxyCommand. Corrective0.2.1
+adds separately selected SandboxSSHTransport with only the reported fixed sbx0.54
+proxy/trust helpers and explicit transport HOME. Version 0.2.2 permits a reviewed literal absolute
+sbx executable, HostName and HostKeyAlias. Its delta, external binary/state
+and actual deployment require review. It does not load ambient SSH configuration.
+An existing
+Sandbox SSH alias is a connection fact, not an inspected compatible implementation.
+Any adapter/configuration change must expose local proxy/Include/Match exec/auth/
+trust effects and be included in the selected review. A task-local subclass is
+not a reviewed shipped feature merely because it inherits bounded I/O.
+
+* Transfer and installation after actual review
+Use trusted Host tools to place the reviewed selected artifact, Client and its
+environment under Host-only ownership outside Sandbox-writable mounts. Establish
+the actual write/access boundary; chmod or an extra copy in the same shared tree
+is insufficient. Anchor the approved digest/edition independently on the Host.
+A wheel and its hash/checker all controlled by the Sandbox cannot authenticate
+one another. Hash/signature identity does not prove benign behavior.
+
+Use the reviewed dependency/install plan; avoid automatic updates or installation
+from moving source paths. Retain the approved baseline for future delta review.
+Start with bounded synthetic requests and explicit context after the transport is
+ready; verify Client-only installation, actual Host process, fixed endpoint and
+same native Session continuity. Do not infer that success from local stdio/mocks.
+Additional disposable accounts/VMs or OS restrictions may reduce trial exposure;
+this guide does not make a VM mandatory for every human-reviewed trusted Client.
+Any specific strong data-isolation claim requires its actual enforcement evidence.
+
+* Scope
+This procedure guides the direct review of runtime 0.2.3 and wire protocol v1.
+The deployment's authenticated SSH route and endpoint policy enforce access.
+
+AI-generated review protocol, OpenAI Codex,2026-11-24; exact model unverified.
+Human direction, user review, static checking and actual deployment are distinct.
+
+* Explicit review-source inventory
+Assemble review/distribution source from an explicit list of code, packaging,
+license, documentation, tests and selected probes. Do not copy hidden OS metadata
+(e.g. .DS_Store), local build/cache/environment products, policy/credentials or
+other unlisted files. Inspect actual source-bundle membership separately from
+wheel membership.

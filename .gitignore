@@ -2,3 +2,7 @@
 *~
 .#*
 \#*#
+
+# Exact external sources prepared by bootstrap.py
+/wb-plugins/
+/wb-templates/

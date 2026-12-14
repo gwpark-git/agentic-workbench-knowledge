@@ -39,6 +39,8 @@ These examples illustrate AI-assisted task formulation and implementation of exp
 
 Both experiment directories include scripts, initialization inputs, reports and figures. Raw observations, output summaries, validation artifacts, dependency locks, original software/source downloads and execution logs are absent. References to `test_local/` and `hard_sphere_extension/` inside preserved material describe the original workspace. In this archive the experiments are siblings named `soft-repulsive-bd/` and `hard-sphere-mc/`; the original scripts have not been ported to this layout.
 
+The [BD equation-of-state PDF](soft-repulsive-bd/figures/equation_of_state.pdf) and [MC comparison PDF](hard-sphere-mc/figures/comparison.pdf) embed subsets of DejaVu Sans. The BD figure also uses Sans Oblique. Both identify Matplotlib 3.11.2 as their producer. Keep the [Bitstream Vera and Arev font notices](LICENSE_DEJAVU.txt) with these PDFs when sharing them. This is the verbatim notice from the DejaVu 2.35 fonts distributed with that Matplotlib version. The embedded outlines identify the font families but do not identify the exact source font binaries.
+
 The archive notices identify this difference without rewriting the historical report or submitted prompt bodies. The experiment guides explain the missing prerequisites. Reading the prompt does not authorize its execution, package installation or filesystem changes.
 
 For attribution, file hashes and preservation details, see [PROVENANCE.json](../PROVENANCE.json). Project-owned material follows the existing [CC BY 4.0 notice](../../LICENSE); third-party rights remain separate. For the broader motivation, see the author's [introduction](../../README.md).

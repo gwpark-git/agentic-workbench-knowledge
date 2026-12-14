@@ -1,0 +1,8 @@
+project:
+  type: default
+  render:
+    - report.qmd
+    - slides.qmd
+execute:
+  enabled: false
+lang: en

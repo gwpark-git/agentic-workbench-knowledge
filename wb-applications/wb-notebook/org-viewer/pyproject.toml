@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-org-reader"
+version = "0.3.1"
+description = "Local Org editing, agenda, capture and HTML export for Jupyter Notebook 7"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "labextension/NOTICES.txt"]
+authors = [{name = "Gunwoo Park"}]
+dependencies = ["notebook==7.4.7"]
+
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.data-files]
+"share/jupyter/labextensions/wb-org-reader" = ["labextension/package.json", "labextension/NOTICES.txt", "labextension/install.json"]
+"share/jupyter/labextensions/wb-org-reader/static" = ["labextension/static/*.js"]
+"share/jupyter/labextensions/wb-org-reader/schemas/wb-org-reader" = ["labextension/schemas/wb-org-reader/preview.json", "labextension/schemas/wb-org-reader/package.json.orig"]

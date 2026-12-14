@@ -1,0 +1,159 @@
+#+title: wb-client 0.2.3 — staged verification and deployment prerequisites
+#+language: en
+#+date: 2026-11-26
+
+* Verification scope
+Synthetic and local-process checks exercise the source interface. Follow
+[[file:HOST_REVIEW.org][direct review]] and run the applicable stages against
+your own Host installation, SSH route, mount boundary and native account.
+
+* Transport comparison
+| Route | Interface and verification scope |
+|-------+--------------------------|
+| Strict SSHTransport | Fixed direct host, user, key and trust. Synthetic tests exercise argv, environment, bounds, cleanup and absence of retry. Verify actual authentication and account scope on the deployment. |
+| SandboxSSHTransport | Uses the sbx 0.54 helper invocation shape with a fixed SSH proxy, known-hosts helper, identity /dev/null, IdentityAgent none and strict host-key checking. Review the selected local binary and verify connectivity, trust and account scope on the deployment. |
+| sbx exec | Use for Sandbox-side command lookup. Client exchanges use OpenSSH. |
+
+No new SSH server/key/port/service. Deployment must map authenticated identity to
+fixed endpoint/policy and prevent shell/command/policy selection/forwarding. General
+shell access is broader than Client restrictions. Inspect local ProxyCommand,
+ProxyJump, Include, Match exec and KnownHostsCommand before using configuration.
+Even ssh -G can evaluate Match exec; it is not automatically inert.
+
+* Complete review and probe effects
+Review runtime, packaging, LICENSE/NOTICE, tests/probes and actual wheel members/
+METADATA/RECORD/digests. Wheel contains runtime/metadata only; docs/tests/probes are
+separate sources. Source builds execute setuptools; wheel installation still needs
+artifact/toolchain review. No Python runtime dependency or automatic updater.
+
+| Stage | Exact operations and effects |
+|-------+------------------------------|
+| host_probe.py read | profile.list and optional profile.inspect(profile), without thread_id. Registry only; no native/recovery/receipt access. |
+| host_probe.py submit | session.attach(resume=False), then one request.submit with explicit text/context/resume. Queue may auto-start. No start/wait/retry. |
+| host_probe.py result | status/events; terminal result; optional artifact. No resume/submit/start/cancel. Native correlation can append derived server receipts. |
+| run_on_host.sh | Fixed companion probe using selected absolute Python with -I -B. No installer/updater or separate network command. |
+
+Initial read tests only Profile registry. Attachment is deferred to the separately
+approved mutation stage. Result reads do not alter Agent lifecycle but may append
+correlation evidence; do not claim zero disk writes. OpenSSH reads selected auth/
+trust files. Sandbox mode additionally runs only a selected literal absolute sbx executable and fixed
+proxy/known-hosts helpers with explicitly supplied HOME for existing daemon state.
+Those local tool/state effects require review and are never model context. The launcher cannot prove Host-only placement or user approval.
+Only explicit CLI inputs are used, never ambient Host/kernel/file context.
+Output is JSON stdout: selected Profile/native IDs, handle, status/flags, ACK time,
+counts and message/artifact digests. No code/message body, credential dump, automatic
+save or execution. Metadata may be private: review before sharing. Caller selects
+Host-only redirection. Failures end the stage without retry.
+
+* Installation after actual approval
+1. Read full selected source/artifact/effects; record approved edition/permitted
+   stages. A checksum is neither approval nor safety/authentication.
+2. Manually copy selected files with trusted Host tools outside every Sandbox-
+   writable mount. Check actual sbx mount configuration; copying/chmod in the shared
+   project is insufficient. Keep the venv there too.
+3. Anchor approved digests independently on the Host and compare copied payload.
+   Sandbox-controlled wheel/hash/checker cannot authenticate each other.
+4. With reviewed Host Python/pip create Host-only venv; install exact wheel with
+   --no-index --no-deps. No wb/Jupyter/science runtime or moving-source install.
+5. After route/account/policy review run only approved read stage, retaining output
+   Host-only. Separately approve synthetic submit/followup and new-process result.
+6. Retain handle; exit submit; read result in a fresh process; explicitly submit
+   a followup to the same Profile/Thread. Never replay errors. Review and manually
+   transfer only necessary evidence to Sandbox. See [[file:API.org][recovery semantics]].
+
+Illustrative post-approval commands; every path/host is a placeholder:
+#+begin_src sh
+/host-only/python3 -m venv /host-only/wb-client-env
+/host-only/wb-client-env/bin/python -I -m pip install --no-index --no-deps /host-only/review/artifact/wb_client-0.2.3-py3-none-any.whl
+sh /host-only/review/source/verification/run_on_host.sh /host-only/wb-client-env/bin/python read --host approved-direct-host --user approved-account --known-hosts /host-only/trust --identity-file /host-only/identity
+#+end_src
+
+For a reviewed Sandbox SSH route replace the direct-route auth options with
+=--transport sandbox --host ExampleSandbox.sbx --user APPROVED_USER --sbx-home /host-user-home=.
+Substitute the Sandbox name, account and Host state path from the reviewed route.
+Submit additionally needs --profile/--thread/--message, optional --context/--resume.
+Result needs --thread/--handle, optional --profile/--artifact-id. Read rejects
+mutation arguments. These commands/probes do not constitute execution approval.
+
+* Native semantics and limits
+queue/add may auto-start; submit returns ACK, not completion, without calling
+start. Optional start reconciles an already-started correlated Turn or starts
+the exact pending queue on an idle Thread. Busy submission/start refuses instead
+of steering or adding an application queue. These source contracts have synthetic
+tests; previous live evidence remains scoped to its own edition.
+Native work belongs to the Sandbox daemon; transport close does not cancel it.
+Check Host-exit survival and outage behavior on the intended deployment. Fresh
+clients read existing handles under the same principal/scope; followup may explicitly resume within
+submit. Earlier attach need not remain loaded. Terminal and Client share native
+busy controls without a general race-free writer guarantee. Approval/input retain
+the established terminal/native procedure. Agent work can be asynchronous while
+Client exchanges remain synchronous; wait is polling, not a hard deadline.
+Remote create/approval/input/cancel/replay/catalog remain intentionally unsupported.
+No local check certifies authenticated deployment or private Host-data isolation.
+
+AI-generated documentation, OpenAI Codex,2026-11-24; exact model unverified.
+
+* Effective SSH identity
+SandboxSSHTransport sets HostName to an explicit name or the lowercased target.
+%n retains the original selected name. Supply the account explicitly and use a
+reviewed HostKeyAlias if the deployment needs one. Verify the Host binary and
+daemon identity, trust-helper behavior and account restrictions.
+
+Check the installed sbx binary version and review daemon updates and helper state
+as part of transport trust. The adapter fixes the selected invocation shape.
+
+* Sandbox Endpoint executable and SSH binding
+The Host distribution =wb-client= and the Sandbox distribution =wb-python=
+have separate installations. Installing either one does not set up the SSH
+account binding. The Sandbox package defines the console script
+=wb-python-endpoint= and its direct invocation requires
+=--policy /absolute/path/to/operator-policy.json=. This is one-shot stdio
+execution over the existing connection. It needs no new listening service.
+
+For a Docker Sandbox, a Host operator can run
+=sbx exec ExampleSandbox sh -c 'command -v wb-python-endpoint'= to check
+command lookup, using the actual Sandbox name. An empty result means that
+exec shell cannot resolve the command. Check installation in the reviewed
+Sandbox Python environment and the executable path. Compare it with the
+absolute launcher used by the authenticated SSH deployment. Exec path lookup
+cannot attest to the SSH account, actual command binding or policy admission.
+
+Use an approved Sandbox-owned executable and trusted operator policy. The
+existing authenticated route must select the fixed Endpoint and its policy by
+deployment configuration. The Host Client invokes the fixed command and
+supplies JSON on stdin. Confirm the limited read-only scope and independently
+verify the real route before trying submission. For the first read admit only
+=profile.list= for the selected Profile. Leave native Threads outside that
+initial policy.
+
+** Check the list-only deployment
+Run the local worksheet exchange against the reviewed Sandbox launcher and
+compare the response to the expected Profile list. From the Host Client, use
+=client.profiles()= directly or run the probe's =read= stage without =--profile=.
+Review the authenticated route and command/account restrictions independently
+of the list result.
+
+* User practice run
+Open the [[file:PRACTICE_TESTS.html][practical verification worksheet]]. It keeps
+offline, Sandbox-local, Host-read and explicitly approved live cases distinct
+and leaves observed-result and evidence fields blank. Mark a case NOT_RUN if
+its actual deployment scope is absent. The independent source-pinned fixture
+checks and personal-sine render do not attest to Host SSH or a native model
+turn. Use the live exercises only through an operator-approved test Thread.
+
+* Host acceptance checklist
+| Stage | Operator records |
+|-------+------------------|
+| A Installation | Exact approved wheel/probe digest, Host-only placement and venv, Python edition, dependency-free import and absence of unsolicited network/process effects. Create the venv on the Host. |
+| B Read | Authenticated route and host key source, fixed Endpoint binding, account restriction and Profile subset. Run the read probe only under admitted read scope. |
+| C Submit | Approved synthetic text, explicit Thread, Queue ACK and stable handle. Record actual Turn separately when observed. Submit alone establishes acceptance. |
+| D Reconnect | End submit process, run result in a new process, observe execution/terminal result and matching native IDs, and retrieve an admitted inert artifact. |
+| E Continuity | Explicit follow-up with a synthetic marker on the same Thread. Check distinct request and Turn IDs plus context continuity. |
+| F Negative | Use an isolated test policy and synthetic data. Confirm refusal of unknown operation, out-of-scope handle/artifact and unapproved mutation. Confirm explicit-only context, inert output and malformed response rejection. Verify account command/forwarding and actual mount boundary separately. |
+
+If status still shows a queued item, the operator first checks native admission,
+idle state and whether auto-start is expected. Only with approval for the exact
+start operation, the operator can use the authorized Client to explicitly call
+=client.request(handle).start()=. Confirm the returned Turn or reconcile the
+existing one. The probe has no start path and its result stage never starts work.
+A lost acknowledgement needs existing operator reconciliation before any later action.
