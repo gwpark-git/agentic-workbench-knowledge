@@ -1,5 +1,6 @@
-
 # Agentic Workbench (wb)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25202310.svg)](https://doi.org/10.5281/zenodo.25202310)
 
 **A Modular and Composable Framework for Reproducible Computational Research: An Agentic Workbench for Theory and Modeling**
 
