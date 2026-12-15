@@ -247,6 +247,10 @@ Before using this environment, I would also like to mention a few things.
 - **Reproducibility:** Preserving the working context, source versions, and computational procedures can assist reproducibility. AI-generated responses may still vary between executions.
 - **Licensing:** Individual components and third-party software retain their corresponding licenses. Please check the applicable terms before redistributing software or research materials.
 
+## Citation
+
+Park, G. W. (2026). *A Modular and Composable Framework for Reproducible Computational Research: An Agentic Workbench for Theory and Modeling* (Version v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25202310
+
 ### Related wb repositories
 
 - [wb-plugins](https://github.com/gwpark-git/wb-plugins) — Reusable logical tools and protocols for agentic AI environments.
